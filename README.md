@@ -31,7 +31,7 @@ node build.cjs
 - **회사 로고.** 각 회사의 상표라 뺐습니다. 없으면 첫 글자로 표시합니다.
 - **API 키.** 미국 주식은 각자 받은 Alpaca 키를 화면에서 넣습니다.
 
-[공식 웹 차트](https://penny-chart.dorytossy.workers.dev/app/)에는 로고와 서버, 그리고 이 소스에 없는 일부 화면이 더 있습니다.
+[공식 웹 차트](https://penny-chart.dorytossy.workers.dev/app/)는 이 소스를 묶은 것입니다. 회사 로고, 약관, 관리 페이지, 서버만 따로 붙입니다.
 
 ## 라이선스
 

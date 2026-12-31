@@ -13,7 +13,7 @@ const OPEN_NEXT = 'penny.web.open', CHECK_MS = 15000, GAP_MS = 45000;
 const KO = window.pennyWeb.isKorean();
 const T = KO ? {
   button: '로그인', title: '계정', login: '로그인', signup: '회원가입', recover: '비밀번호 재설정', id: '아이디', idHint: '영문자만 4~20자 (대소문자 구분 없음)', pw: '비밀번호', pwHint: '8자 이상', pw2: '비밀번호 확인', newPw: '새 비밀번호', code: '복구 코드',
-  intro: '가입하지 않아도 모든 기능을 쓸 수 있고, 차트·그림·지표·북마크·설정은 이 브라우저에 저장됩니다. 가입하면 다른 컴퓨터에서도 이어서 쓸 수 있습니다.', stocks: s => (s ? s + ' · ' : '') + '주식은 로그인한 뒤에 볼 수 있습니다. 가입은 무료이고 이메일도 받지 않습니다.', page: s => s + ' · 로그인하면 바로 열립니다. 가입은 무료이고 이메일도 받지 않습니다.', noMail: '이메일은 받지 않습니다. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.', doSignup: '가입하기', doLogin: '로그인', doRecover: '비밀번호 바꾸기', forgot: '비밀번호를 잊었어요', working: '처리 중…',
+  intro: '로그인하지 않아도 모든 기능을 쓸 수 있고, 차트·그림·지표·북마크·설정은 이 브라우저에 저장됩니다. 로그인하면 다른 컴퓨터에서도 이어서 쓸 수 있습니다.', stocks: s => (s ? s + ' · ' : '') + '주식은 로그인한 뒤에 볼 수 있습니다.', page: s => s + ' · 로그인하면 바로 열립니다.', noMail: '이메일은 받지 않습니다. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.', doSignup: '가입하기', doLogin: '로그인', doRecover: '비밀번호 바꾸기', forgot: '비밀번호를 잊었어요', working: '처리 중…',
   codeTitle: '복구 코드를 보관하세요', codeText: '비밀번호를 잊었을 때 필요한 코드입니다. 지금 한 번만 보여 줍니다. 이메일을 받지 않아서 이 코드가 없으면 계정을 되찾을 수 없습니다.', copy: '복사', copied: '복사했습니다', kept: '보관했습니다', recovered: '비밀번호를 바꿨습니다. 새 복구 코드를 보관하세요.',
   signedIn: '로그인됨', saved: '저장됨', saving: '저장 중…', notSaved: '저장 안 됨', never: '아직 저장한 적이 없습니다', lastSaved: '마지막 저장', auto: '바뀐 내용은 자동으로 저장됩니다. 직접 넣은 이미지 파일은 이 브라우저에만 남습니다.', saveNow: '지금 저장', logout: '로그아웃', logoutHint: '로그아웃하면 이 계정의 화면을 별도 보관한 뒤 비회원 화면을 엽니다.', change: '비밀번호 변경', nowPw: '현재 비밀번호', remove: '계정 삭제', removeText: '서버 계정과 저장한 내용이 모두 지워지고 되돌릴 수 없습니다. 이 브라우저에 남긴 별도 백업은 삭제되지 않습니다.', removeDo: '영구 삭제', back: '뒤로', changed: '비밀번호를 바꿨습니다. 다른 기기는 로그아웃됐습니다.',
   pickTitle: '저장된 화면이 있습니다', pickText: '이 계정에 저장된 화면과 지금 화면이 다릅니다. 어느 쪽을 쓸까요? 선택하지 않은 화면은 이 브라우저의 복구 자료로 별도 보관합니다.', useServer: '저장된 화면 불러오기', useLocal: '지금 화면으로 저장', later: '나중에', logoutFail: '저장하지 못해 로그아웃을 멈췄습니다.', logoutAnyway: '저장하지 않고 로그아웃', expired: '로그인이 끝났습니다. 다시 로그인해 주세요.',
@@ -21,7 +21,7 @@ const T = KO ? {
   home: 'Penny Chart 홈', pcApp: 'PC 앱 받기', free: '무료 서버로 운영합니다. 무료 사용량이 다 차면 서비스를 닫을 수 있습니다. 중요한 화면은 백업 파일로도 보관해 주세요.', freeShort: '무료 서버 운영 · 사용량이 다 차면 닫힐 수 있음', source: '시세: Binance, Alpaca · 투자 조언이 아닙니다',
 } : {
   button: 'Sign in', title: 'Account', login: 'Sign in', signup: 'Sign up', recover: 'Reset password', id: 'ID', idHint: 'Letters only, 4 to 20 (upper and lower case are the same)', pw: 'Password', pwHint: 'At least 8 characters', pw2: 'Repeat password', newPw: 'New password', code: 'Recovery code',
-  stocks: s => (s ? s + ' · ' : '') + 'Sign in to see stocks. An account is free and needs no email.', page: s => s + ' · opens as soon as you sign in. An account is free and needs no email.', intro: 'Everything works without an account; your charts, drawings, indicators, bookmarks and settings are kept in this browser. With an account they also follow you to another computer.', noMail: 'No email is asked for. Do not reuse a password from another site.', doSignup: 'Create account', doLogin: 'Sign in', doRecover: 'Change password', forgot: 'I forgot my password', working: 'Working…',
+  stocks: s => (s ? s + ' · ' : '') + 'Sign in to see stocks.', page: s => s + ' · opens as soon as you sign in.', intro: 'Everything works without an account; your charts, drawings, indicators, bookmarks and settings are kept in this browser. With an account they also follow you to another computer.', noMail: 'No email is asked for. Do not reuse a password from another site.', doSignup: 'Create account', doLogin: 'Sign in', doRecover: 'Change password', forgot: 'I forgot my password', working: 'Working…',
   codeTitle: 'Keep your recovery code', codeText: 'You need this code if you forget your password. It is shown only once. There is no email on file, so without it the account cannot be recovered.', copy: 'Copy', copied: 'Copied', kept: 'I have saved it', recovered: 'Password changed. Keep your new recovery code.',
   signedIn: 'Signed in', saved: 'Saved', saving: 'Saving…', notSaved: 'Not saved', never: 'Nothing saved yet', lastSaved: 'Last saved', auto: 'Changes are saved automatically. Image files you inserted stay in this browser only.', saveNow: 'Save now', logout: 'Sign out', logoutHint: 'Signing out keeps the account view separately and opens the guest workspace.', change: 'Change password', nowPw: 'Current password', remove: 'Delete account', removeText: 'The server account and saved view are erased permanently. Separate local backups are not erased.', removeDo: 'Delete for good', back: 'Back', changed: 'Password changed. Other devices were signed out.',
   pickTitle: 'You have a saved view', pickText: 'The view saved in this account differs from the current one. Which one do you want? The other view is kept in this browser as recovery data.', useServer: 'Load the saved view', useLocal: 'Save the current view', later: 'Later', logoutFail: 'Sign-out stopped because saving failed.', logoutAnyway: 'Sign out without saving', expired: 'Your session ended. Please sign in again.',
@@ -164,7 +164,12 @@ function form(fields, submit, run, ...after) {
   return f;
 }
 const link = (text, fn) => el('button', { type: 'button', className: 'pa-link', textContent: text, onclick: fn });
-const tabs = now => el('div', { className: 'pa-tabs' }, ...[['login', T.login], ['signup', T.signup]].map(([k, t]) => el('button', { type: 'button', textContent: t, className: k === now ? 'on' : '', onclick: () => views[k]() })));
+// the sign-up tab appears only while the server takes new members
+const tabs = now => {
+  const tab = k => el('button', { type: 'button', textContent: T[k], className: k === now ? 'on' : '', onclick: () => views[k]() }), row = el('div', { className: 'pa-tabs' }, tab('login'));
+  if (now === 'signup') row.append(tab('signup')); else void api.joinInfo().then(i => { if (i.open === true) row.append(tab('signup')); }, () => {});
+  return row;
+};
 const checkId = v => { if (!/^[A-Za-z]{4,20}$/.test(v)) throw { code: 'invalid_id' }; return v; };
 const same = (a, b) => { if ([...a].length < 8) throw { code: 'invalid_password' }; if (a !== b) throw { code: 'mismatch' }; };
 function ask(title, text, choices) {

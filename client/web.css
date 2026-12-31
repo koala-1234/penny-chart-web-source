@@ -133,7 +133,7 @@ html.penny-web :is(#updateBtn,.vault-sec,.key-guide-again){display:none!importan
 /* Korean brokers are not offered on the web */
 .penny-web .conn-item:has([data-badge=dart]),.penny-web .conn-item:has(#cxBroker),.penny-web .cx-card:has(#cxBroker),.penny-web #openBrokers{display:none!important}
 /* no AI on the web */
-#aiTab,.unified-shelves #deskButtons>#fixedAiChat.fixed-btn,#aiFloat,.vd-drone,[data-tab=ai],[data-rail=ai],[data-panel-key=ai],[data-shelf-action=aiPanel],[data-shelf-action=tradingAgents],#options-tab-models,#options-tab-presets,.nav-group:has(+#options-tab-models),#options-models,#options-presets,#subtabCreation .ext-bar button:nth-child(2),[data-menu-action=settings-models],[data-menu-action=settings-presets],[data-menu-action=panel-ai]{display:none!important}
+#aiTab,.unified-shelves #deskButtons>#fixedAiChat.fixed-btn,#aiFloat,.vd-drone,[data-tab=ai],[data-rail=ai],[data-panel-key=ai],[data-shelf-action=aiPanel],[data-shelf-action=tradingAgents],#options-tab-models,#options-tab-presets,#options-tab-addons,.financial-options .conn-item:has([data-badge=fred]),.nav-group:has(+#options-tab-models),#options-models,#options-presets,#subtabCreation .ext-bar button:nth-child(2),[data-menu-action=settings-models],[data-menu-action=settings-presets],[data-menu-action=panel-ai]{display:none!important}
 
 /* window, tray and Discord settings belong to the installed app; the drawing alert setting below them stays */
 .penny-web #options-system>.op-sec:has(#backgroundOnClose),.penny-web #options-system .discord-settings{display:none!important}
@@ -173,3 +173,4 @@ html.page-front #workspaceHeader #openHome[aria-pressed=true]{background:none;co
 #pennyAccountDialog .pa-sync button{height:34px;padding:0 14px;border:1px solid #3a3a3a;border-radius:8px;background:#262626;color:#eee;cursor:pointer}
 #pennyAccountDialog .pa-sync .sync-row{margin:10px 0 14px}
 #pennyAccountDialog .pa-sync .hint{margin:0;font-size:12.5px;line-height:1.6;color:#adadad}
+.pa-tabs:not(:has(>:nth-child(2))){display:none}

@@ -1,7 +1,7 @@
 const catalog=require('./shelf-catalog.json');
 const sides=['left','top','right','head','bottom'];
 const TICKER_IDS=['ES','NQ','RTY','YM','VIX','DXY','USDKRW','USDJPY','US2Y','US5Y','US10Y','US30Y','US10Y2Y','JP5Y','JP10Y','JP30Y','KR5Y','KR10Y','KR30Y','GOLD','SILVER','COPPER','OIL','BRENT','NATGAS','BTC','ETH'];
-const SHELF_VERSION=21;
+const SHELF_VERSION=22;
 // Per-icon look: a colour, weight (stroke), size and optional highlighted background. Stored as plain ids, never CSS/SVG.
 const PALETTE=['blue','red','green','yellow','orange','purple','cyan','pink','white'],WEIGHTS=['normal','bold'],SIZES=['s','m','l'];
 const defaults={
@@ -18,7 +18,15 @@ const KEY_STYLES={'draw_trend-line':{color:'blue',weight:'bold'},'draw_horizonta
 const LABELED=['screener','compass','heatmap'];
 const keyStyle=action=>KEY_STYLES[action]?{...KEY_STYLES[action]}:undefined;
 // Native tool IDs vary by upstream release; keep only registered tools.
-function defaultShelves(){return Object.fromEntries(sides.map(side=>[side,defaults[side].filter(action=>catalog.actions.includes(action)).map((action,i)=>{const e={uid:side+'-'+i,action,icon:'auto'},style=keyStyle(action);if(LABELED.includes(action))e.label=true;if(style)e.style=style;if(action==='textCell')e.cell={kind:'info',items:[],width:0};if(action==='textCellNews'){e.action='textCell';e.cell={kind:'news',scope:'mixed',width:0};}return e;})]));}
+// 4.1.0: a fresh toolbar starts with the 기능 폴더 holding the launchers; older saved bars get it once (v22 below).
+const FOLDER_DEFAULT=['screener','compass','heatmap'],FOLDER_MAX=30,NOT_IN_FOLDER=['folder','separator','textCell','textCellNote','textCellNews'];
+function addFolder(shelves){
+ const inside=e=>FOLDER_DEFAULT.includes(e.action),at=shelves.top.findIndex(inside),keep=shelves.top.filter(e=>!inside(e));if(keep.length>=64)return shelves;
+ const used=new Set(Object.values(shelves).flat().map(e=>e.uid));let uid='v22-folder',n=1;while(used.has(uid))uid='v22-folder-'+n++;
+ keep.splice(at<0?0:at,0,{uid,action:'folder',icon:'auto',label:true,folder:{name:'',items:[...FOLDER_DEFAULT]}});shelves.top=keep;return shelves;
+}
+function defaultShelves(){return addFolder(baseShelves());}
+function baseShelves(){return Object.fromEntries(sides.map(side=>[side,defaults[side].filter(action=>catalog.actions.includes(action)).map((action,i)=>{const e={uid:side+'-'+i,action,icon:'auto'},style=keyStyle(action);if(LABELED.includes(action))e.label=true;if(style)e.style=style;if(action==='textCell')e.cell={kind:'info',items:[],width:0};if(action==='textCellNews'){e.action='textCell';e.cell={kind:'news',scope:'mixed',width:0};}return e;})]));}
 function validateStyle(s){
  if(s===undefined)return undefined;
  if(!s||typeof s!=='object'||Array.isArray(s)||Object.keys(s).some(k=>!['color','weight','size','emph'].includes(k)))throw Error('아이콘 모양 설정을 확인하세요.');
@@ -31,7 +39,7 @@ function validateStyle(s){
 }
 // A toolbar holds each function once.
 const CELL_SIDES=['head','bottom','top'];
-const REPEAT_ACTIONS=['textCell','separator']; // may appear several times in one toolbar // text cells only make sense on the wide bars
+const REPEAT_ACTIONS=['textCell','separator','folder']; // may appear several times in one toolbar // text cells only make sense on the wide bars
 function dedupeShelves(value){if(!value||typeof value!=='object')return value;return Object.fromEntries(Object.entries(value).map(([side,list])=>{if(!Array.isArray(list))return [side,list];const seen=new Set();return [side,list.filter(e=>{if(e&&e.action==='textCell'&&(!CELL_SIDES.includes(side)||e.cell?.kind==='hint'))return false;if(!e||typeof e!=='object'||seen.has(e.action)&&!REPEAT_ACTIONS.includes(e.action))return !e||typeof e!=='object';seen.add(e.action);return true;})];}));}
 // Text cell settings: market info (ids from the price feed) or a short note, plus an optional fixed width.
 function validateCell(cell,action){
@@ -44,7 +52,17 @@ function validateCell(cell,action){
  if(cell.kind==='info'){const items=cell.items===undefined?[]:cell.items;if(!Array.isArray(items)||items.length>TICKER_IDS.length||new Set(items).size!==items.length||items.some(id=>!TICKER_IDS.includes(id)))throw Error('글씨칸 시세 항목을 확인하세요.');return {kind:'info',items,width};}
  const text=cell.text===undefined?'':cell.text;if(typeof text!=='string'||text.length>120||/[\u0000-\u001f]/.test(text))throw Error('글씨칸 글은 120자 이내여야 합니다.');return {kind:'text',text,width};
 }
-function validateShelves(value){if(!value||typeof value!=='object'||Object.keys(value).some(k=>!sides.includes(k)))throw Error('도구바 위치를 확인하세요.');const seen=new Set();return Object.fromEntries(sides.map(side=>{const entries=value[side],actionsHere=new Set();if(!Array.isArray(entries)||entries.length>64)throw Error('한 도구바에는 최대 64개를 넣을 수 있습니다.');if(side==='bottom'&&entries.filter(e=>e&&e.action==='textCell').length>MAX_BOTTOM_CELLS)throw Error('바텀에는 글씨칸을 최대 '+MAX_BOTTOM_CELLS+'개까지 넣을 수 있습니다.');return [side,entries.map(e=>{if(!e||typeof e.uid!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(e.uid)||seen.has(e.uid)||!catalog.actions.includes(e.action)||!catalog.icons.includes(e.icon))throw Error('아이콘 설정을 확인하세요.');if(e.action==='textCell'&&!CELL_SIDES.includes(side))throw Error('글씨칸은 헤드(맨 위 줄)·바텀(맨 아래 줄)·상단 도구바에서만 쓸 수 있습니다.');if(actionsHere.has(e.action)&&!REPEAT_ACTIONS.includes(e.action))throw Error('같은 도구바에는 같은 기능을 한 번만 넣을 수 있습니다.');actionsHere.add(e.action);seen.add(e.uid);if(e.label!==undefined&&typeof e.label!=='boolean')throw Error('아이콘 글씨 표시 설정을 확인하세요.');const style=validateStyle(e.style),cell=validateCell(e.cell,e.action),out={uid:e.uid,action:e.action,icon:e.icon};if(e.label===true&&!['textCell','separator'].includes(e.action))out.label=true;if(style)out.style=style;if(cell)out.cell=cell;return out;})];}));}
+// 기능 폴더: a short name and the functions inside (ids only, each once).
+function validateFolder(folder,action){
+ if(action!=='folder'){if(folder!==undefined)throw Error('폴더가 아닌 아이콘에는 폴더 설정을 쓸 수 없습니다.');return undefined;}
+ if(folder===undefined)return {name:'',items:[]};
+ if(!folder||typeof folder!=='object'||Array.isArray(folder)||Object.keys(folder).some(k=>!['name','items'].includes(k)))throw Error('폴더 설정을 확인하세요.');
+ const name=folder.name===undefined?'':folder.name,items=folder.items===undefined?[]:folder.items;
+ if(typeof name!=='string'||name.length>20||/[\u0000-\u001f]/.test(name))throw Error('폴더 이름은 20자 이내여야 합니다.');
+ if(!Array.isArray(items)||items.length>FOLDER_MAX||new Set(items).size!==items.length||items.some(id=>!catalog.actions.includes(id)||NOT_IN_FOLDER.includes(id)))throw Error('폴더에 넣은 기능을 확인하세요.');
+ return {name,items:[...items]};
+}
+function validateShelves(value){if(!value||typeof value!=='object'||Object.keys(value).some(k=>!sides.includes(k)))throw Error('도구바 위치를 확인하세요.');const seen=new Set();return Object.fromEntries(sides.map(side=>{const entries=value[side],actionsHere=new Set();if(!Array.isArray(entries)||entries.length>64)throw Error('한 도구바에는 최대 64개를 넣을 수 있습니다.');if(side==='bottom'&&entries.filter(e=>e&&e.action==='textCell').length>MAX_BOTTOM_CELLS)throw Error('바텀에는 글씨칸을 최대 '+MAX_BOTTOM_CELLS+'개까지 넣을 수 있습니다.');return [side,entries.map(e=>{if(!e||typeof e.uid!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(e.uid)||seen.has(e.uid)||!catalog.actions.includes(e.action)||!catalog.icons.includes(e.icon))throw Error('아이콘 설정을 확인하세요.');if(e.action==='textCell'&&!CELL_SIDES.includes(side))throw Error('글씨칸은 헤드(맨 위 줄)·바텀(맨 아래 줄)·상단 도구바에서만 쓸 수 있습니다.');if(actionsHere.has(e.action)&&!REPEAT_ACTIONS.includes(e.action))throw Error('같은 도구바에는 같은 기능을 한 번만 넣을 수 있습니다.');actionsHere.add(e.action);seen.add(e.uid);if(e.label!==undefined&&typeof e.label!=='boolean')throw Error('아이콘 글씨 표시 설정을 확인하세요.');const style=validateStyle(e.style),cell=validateCell(e.cell,e.action),folder=validateFolder(e.folder,e.action),out={uid:e.uid,action:e.action,icon:e.icon};if(e.label===true&&!['textCell','separator'].includes(e.action))out.label=true;if(style)out.style=style;if(cell)out.cell=cell;if(folder)out.folder=folder;return out;})];}));}
 // Per-toolbar show/hide. Hidden toolbars keep their icons so turning them back on restores the layout.
 function validateVisible(value){if(value===undefined)return {top:true,left:true,right:true};if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!sides.includes(k)||typeof value[k]!=='boolean'))throw Error('도구바 표시 설정을 확인하세요.');return Object.fromEntries(sides.map(side=>[side,value[side]!==false]));}
 // Icon + text mode per toolbar (meant for the top bar; text is simply clipped on the narrow side bars).
@@ -52,11 +70,11 @@ function validateLabels(value){if(value===undefined)return {top:false,left:false
 const MAX_BOTTOM_CELLS=3; // bottom bar: connection info (left) and version (right) are fixed, 2-3 text cells in between
 const OLD_LEFT=['draw_cursor','draw_trend-line','draw_horizontal-line','draw_rectangle','draw_text','undo'];
 // icons of functions this version does not have come off a saved toolbar
-const known=list=>Array.isArray(list)?list.filter(e=>REPEAT_ACTIONS.includes(e?.action)||catalog.actions.includes(e?.action)):list;
+const known=list=>Array.isArray(list)?list.filter(e=>REPEAT_ACTIONS.includes(e?.action)||catalog.actions.includes(e?.action)).map(e=>Array.isArray(e.folder?.items)?{...e,folder:{...e.folder,items:e.folder.items.filter(id=>catalog.actions.includes(id))}}:e):list;
 function migrateChrome(saved={}){
  if(saved.shelves&&typeof saved.shelves==='object')saved={...saved,shelves:Object.fromEntries(Object.entries(saved.shelves).map(([side,list])=>[side,known(list)]))};
  let shelves;try{if(saved.shelves){const d=defaultShelves();shelves=validateShelves(dedupeShelves({head:d.head,bottom:d.bottom,...saved.shelves}));}}catch{}
- if(!shelves){shelves=defaultShelves();for(const action of saved.quickActions||[]){if(catalog.actions.includes(action)&&!shelves.top.some(e=>e.action===action))shelves.top.push({uid:'legacy-'+shelves.top.length,action,icon:'auto'});}if(saved.rightOff)shelves.right=[];}
+ const fresh=!shelves;if(fresh){shelves=baseShelves();for(const action of saved.quickActions||[]){if(catalog.actions.includes(action)&&!shelves.top.some(e=>e.action===action))shelves.top.push({uid:'legacy-'+shelves.top.length,action,icon:'auto'});}if(saved.rightOff)shelves.right=[];}
  else if((saved.shelfVersion||1)<9){
   // v2: a left toolbar that still has the old 6-icon default gets the original drawing rail; main tools get their highlight once.
   if(shelves.left.map(e=>e.action).join()===OLD_LEFT.join())shelves.left=defaultShelves().left.map((e,i)=>({...e,uid:'l2-'+i}));
@@ -97,9 +115,11 @@ function migrateChrome(saved={}){
  if((saved.shelfVersion||1)<20)for(const side of Object.keys(shelves))shelves[side]=shelves[side].filter(e=>e.action!=='aiRange');
  // v21: the TradingAgents launcher joins the top bar once; a user who removes it later keeps it removed
  if((saved.shelfVersion||1)<21&&!Object.values(shelves).some(arr=>arr.some(e=>e.action==='tradingAgents'))&&shelves.top.length<64){const used=new Set(Object.values(shelves).flat().map(e=>e.uid));let uid='v21-tradingAgents',n=1;while(used.has(uid))uid='v21-tradingAgents-'+n++;const at=shelves.top.findIndex(e=>e.action==='heatmap');shelves.top.splice(at>=0?at+1:shelves.top.length,0,{uid,action:'tradingAgents',icon:'auto'});}
+ // v22 (4.1.0): the launchers move into one 기능 폴더 on the top bar, once; afterwards the user's own arrangement stays
+ if(fresh||(saved.shelfVersion||1)<22)addFolder(shelves);
  // v5: "글씨 포함" is per icon (entry.label), no longer one switch for the whole bar. A bar that had the old switch on keeps its look.
  if(shelfLabels.top||shelfLabels.left||shelfLabels.right){for(const side of ['top','left','right'])if(shelfLabels[side])shelves[side]=shelves[side].map(e=>['textCell','separator'].includes(e.action)||/^(interval_(?!1mo)|range_)/.test(e.action)?e:{...e,label:true});shelfLabels=validateLabels();}
  return {leftTop:false,leftHidden:[],rightHidden:[],rightOff:false,...saved,leftClassic:saved.leftClassic!==false,shelfVersion:SHELF_VERSION,shelves,shelfVisible,shelfLabels};
 }
-module.exports={TICKER_IDS,validateCell,defaultShelves,validateShelves,validateVisible,validateLabels,dedupeShelves,validateStyle,migrateChrome,PALETTE,SHELF_VERSION};
+module.exports={TICKER_IDS,validateCell,defaultShelves,baseShelves,FOLDER_DEFAULT,validateShelves,validateVisible,validateLabels,dedupeShelves,validateStyle,migrateChrome,PALETTE,SHELF_VERSION};
 

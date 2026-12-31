@@ -318,12 +318,12 @@ const lang=()=>String(`);
   }
   patch('shortcuts-ui.mjs', 'button.textContent=draft[action.id][slot]||', "button.textContent=window.pennyWeb.keyText(draft[action.id][slot]||'')||");
   patch('radial-menu.mjs', "if(t==='Control')return 'Ctrl';if(MODS.includes(t))return t;", "if(window.pennyWeb?.mac&&MODS.includes(t))return {Control:'⌃ Control',Alt:'⌥ Option',Shift:'⇧ Shift',Meta:'⌘ Command'}[t];if(t==='Control')return 'Ctrl';if(MODS.includes(t))return t;");
-  // options: the AI tabs are not on the web; a tab kept from an earlier visit opened an empty page
+  // options: the AI tabs and the add-ons (files the installed app keeps) are not on the web; a tab kept from an earlier visit opened an empty page
   // About: browser reports are not sent automatically. Do not promise desktop-only redaction.
   patch('error-report.mjs', 'API 키와 Windows 사용자 이름은 빼고 복사되며, 어디로도 저절로 보내지 않습니다.', '보고서는 자동으로 전송되지 않습니다. 보내기 전에 API 키나 사용자 이름 등 민감한 정보가 없는지 확인해 주세요.');
   patch('error-report.mjs', 'API keys and the Windows user name are left out, and nothing is sent anywhere on its own.', 'Nothing is sent automatically. Before sharing a report, check that it contains no sensitive information such as API keys or user names.');
-  patch('options-tabs.mjs', "if(panels.has(ALIAS[saved]||saved))", "if(!(window.pennyWeb&&/^(models|presets)$/.test(ALIAS[saved]||saved))&&panels.has(ALIAS[saved]||saved))");
-  patch('options-tabs.mjs', "function select(id){id=ALIAS[id]||id;", "function select(id){id=ALIAS[id]||id;if(window.pennyWeb&&/^(models|presets)$/.test(id))id='connections';");
+  patch('options-tabs.mjs', "if(panels.has(ALIAS[saved]||saved))", "if(!(window.pennyWeb&&/^(models|presets|addons)$/.test(ALIAS[saved]||saved))&&panels.has(ALIAS[saved]||saved))");
+  patch('options-tabs.mjs', "function select(id){id=ALIAS[id]||id;", "function select(id){id=ALIAS[id]||id;if(window.pennyWeb&&/^(models|presets|addons)$/.test(id))id='connections';");
   // a new chart of a split starts with a coin, which everyone can see (it was 005930, which needs signing in)
   patch('app.mjs', "(mode==='toss'?settings.defaultSymbol||'NVDA':'005930')", "(window.pennyWeb?'BTCUSDT':mode==='toss'?settings.defaultSymbol||'NVDA':'005930')");
   patch('app.mjs', "exchange:stockModes.includes(mode)?(", "exchange:stockModes.includes(mode)?window.pennyWeb?'BINANCE':(");
