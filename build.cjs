@@ -151,7 +151,7 @@ const lang=()=>String(`);
   patch('ai-model-picker.mjs', " async function update(data){", " window.addEventListener('penny:ai-keys',()=>{catalog=null;void onChange();});\n async function update(data){");
   { const f = path.join(APP, 'index.html'); let t = read(f); for (const [a, b] of [['src="./assets/ai/openai.svg" alt="">Codex<', 'src="./assets/ai/openai.svg" alt="">OpenAI<'], ['alt="">Claude Code<', 'alt="">Claude<'], ['src="./assets/ai/opencode.svg" alt="">OpenCode<', 'src="./web/gemini.svg" alt="">Gemini<']]) { if (t.split(a).length !== 2) throw Error('index.html: ' + a); t = t.replace(a, b); } write(f, t); }
   // replay: a web copy of the module (client/chart-replay.mjs), made from exactly this PC file
-  if (require('crypto').createHash('sha256').update(read(path.join(R, 'chart-replay.mjs'))).digest('hex').slice(0, 16) !== '6c6249279b01a112') throw Error('chart-replay.mjs of the PC app changed: bring the change into client/chart-replay.mjs, then update this hash');
+  if (require('crypto').createHash('sha256').update(read(path.join(R, 'chart-replay.mjs')).replace(/\r\n/g, '\n')).digest('hex').slice(0, 16) !== '799cb7a3085eb052') throw Error('chart-replay.mjs of the PC app changed: bring the change into client/chart-replay.mjs, then update this hash');
   fs.copyFileSync(path.join(CLIENT, 'chart-replay.mjs'), path.join(APP, 'chart-replay.mjs'));
 
   // the PC app's windows lie over the charts (client/windows.js); child.js gives them the app's functions before anything else runs
