@@ -1,0 +1,200 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Penny script runner</title>
+<script>
+// JavaScript indicator runner. Served as penny-module://script-runner/ into a hidden <iframe sandbox="allow-scripts">
+// with the CSP "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:" (modules.cjs):
+//   · opaque origin: no app bridge (window.tossDesk), no cookies, no app storage
+//   · no network: fetch / XHR / WebSocket / importScripts are all blocked by the CSP (the worker inherits it)
+//   · the user's code runs in a Worker; a run that takes longer than TIMEOUT is stopped (an endless loop cannot freeze the app)
+// The only way in or out is postMessage with the parent page: bars in, plot values out.
+'use strict';
+const TIMEOUT = 6000, MAX_PLOTS = 64, MAX_CODE = 20000, MAX_PINE = 1000000; // built-in Penny Standard program is ~601k chars (3.4.4 runtime.mjs); 600k refused it
+const WORKER = String.raw`
+'use strict';
+const COLORS = ['#878787', '#ff9f40', '#26a69a', '#ef5350', '#979797', '#ffd23f', '#b3b3b3', '#ff6fa8'];
+const MAX_PLOTS = ${MAX_PLOTS};
+let N = 0, EN = false;
+const tr = (ko, en) => EN ? en : ko;
+const fin = Number.isFinite;
+const arr = () => new Array(N).fill(NaN);
+const ser = v => typeof v === 'number' ? new Array(N).fill(v) : Array.from(v, x => (x === null || x === undefined ? NaN : Number(x)));
+const len = (v, what) => { if (!Number.isInteger(v) || v < 1 || v > 5000) throw new Error(what + tr(': 기간은 1~5000 사이 정수여야 합니다.', ': length must be a whole number from 1 to 5000.')); return v; };
+function sma(x, n) { x = ser(x); n = len(n, 'ta.sma'); const o = arr(); let s = 0, c = 0; for (let i = 0; i < N; i++) { if (fin(x[i])) { s += x[i]; c++; } if (i >= n && fin(x[i - n])) { s -= x[i - n]; c--; } if (i >= n - 1 && c === n) o[i] = s / n; } return o; }
+function emaK(x, n, k) { const o = arr(); let prev = NaN, seed = []; for (let i = 0; i < N; i++) { const v = x[i]; if (!fin(v)) continue; if (!fin(prev)) { seed.push(v); if (seed.length === n) { prev = seed.reduce((a, b) => a + b, 0) / n; o[i] = prev; } continue; } prev = v * k + prev * (1 - k); o[i] = prev; } return o; }
+const ema = (x, n) => emaK(ser(x), len(n, 'ta.ema'), 2 / (n + 1));
+const rma = (x, n) => emaK(ser(x), len(n, 'ta.rma'), 1 / n);
+function wma(x, n) { x = ser(x); n = len(n, 'ta.wma'); const o = arr(), d = n * (n + 1) / 2; for (let i = n - 1; i < N; i++) { let s = 0, ok = true; for (let j = 0; j < n; j++) { const v = x[i - j]; if (!fin(v)) { ok = false; break; } s += v * (n - j); } if (ok) o[i] = s / d; } return o; }
+function win(x, n, f, what) { x = ser(x); n = len(n, what); const o = arr(); for (let i = n - 1; i < N; i++) { const w = x.slice(i - n + 1, i + 1); if (w.every(fin)) o[i] = f(w); } return o; }
+const stdev = (x, n) => win(x, n, w => { const m = w.reduce((a, b) => a + b, 0) / w.length; return Math.sqrt(w.reduce((a, b) => a + (b - m) ** 2, 0) / w.length); }, 'ta.stdev');
+const highest = (x, n) => win(x, n, w => Math.max(...w), 'ta.highest');
+const lowest = (x, n) => win(x, n, w => Math.min(...w), 'ta.lowest');
+const sum = (x, n) => win(x, n, w => w.reduce((a, b) => a + b, 0), 'ta.sum');
+function change(x, n = 1) { x = ser(x); n = len(n, 'ta.change'); const o = arr(); for (let i = n; i < N; i++) o[i] = x[i] - x[i - n]; return o; }
+function rsi(x, n) { x = ser(x); const up = arr(), dn = arr(); for (let i = 1; i < N; i++) { const d = x[i] - x[i - 1]; if (fin(d)) { up[i] = Math.max(d, 0); dn[i] = Math.max(-d, 0); } } const a = rma(up, n), b = rma(dn, n), o = arr(); for (let i = 0; i < N; i++) if (fin(a[i]) && fin(b[i])) o[i] = b[i] === 0 ? 100 : 100 - 100 / (1 + a[i] / b[i]); return o; }
+function cross(a, b, up) { a = ser(a); b = ser(b); const o = new Array(N).fill(false); for (let i = 1; i < N; i++) if ([a[i], b[i], a[i - 1], b[i - 1]].every(fin)) o[i] = up ? a[i - 1] <= b[i - 1] && a[i] > b[i] : a[i - 1] >= b[i - 1] && a[i] < b[i]; return o; }
+const hma = (x, n) => { n = len(n, 'ta.hma'); const a = wma(x, Math.floor(n / 2)), b = wma(x, n), d = arr(); for (let i = 0; i < N; i++) if (fin(a[i]) && fin(b[i])) d[i] = 2 * a[i] - b[i]; return wma(d, Math.max(1, Math.round(Math.sqrt(n)))); };
+// pivot value of the bar (right) bars back, reported on the confirming bar (like Pine); left side strictly beyond, right side not beyond
+function pivot(x, left, right, isHigh) { x = ser(x); left = len(left, 'ta.pivot'); right = len(right, 'ta.pivot'); const o = arr(); for (let i = left + right; i < N; i++) { const c = i - right, v = x[c]; if (!fin(v)) continue; let ok = true; for (let k = 1; k <= left && ok; k++) { const q = x[c - k]; if (!fin(q) || (isHigh ? q >= v : q <= v)) ok = false; } for (let k = 1; k <= right && ok; k++) { const q = x[c + k]; if (!fin(q) || (isHigh ? q > v : q < v)) ok = false; } if (ok) o[i] = v; } return o; }
+function barssince(cond) { cond = Array.from(cond); const o = arr(); let last = -1; for (let i = 0; i < N; i++) { if (cond[i]) last = i; if (last >= 0) o[i] = i - last; } return o; }
+const op = f => (a, b) => { const x = ser(a), y = ser(b); return x.map((v, i) => f(v, y[i])); };
+const math = { add: op((a, b) => a + b), sub: op((a, b) => a - b), mul: op((a, b) => a * b), div: op((a, b) => (b === 0 ? NaN : a / b)), max: op(Math.max), min: op(Math.min), abs: x => ser(x).map(Math.abs) };
+self.onmessage = e => {
+  const { code, bars, inputs, pine, security, symbol, lang } = e.data; EN = lang === 'en'; const out = { name: '', overlay: false, plots: [] };
+  const need = [];   // other symbols / timeframes the script asked for (request.security) that the host has not supplied yet
+  let givenInputs = inputs && typeof inputs === 'object' ? inputs : {};
+
+  N = bars.close.length;
+  const B = k => Array.from(bars[k]);
+  const open = B('open'), high = B('high'), low = B('low'), close = B('close'), volume = B('volume'), time = B('time');
+  const hl2 = high.map((h, i) => (h + low[i]) / 2), hlc3 = high.map((h, i) => (h + low[i] + close[i]) / 3), ohlc4 = open.map((o, i) => (o + high[i] + low[i] + close[i]) / 4);
+  const tr = high.map((h, i) => (i === 0 ? h - low[i] : Math.max(h - low[i], Math.abs(h - close[i - 1]), Math.abs(low[i] - close[i - 1]))));
+  const ta = { sma, ema, wma, rma, rsi, stdev, highest, lowest, sum, change, hma, barssince, pivothigh: (a, b, c) => (c === undefined ? pivot(high, a, b, true) : pivot(a, b, c, true)), pivotlow: (a, b, c) => (c === undefined ? pivot(low, a, b, false) : pivot(a, b, c, false)), tr: () => tr.slice(),
+    atr: n => rma(tr, n), crossover: (a, b) => cross(a, b, true), crossunder: (a, b) => cross(a, b, false),
+    macd: (src, fast = 12, slow = 26, signal = 9) => { const m = math.sub(ema(src, fast), ema(src, slow)), s = ema(m, signal); return { macd: m, signal: s, hist: math.sub(m, s) }; },
+    bb: (src, n = 20, mult = 2) => { const mid = sma(src, n), sd = stdev(src, n); return { upper: mid.map((v, i) => v + mult * sd[i]), basis: mid, lower: mid.map((v, i) => v - mult * sd[i]) }; } };
+  const series = f => { const o = arr(); for (let i = 0; i < N; i++) { const v = f(i); o[i] = v === true ? 1 : v === false ? 0 : Number(v); } return o; };
+  const nz = (x, r = 0) => ser(x).map(v => (fin(v) ? v : r));
+  // ---- everything drawn besides plain lines is collected as plain data (no DOM, no app access)
+  const OBJ = { boxes: [], lines: [], labels: [], markers: [], polys: [], fills: [], alerts: [], tables: [], candles: [], barcolor: null, bgcolor: null };
+  const NOTICES = [];
+  const LIM = { boxes: 500, lines: 500, labels: 500, polys: 100, markers: 5000, fills: 32, alerts: 32, tables: 9, candles: 4 };
+  const hex = c => (/^#[0-9a-fA-F]{6}$/.test(c || '') ? String(c).toLowerCase() : null);
+  const hexA = c => (/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(c || '') ? String(c).toLowerCase() : null);   // per-bar plot colours may carry an alpha byte
+  const numOrNull = v => (v === null || v === undefined || v === '' ? null : (fin(Number(v)) ? Number(v) : null));
+  const alphaOf = (a, d) => (a === undefined || a === null ? d : Math.max(0, Math.min(1, Number(a) || 0)));
+  const oneOf = (v, list, d) => (list.indexOf(v) >= 0 ? v : d);
+  const text = (t, n) => String(t === undefined || t === null ? '' : t).slice(0, n || 60);
+  // like TradingView, boxes / lines / labels beyond the limit push the oldest ones out; the other kinds are a hard limit
+  // 3.2.38: the display group of an object, used by the overlay for the per-part show / opacity settings
+  const gr = o => typeof o.grp === 'string' && /^[a-z0-9_]{1,16}$/i.test(o.grp) ? { grp: o.grp } : {};
+  const keep = (kind, o) => { if (OBJ[kind].length >= LIM[kind]) { if (kind === 'boxes' || kind === 'lines' || kind === 'labels' || kind === 'markers' || kind === 'polys') OBJ[kind].shift(); else throw new Error(tr(kind + ' 은(는) 최대 ' + LIM[kind] + '개까지 만들 수 있습니다.', 'At most ' + LIM[kind] + ' ' + kind + ' can be created.')); } OBJ[kind].push(o); return OBJ[kind].length - 1; };
+  const STYLES = ['solid', 'dashed', 'dotted'], PSTYLES = ['line', 'linebr', 'stepline', 'histogram', 'columns', 'circles', 'cross', 'area', 'areabr'];
+  const add = (type, values, title, color, width, extra) => {
+    if (out.plots.length >= MAX_PLOTS) throw new Error(tr('선은 최대 ' + MAX_PLOTS + '개까지 그릴 수 있습니다.', 'At most ' + MAX_PLOTS + ' plots can be drawn.'));
+    const v = ser(values); if (v.length !== N) throw new Error((title || type) + tr(': 값의 개수(' + v.length + ')가 봉 개수(' + N + ')와 다릅니다.', ': ' + v.length + ' values for ' + N + ' bars.'));
+    const ex = extra || {}, plot = { type, title: String(title || type + (out.plots.length + 1)).slice(0, 24), color: hex(color) || COLORS[out.plots.length % COLORS.length], width: Math.max(1, Math.min(4, Number(width) || 1)), values: v.map(x => (fin(x) ? x : null)), style: oneOf(ex.style, PSTYLES, type === 'histogram' ? 'histogram' : 'line'), alpha: alphaOf(ex.alpha, 1) };
+    if (Array.isArray(ex.colors)) { if (ex.colors.length !== N) throw new Error(plot.title + tr(': colors 의 개수(' + ex.colors.length + ')가 봉 개수(' + N + ')와 다릅니다.', ': ' + ex.colors.length + ' colors for ' + N + ' bars.')); plot.colors = ex.colors.map(c => hexA(c)); }
+    plot.hidden = ex.display === 'none' || ex.display === 'data_window' || ex.display === 'status_line' || ex.display === 'price_scale';
+    if (ex.forceOverlay) plot.forceOverlay = true;   // plot(force_overlay = true) of a pane script: drawn on the price chart by the overlay, not in the pane
+    const off = Math.trunc(Number(ex.offset)) || 0;   // plot(offset = n): positive moves the line to the right (later bars), negative to the left
+    if (off && Math.abs(off) < N) { const mv = a => { const o = new Array(N).fill(null); for (let i = 0; i < N; i++) { const j = i - off; if (j >= 0 && j < N) o[i] = a[j]; } return o; }; plot.values = mv(plot.values); if (plot.colors) plot.colors = mv(plot.colors); }
+    out.plots.push(plot); return out.plots.length - 1;
+  };
+  const colorList = (c, what) => { const a = typeof c === 'function' ? Array.from({ length: N }, (_, i) => c(i)) : Array.from(c || []); if (a.length !== N) throw new Error(what + tr(': 개수(' + a.length + ')가 봉 개수(' + N + ')와 다릅니다.', ': ' + a.length + ' values for ' + N + ' bars.')); return a.map(x => hex(x)); };
+  // sink = the same primitives with an object argument; the Pine transpiler (renderer/pine) emits through it
+  const sink = {
+    indicator: o => { o = o || {}; out.name = text(o.name || o.shortName, 30); out.overlay = !!o.overlay; },
+    // notice channel: messages for the user (shown on the chart and in the script window). level = 'info' | 'warn' | 'error'
+    notice: (t, level) => { const s = text(t, 300).trim(); if (!s) return; const l = oneOf(level, ['info', 'warn', 'error'], 'info'); if (NOTICES.length < 20 && !NOTICES.some(n => n.text === s && n.level === l)) NOTICES.push({ level: l, text: s }); },
+    plot: o => add(o.style === 'histogram' || o.style === 'columns' ? 'histogram' : 'line', o.values, o.title, o.color, o.width, { colors: o.colors, style: o.style, alpha: o.alpha, display: o.display, offset: o.offset, forceOverlay: o.forceOverlay }),
+    hline: o => add('line', Number(o.price), o.title, o.color, o.width, { alpha: o.alpha, style: 'line', display: o.display }),
+    fill: o => keep('fills', { a: numOrNull(o.a), b: numOrNull(o.b), color: hex(o.color) || '#636363', alpha: alphaOf(o.alpha, 0.2), colors: Array.isArray(o.colors) && o.colors.length === N ? o.colors.map(c => hex(c)) : null, alphas: Array.isArray(o.alphas) && o.alphas.length === N ? o.alphas.map(a => alphaOf(a, 1)) : null, grad: o.grad && typeof o.grad === 'object' && ['tv', 'bv', 'tc', 'bc'].every(k => Array.isArray(o.grad[k]) && o.grad[k].length === N) ? { tv: o.grad.tv.map(numOrNull), bv: o.grad.bv.map(numOrNull), tc: o.grad.tc.map(hexA), bc: o.grad.bc.map(hexA) } : null, fo: !!o.forceOverlay }),
+    box: o => keep('boxes', { ...gr(o), left: numOrNull(o.left), right: numOrNull(o.right), top: numOrNull(o.top), bottom: numOrNull(o.bottom), borderColor: hex(o.borderColor), borderAlpha: alphaOf(o.borderAlpha, 1), borderWidth: Math.max(0, Math.min(8, Number(o.borderWidth) || 1)), borderStyle: oneOf(o.borderStyle, STYLES, 'solid'), bgColor: hex(o.bgColor), bgAlpha: alphaOf(o.bgAlpha, 0), text: text(o.text, 120), textColor: hex(o.textColor), textSize: oneOf(o.textSize, ['tiny', 'small', 'normal', 'large', 'huge', 'auto'], 'normal'), textHalign: oneOf(o.textHalign, ['left', 'center', 'right'], 'center'), textValign: oneOf(o.textValign, ['top', 'center', 'bottom'], 'center'), xloc: oneOf(o.xloc, ['index', 'time'], 'index'), extend: oneOf(o.extend, ['none', 'left', 'right', 'both'], 'none'), vband: !!o.vband, fo: !!o.forceOverlay }),
+    poly: o => keep('polys', { ...gr(o), pts: (Array.isArray(o.points) ? o.points : []).slice(0, 10000).map(p => ({ x: numOrNull(p && p.x), y: numOrNull(p && p.y) })), closed: !!o.closed, curved: !!o.curved, lineColor: hex(o.lineColor), lineAlpha: alphaOf(o.lineAlpha, 1), fillColor: hex(o.fillColor), fillAlpha: alphaOf(o.fillAlpha, 1), width: Math.max(0, Math.min(8, Number(o.width) || 1)), style: oneOf(o.style, STYLES, 'solid'), xloc: oneOf(o.xloc, ['index', 'time'], 'index'), fo: !!o.forceOverlay }),
+    line: o => keep('lines', { ...gr(o), x1: numOrNull(o.x1), y1: numOrNull(o.y1), x2: numOrNull(o.x2), y2: numOrNull(o.y2), color: hex(o.color) || '#b5b5b5', alpha: alphaOf(o.alpha, 1), width: Math.max(1, Math.min(8, Number(o.width) || 1)), style: oneOf(o.style, STYLES, 'solid'), xloc: oneOf(o.xloc, ['index', 'time'], 'index'), extend: oneOf(o.extend, ['none', 'left', 'right', 'both'], 'none'), fo: !!o.forceOverlay }),
+    label: o => keep('labels', { ...gr(o), x: numOrNull(o.x), y: numOrNull(o.y), text: text(o.text, 60), color: hex(o.color), alpha: alphaOf(o.alpha, 1), textColor: hex(o.textColor) || '#ffffff', size: oneOf(o.size, ['tiny', 'small', 'normal', 'large', 'huge'], 'small'), style: text(o.style || 'down', 24), xloc: oneOf(o.xloc, ['index', 'time'], 'index'), yloc: oneOf(o.yloc, ['price', 'abovebar', 'belowbar'], 'price'), tooltip: text(o.tooltip, 2000), fo: !!o.forceOverlay }),
+    marker: o => keep('markers', { ...gr(o), index: numOrNull(o.index), shape: oneOf(o.shape, ['circle', 'square', 'diamond', 'triangleup', 'triangledown', 'arrowup', 'arrowdown', 'cross', 'xcross', 'flag', 'labelup', 'labeldown', 'char', 'none'], 'circle'), char: text(o.char, 2), position: oneOf(o.position, ['above', 'below', 'absolute', 'top', 'bottom'], 'above'), price: numOrNull(o.price), color: hex(o.color) || '#ffffff', alpha: alphaOf(o.alpha, 1), size: oneOf(o.size, ['tiny', 'small', 'normal', 'large', 'huge'], 'small'), text: text(o.text, 24), textColor: hex(o.textColor), fo: !!o.forceOverlay }),
+    table: o => keep('tables', { ...gr(o),
+      position: oneOf(o.position, ['top_left', 'top_center', 'top_right', 'middle_left', 'middle_center', 'middle_right', 'bottom_left', 'bottom_center', 'bottom_right'], 'top_right'),
+      columns: Math.max(1, Math.min(100, Math.floor(Number(o.columns) || 1))), rows: Math.max(1, Math.min(100, Math.floor(Number(o.rows) || 1))),
+      bgColor: hex(o.bgColor), bgAlpha: alphaOf(o.bgAlpha, 1), frameColor: hex(o.frameColor), frameAlpha: alphaOf(o.frameAlpha, 1), frameWidth: Math.max(0, Math.min(8, Number(o.frameWidth) || 0)),
+      borderColor: hex(o.borderColor), borderAlpha: alphaOf(o.borderAlpha, 1), borderWidth: Math.max(0, Math.min(8, Number(o.borderWidth) || 0)),
+      cells: Array.from(o.cells || []).slice(0, 2500).map(c => ({ col: Math.max(0, Math.floor(Number(c.col) || 0)), row: Math.max(0, Math.floor(Number(c.row) || 0)), text: text(c.text, 160), colspan: Math.max(1, Math.floor(Number(c.colspan) || 1)), rowspan: Math.max(1, Math.floor(Number(c.rowspan) || 1)), textColor: hex(c.textColor), bgColor: hex(c.bgColor), bgAlpha: alphaOf(c.bgAlpha, 1), halign: oneOf(c.halign, ['left', 'center', 'right'], 'center'), valign: oneOf(c.valign, ['top', 'center', 'bottom'], 'center'), size: oneOf(c.size, ['tiny', 'small', 'normal', 'large', 'huge'], 'normal'), width: Math.max(0, Math.min(100, Number(c.width) || 0)), height: Math.max(0, Math.min(100, Number(c.height) || 0)) }))
+    }),
+    strategy: o => { out.strategy = JSON.parse(JSON.stringify(o)); },
+    candles: o => {
+      const col = a => (Array.isArray(a) && a.length === N ? a.map(x => hex(x)) : null);
+      for (const k of ['open', 'high', 'low', 'close']) if (!Array.isArray(o[k]) || o[k].length !== N) throw new Error('plotcandle: ' + k + tr(' 의 개수가 봉 개수와 다릅니다.', ' does not have one value per bar.'));
+      keep('candles', { kind: o.kind === 'plotbar' ? 'bar' : 'candle', title: text(o.title, 24), open: o.open.map(numOrNull), high: o.high.map(numOrNull), low: o.low.map(numOrNull), close: o.close.map(numOrNull), colors: col(o.colors), alphas: Array.isArray(o.alphas) && o.alphas.length === N ? o.alphas.map(a => alphaOf(a, 1)) : null, wickColors: col(o.wickColors), borderColors: col(o.borderColors), fo: !!o.forceOverlay });
+    },
+    // color.new(c, 50) tints the candle, alpha 0 leaves it alone; several barcolor() / bgcolor() calls: a later call wins only on the bars where it has a colour
+    barcolor: o => {
+      const c = colorList(o.colors, 'barcolor'), a = Array.isArray(o.alphas) && o.alphas.length === N ? o.alphas.map(x => alphaOf(x, 1)) : new Array(N).fill(1);
+      if (OBJ.barcolor) for (let i = 0; i < N; i++) if (!c[i] && OBJ.barcolor[i]) { c[i] = OBJ.barcolor[i]; a[i] = OBJ.barcolorAlpha ? OBJ.barcolorAlpha[i] : 1; }
+      OBJ.barcolor = c; OBJ.barcolorAlpha = a;
+    },
+    bgcolor: o => {
+      const c = colorList(o.colors, 'bgcolor'), prev = OBJ.bgcolor, fo = !!o.forceOverlay;
+      let a = Array.isArray(o.alphas) ? o.alphas.map(x => alphaOf(x, 0.2)) : null;
+      if (prev && prev.fo === fo) { a = a || new Array(N).fill(0.2); for (let i = 0; i < N; i++) if (!c[i] && prev.colors[i]) { c[i] = prev.colors[i]; a[i] = prev.alphas ? prev.alphas[i] : 0.2; } }
+      OBJ.bgcolor = { colors: c, alphas: a, fo };
+    },
+    alertcondition: o => keep('alerts', { title: text(o.title, 40), message: text(o.message, 80), series: Array.from(o.series || [], x => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 1000) / 1000 : (x ? 1 : 0))) })
+  };
+  // inputs: declared by the script, values come from the indicator settings (env.inputs); the first run on sample bars records the list
+  const INPUTS = [];
+  const input = (title, def, opts) => {
+    const o = opts || {}, key = String(o.key || title || 'input' + (INPUTS.length + 1)).slice(0, 40), type = o.type || (typeof def === 'boolean' ? 'boolean' : typeof def === 'number' ? 'number' : o.options ? 'select' : /^#[0-9a-fA-F]{6}$/.test(String(def)) ? 'color' : 'string');
+    if (!INPUTS.some(i => i.key === key)) INPUTS.push({ key, type, default: def, label: String(title || key).slice(0, 40), min: o.min, max: o.max, step: o.step, options: Array.isArray(o.options) ? o.options.map(v => ({ label: String(v), value: v })) : undefined, group: o.group });
+    const v = givenInputs[key];
+    return v === undefined || v === null ? def : (type === 'number' ? (fin(Number(v)) ? Number(v) : def) : type === 'boolean' ? !!v : v);
+  };
+  const api = {
+    open, high, low, close, volume, time, hl2, hlc3, ohlc4, bars: time.map((t, i) => ({ time: t, open: open[i], high: high[i], low: low[i], close: close[i], volume: volume[i] })),
+    ta, math, series, nz, na: v => !fin(v), notice: (t, level) => sink.notice(t, level),
+    indicator: (name, opts = {}) => { out.name = String(name || '').slice(0, 30); out.overlay = !!opts.overlay; },
+    plot: (v, t, c, w, opts) => add('line', v, t, c, w, opts), hist: (v, t, c, opts) => add('histogram', v, t, c, 1, opts), hline: (v, t, c) => add('line', Number(v), t, c, 1),
+    input, fill: (a, b, c, al) => sink.fill({ a, b, color: c, alpha: al }),
+    box: (left, right, top, bottom, o) => sink.box({ ...(o || {}), left, right, top, bottom }),
+    line: (x1, y1, x2, y2, o) => sink.line({ ...(o || {}), x1, y1, x2, y2 }),
+    marker: (index, o) => sink.marker({ ...(o || {}), index }),
+    label: (x, y, t, o) => sink.label({ ...(o || {}), x, y, text: t }),
+    barColor: c => sink.barcolor({ colors: c === undefined ? [] : (typeof c === 'function' ? Array.from({ length: N }, (_, i) => c(i)) : c) }),
+    bgColor: (c, a) => sink.bgcolor({ colors: typeof c === 'function' ? Array.from({ length: N }, (_, i) => c(i)) : c, alphas: a === undefined ? null : Array.from({ length: N }, () => a) }),
+    fetch: undefined, importScripts: undefined, XMLHttpRequest: undefined, WebSocket: undefined, postMessage: undefined, self: undefined, globalThis: undefined
+  };
+  try {
+    if (pine) {
+      // code produced by the Pine transpiler: a function body taking env = {bars, inputs, out}
+      const columns = { time, open, high, low, close, volume };
+      new Function('env', '"use strict";\n' + pine)({ bars: columns, inputs: givenInputs, out: sink, symbol: typeof symbol === 'string' ? symbol : '', security: { data: security && typeof security === 'object' ? security : {}, need } });
+      if (need.length) { postMessage({ ok: true, needs: need }); return; }
+    } else {
+      const names = Object.keys(api), fn = new Function(...names, '"use strict";\n' + code);
+      fn(...names.map(k => api[k]));
+    }
+    // "nothing drawn" = judged on the real output: no visible plot with a non-na value, and no box / line / label / marker / table with content,
+    // no fill between plots that both have values, no bar / background colour, no candles, no strategy output (not an error: the conditions may just not be met here)
+    const has = a => Array.isArray(a) && a.some(v => v !== null && v !== undefined && (typeof v !== 'number' || fin(v)));
+    const drawnPlot = out.plots.some(p => !p.hidden && has(p.values));
+    const drawnFill = OBJ.fills.some(f => { const a = out.plots[f.a], b = out.plots[f.b]; return a && b && a.values.some((v, i) => v !== null && b.values[i] !== null); });
+    const drawnObjects = OBJ.boxes.length || OBJ.lines.length || OBJ.polys.length || OBJ.labels.length || OBJ.markers.length || OBJ.candles.length || OBJ.tables.some(t => t.cells.some(c => c.text || c.bgColor)) || drawnFill ||
+      has(OBJ.barcolor) || (OBJ.bgcolor && has(OBJ.bgcolor.colors)) || out.strategy;
+    out.empty = !drawnPlot && !drawnObjects;
+    out.notices = NOTICES;
+    if (!out.plots.length) add('line', arr(), out.name || 'objects', '#888888', 1);   // an indicator needs one series; objects-only scripts get an empty one
+    out.objects = OBJ; out.inputs = INPUTS;
+    postMessage({ ok: true, data: out });
+  } catch (err) {
+    if (need.length) { postMessage({ ok: true, needs: need }); return; }   // the run failed only because the other series is missing: ask the host for it
+    const m = /<anonymous>:(\d+):\d+/.exec(String(err && err.stack || ''));
+    postMessage({ ok: false, error: String(err && err.message || err).slice(0, 300), line: m ? Math.max(1, Number(m[1]) - 3) : 0 });
+  }
+};`;
+const workerUrl = URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }));
+let worker = null, queue = [], busy = false;
+const tr = (lang, ko, en) => lang === 'en' ? en : ko;
+const reply = msg => parent.postMessage({ pennyScript: 'result', ...msg }, '*');
+function next() {
+  if (busy || !queue.length) return;
+  busy = true;
+  const job = queue.shift();
+  if (!worker) worker = new Worker(workerUrl);
+  const w = worker;
+  const kill = () => { w.terminate(); if (worker === w) worker = null; };
+  const done = msg => { clearTimeout(timer); w.onmessage = w.onerror = null; busy = false; reply({ id: job.id, ...msg }); next(); };
+  const timer = setTimeout(() => { kill(); done({ ok: false, error: tr(job.lang, '계산이 ' + TIMEOUT / 1000 + '초 안에 끝나지 않아 멈췄습니다. 끝나지 않는 반복문이 있는지 확인하세요.', 'The calculation did not finish within ' + TIMEOUT / 1000 + ' s and was stopped. Check for a loop that never ends.'), line: 0 }); }, TIMEOUT);
+  w.onmessage = e => done(e.data);
+  w.onerror = e => { e.preventDefault(); kill(); done({ ok: false, error: String(e.message || tr(job.lang, '스크립트 오류', 'Script error')).slice(0, 300), line: Math.max(0, (e.lineno || 0) - 3) }); };
+  w.postMessage({ code: job.code, pine: job.pine, inputs: job.inputs, bars: job.bars, security: job.security, symbol: job.symbol, lang: job.lang });
+}
+addEventListener('message', e => {
+  if (e.source !== parent || !e.data || e.data.pennyScript !== 'run') return;
+  const { id, code, bars, inputs, pine, security, symbol, lang } = e.data;
+  const text = pine === undefined ? code : pine, limit = pine === undefined ? MAX_CODE : MAX_PINE;
+  if (typeof text !== 'string' || text.length > limit || !bars || !bars.close) return reply({ id, ok: false, error: tr(lang, '코드 또는 봉 자료를 확인하세요.', 'Check the code or the bar data.') });
+  queue.push({ id, code, pine, inputs: inputs && typeof inputs === 'object' ? inputs : {}, bars, security: security && typeof security === 'object' ? security : undefined, symbol: typeof symbol === 'string' ? symbol : undefined, lang: lang === 'en' ? 'en' : 'ko' }); next();
+});
+parent.postMessage({ pennyScript: 'ready' }, '*');
+</script>

@@ -1,0 +1,11 @@
+import {t as l10n} from "./i18n.mjs";
+export function initDiscordUI(panel){
+ const section=document.createElement('section');section.className='discord-settings';section.innerHTML=`<h3>${l10n("ui.c0f4a6b16639")}</h3><p class="hint">${l10n("ui.f9d0e1a23331")}</p><label class="check"><input id="discordEnabled" type="checkbox"> ${l10n("ui.a2f86a82a0a7")}</label><p><input id="discordWebhook" type="password" autocomplete="off" placeholder="https://discord.com/api/webhooks/…" aria-label="${l10n("ui.60ad0482107d")}"></p><div class="actions"><button id="discordSave" type="button">${l10n("ui.1f1712acff27")}</button><button id="discordTest" type="button">${l10n("ui.2abc89b2d17c")}</button><button id="discordRemove" type="button">${l10n("ui.4e1f6e0695a7")}</button></div><p id="discordResult" role="status"></p><p class="hint">${l10n("ui.0c6eaece5c60")}</p>`;
+ panel.append(section);const $=id=>section.querySelector('#'+id),show=r=>{if(!r.ok)throw Error(r.error.message);$('discordEnabled').checked=r.data.enabled;$('discordWebhook').placeholder=r.data.configured?l10n("ui.1fab85e40325"):'https://discord.com/api/webhooks/…';$('discordResult').textContent=r.data.lastError||(r.data.configured?l10n("ui.145f2a6265ef"):l10n("ui.172d48009787"));return r.data;};
+ const refresh=()=>window.tossDesk.discordStatus().then(show).catch(e=>$('discordResult').textContent=e.message);
+ const busy=fn=>async()=>{for(const b of section.querySelectorAll('button'))b.disabled=true;try{await fn();}catch(e){$('discordResult').textContent=e.message;}finally{for(const b of section.querySelectorAll('button'))b.disabled=false;}};
+ $('discordSave').onclick=busy(async()=>{show(await window.tossDesk.discordSave({enabled:$('discordEnabled').checked,webhook:$('discordWebhook').value}));$('discordWebhook').value='';});
+ $('discordTest').onclick=busy(async()=>{const r=await window.tossDesk.discordTest();if(!r.ok)throw Error(r.error.message);$('discordResult').textContent=r.data.delivered?l10n("ui.7f5e7e696db4"):r.data.error||l10n("ui.cee1688c48bf");});
+ $('discordRemove').onclick=busy(async()=>{show(await window.tossDesk.discordSave({remove:true,enabled:false}));$('discordWebhook').value='';});
+ document.addEventListener('options:tab',e=>{if(e.detail==='system')void refresh();});void refresh();
+}

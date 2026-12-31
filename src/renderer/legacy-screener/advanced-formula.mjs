@@ -1,0 +1,8 @@
+import {t as l10n} from "../i18n.mjs";
+// Reusable legacy JSON editor. Not mounted by the preset-first screener.
+// Parsing/evaluation remain available to saved screens and AI integrations.
+import {test,validate} from '../formula.mjs';
+export {test as formulaTest};
+export function parseFormula(text){const value=String(text||'').trim();if(!value)return null;let node;try{node=JSON.parse(value);}catch(e){throw Error(l10n("ui.12f8bb93fa56")+e.message);}const errors=validate(node);if(errors.length)throw Error(l10n("ui.501eb7c81483")+errors[0].path+': '+errors[0].message);return node;}
+export function barsNeeded(node){let max=0;const walk=n=>{if(!n||typeof n!=='object')return;for(const [k,v]of Object.entries(n)){if(['period','bars','length','lookback'].includes(k)&&Number.isFinite(Number(v)))max=Math.max(max,Number(v));else if(typeof v==='object')walk(v);}};walk(node);return Math.min(1100,Math.max(140,Math.ceil(max*1.1)+30));}
+export function mountAdvancedEditor(parent,{value='',onChange=()=>{}}={}){const root=document.createElement('details');root.className='advanced';root.innerHTML=`<summary>${l10n("ui.8044dce09892")}</summary><textarea rows="4" spellcheck="false" aria-label="${l10n("ui.e389b7b7880c")}"></textarea><p class="hint" role="status"></p>`;const input=root.querySelector('textarea'),status=root.querySelector('p');input.value=value;const check=()=>{try{parseFormula(input.value);root.classList.remove('bad');status.textContent=input.value.trim()?l10n("ui.13a20128de6b"):l10n("ui.7474c399012d");onChange(input.value);}catch(e){root.classList.add('bad');status.textContent=e.message;}};input.oninput=check;parent.append(root);check();return {root,destroy:()=>root.remove()};}

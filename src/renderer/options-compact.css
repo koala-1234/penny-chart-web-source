@@ -1,0 +1,133 @@
+/* Options use the content width, including in a detached window. */
+#optionsDialog{padding:14px;--settings-gap:10px}
+#optionsDialog .hd-head{margin-bottom:10px;min-height:30px}
+#optionsDialog .options-layout{grid-template-columns:124px minmax(0,1fr);gap:14px;height:min(690px,calc(92vh - 78px))}
+#optionsDialog .options-content{container:settings / inline-size;padding-right:4px;scrollbar-width:thin}
+#optionsDialog .options-nav{gap:2px;padding-right:10px;border-right:1px solid #272727}
+#optionsDialog .options-nav .nav-group{padding:10px 8px 3px;font-size:10px;letter-spacing:.04em;color:#8c8c8c}
+#optionsDialog .options-nav .nav-group:first-child{padding-top:0}
+#optionsDialog .options-nav button{min-height:30px;padding:5px 9px}
+#optionsDialog .options-tab-panel{gap:10px}
+#optionsDialog .options-tab-panel .op-sec{padding:10px 12px;gap:0 16px;border-color:#282828;background:#161616}
+#optionsDialog .options-tab-panel h3{font-size:13px;margin-bottom:6px;color:#aeaeae}
+#optionsDialog .op-row{padding:7px 0;gap:8px;min-width:0}
+#optionsDialog .op-ctrl{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#optionsDialog .op-ctrl>:is(input,select){flex:1 1 120px;min-width:0;max-width:100%}
+#optionsDialog :is(input,select,textarea){box-sizing:border-box}
+#optionsDialog .options-tab-panel button{min-height:30px;white-space:normal}
+#optionsDialog .options-tab-panel :is(input,select){min-height:30px}
+#optionsDialog .cx-card,#optionsDialog .discord-settings{padding:10px 12px}
+#optionsDialog summary{cursor:pointer;outline-offset:4px}
+#optionsDialog summary:focus-visible{outline:2px solid #aeaeae;border-radius:4px}
+#optionsDialog .hint{color:#a8a8a8}
+#optionsDialog #aiOptionsSection{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:transparent}
+#optionsDialog #aiOptionsSection>*{min-width:0;width:100%;box-sizing:border-box}
+#optionsDialog .ai-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#optionsDialog .ai-settings-heading h3{margin:0}
+#optionsDialog .ai-settings-toolbar{display:flex;flex-wrap:wrap;gap:6px}
+#optionsDialog .ai-settings-toolbar button{background:#1f1f1f;border:1px solid #404040;padding:4px 9px}
+#optionsDialog .ai-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#optionsDialog .ai-connection-group{grid-column:1/-1;margin:2px 0 0;font-size:13px;font-weight:650;color:#aaa}
+#optionsDialog #aiOptionsSection .ai-provider-card{display:flex;flex-direction:column;gap:14px;margin:0;padding:18px;border:1px solid #2b2b2b;border-radius:12px;background:linear-gradient(135deg,#1c1c1c,#161616);min-width:0;min-height:152px;box-sizing:border-box}
+#optionsDialog .ai-provider-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#optionsDialog #aiOptionsSection .ai-provider-heading h4{display:flex;align-items:center;gap:11px;margin:0;color:#d4d4d4;font-size:16px;font-weight:600;min-width:0}
+#optionsDialog #aiOptionsSection .ai-provider-heading img{width:28px;height:28px;object-fit:contain;flex:none}
+#optionsDialog .ai-state{flex:none;font-size:11px;line-height:1.5;border:1px solid #434343;border-radius:20px;padding:2px 9px;color:#b8b8b8;background:#232323}
+#optionsDialog .ai-state[data-tone=ready]{color:#8cdbc3;background:#1e1e1e;border-color:#3c3c3c}
+#optionsDialog .ai-provider-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0}
+#optionsDialog .ai-provider-main>button{padding:7px 16px;font-size:13px;background:#292929;border:1px solid #545454;white-space:nowrap}
+#optionsDialog .ai-provider-caption,#optionsDialog #aiGrokState{font-size:11px;color:#b0b0b0;line-height:1.5;overflow-wrap:anywhere;margin:0}
+#optionsDialog .ai-provider-caption{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#optionsDialog .ai-provider-card>.ai-provider-details{margin-top:auto}
+#optionsDialog .ai-provider-details{font-size:11px;color:#b1b1b1;min-width:0}
+#optionsDialog .ai-provider-details>summary{font-size:11px;color:#b1b1b1;line-height:1.6;list-style-position:inside}
+#optionsDialog .ai-provider-details[open]>summary{margin-bottom:8px}
+#optionsDialog #aiOptionsSection .ai-options-status{display:grid;grid-template-columns:1fr;gap:0;padding:0;border:0;background:transparent;border-radius:0;margin:0}
+#optionsDialog #aiOptionsSection .ai-options-status>div{display:grid;grid-template-columns:100px minmax(0,1fr);padding:5px 0;border-top:1px solid #282828;gap:10px;font-size:11px}
+#optionsDialog #aiOptionsSection .ai-options-status>div b{font-weight:500;text-align:right;overflow-wrap:anywhere;color:#b1b1b1}
+#optionsDialog .ai-provider-details p{margin:6px 0;line-height:1.5}
+#optionsDialog .ai-diagnostic-actions{display:flex;gap:6px;margin-top:8px}
+#optionsDialog .ai-api-connection{border-top:1px solid #282828;padding-top:9px;font-size:11px;color:#a8a8a8}
+#optionsDialog .ai-api-connection>summary{color:#a8a8a8}
+#optionsDialog .ai-api-name{margin-left:8px}
+#optionsDialog .ai-api-connection .ai-state{margin-left:8px}
+#optionsDialog .ai-api-body{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#optionsDialog .ai-api-body p{margin:0;line-height:1.5}
+#optionsDialog .ai-api-body .row{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin:0}
+#optionsDialog #aiGrokKey{width:100%;min-width:0;margin:0}
+#optionsDialog #aiTradingSettings{display:block;border:1px solid #2b2b2b;border-radius:8px;background:#161616;padding:11px 12px}
+#optionsDialog #aiTradingSettings>summary{font-size:12px;font-weight:600;color:#aeaeae}
+#optionsDialog .ai-order-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+#optionsDialog .ai-order-grid>div{min-width:0}
+#optionsDialog .ai-order-grid h5{font-size:10px;font-weight:500;color:#a6a6a6;margin:0 0 6px}
+#optionsDialog .ai-order-permissions .op-check{padding:5px 0;min-height:21px;font-size:12px}
+#optionsDialog .ai-order-permissions .op-check input{width:15px;height:15px}
+#optionsDialog .ai-limit-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#optionsDialog .ai-limit-fields>.op-row{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0}
+#optionsDialog .ai-limit-fields .op-label{flex:none;font-size:10px;margin:0;line-height:1.4}
+#optionsDialog .ai-limit-fields input{width:100%;margin:0;font-variant-numeric:tabular-nums}
+#optionsDialog #aiSaveLimits{float:right;margin-top:8px;padding:4px 10px}
+#optionsDialog .ai-order-footer{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid #272727;color:#a8a8a8;font-size:10px;line-height:1.6}
+#optionsDialog .ai-order-footer>.ai-provider-details{flex:0 1 45%}
+#optionsDialog .ai-order-footer .hint{font-size:10px}
+#optionsDialog .ai-connection-help{border-top:1px solid #282828;padding-top:9px;font-size:11px;color:#a8a8a8}
+#optionsDialog .ai-connection-help>summary{color:#a8a8a8}
+#optionsDialog .ai-connection-help p{margin:8px 0;font-size:11px}
+#optionsDialog #aiOptionsResult{font-size:11px;color:#afafaf;line-height:1.5;margin:0}
+#optionsDialog #aiOptionsResult:empty{display:none}
+/* Connections and key security share one tab: short items sit two to a row, an opened item takes the full width. */
+#optionsDialog .conn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;border:0;background:transparent;overflow:visible}
+#optionsDialog .conn-list .conn-item,#optionsDialog .conn-list>.conn-item:first-child{min-width:0;border:1px solid #292929;border-radius:8px;background:#161616;overflow:hidden}
+#optionsDialog .conn-list .conn-item[open]{grid-column:1/-1}
+#optionsDialog .options-tab-panel .vault-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#optionsDialog .vault-sec>h3,#optionsDialog .vault-sec>.v-result,#optionsDialog .vault-sec>.hint{grid-column:1/-1;margin:0}
+#optionsDialog .vault-sec .v-card{margin:0;padding:11px 12px;border-radius:8px;min-width:0}
+#optionsDialog .options-tab-panel .vault-sec>.v-card{grid-column:auto}
+#optionsDialog .options-tab-panel .vault-sec>.v-card:has(#vNew),#optionsDialog .options-tab-panel .vault-sec>.v-card.danger{grid-column:1/-1}
+#optionsDialog .vault-sec .v-card:has(#vNew){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#optionsDialog .vault-sec .v-card:has(#vNew)>:not(label.op-row){grid-column:1/-1}
+#optionsDialog .vault-sec .v-card p{font-size:12px;line-height:1.55}
+#optionsDialog .vault-sec .v-result:empty{display:none}
+@container settings (max-width:660px){
+ #optionsDialog .conn-list{grid-template-columns:1fr}
+ #optionsDialog .options-tab-panel .vault-sec{grid-template-columns:1fr}
+ #optionsDialog .options-tab-panel{grid-template-columns:1fr}
+ #optionsDialog .options-tab-panel .op-sec{grid-template-columns:1fr}
+ #optionsDialog .options-tab-panel>.cx-card,#optionsDialog .options-tab-panel>.half{grid-column:1/-1}
+ #optionsDialog .ai-provider-grid{grid-template-columns:1fr}
+ #optionsDialog #aiOptionsSection .ai-provider-card{min-height:0}
+ #optionsDialog .ai-order-grid{grid-template-columns:1fr;gap:12px}
+ #optionsDialog .ai-order-footer{flex-direction:column;gap:6px}
+ #optionsDialog .ai-look-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #optionsDialog{padding:10px}
+ #optionsDialog .options-layout{grid-template-columns:92px minmax(0,1fr);gap:10px}
+ #optionsDialog .options-nav{padding-right:6px}
+ #optionsDialog .options-nav button{font-size:11px;padding:5px 7px}
+ #optionsDialog .ai-provider-heading{flex-wrap:wrap}
+ #optionsDialog .ai-settings-toolbar button{font-size:11px}
+}
+/* Native drag feedback follows the row edge or destination bookmark group. */
+#watchRows .watch-row.watch-dragging{opacity:.4}
+#watchRows .watch-row.watch-drop-before{box-shadow:inset 0 2px #aeaeae}
+#watchRows .watch-row.watch-drop-after{box-shadow:inset 0 -2px #aeaeae}
+#watchColorTags .color-tag.watch-drop-group{outline:2px solid #aeaeae;outline-offset:1px;background:#3a3a3a}
+#watchRows .watch-row[draggable=true]{cursor:grab}
+#watchRows .watch-row[draggable=true]:active{cursor:grabbing}
+/* 4.0.0: default AI engine row above the connection cards */
+#optionsDialog .ai-default-engine{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#optionsDialog .ai-default-engine label{font-weight:600}
+
+/* 4.0.9: CLI accounts (기본 + 계정 2) */
+#optionsDialog .ai-accounts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#optionsDialog .ai-account{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 9px;border:1px solid #2e2e2e;border-radius:8px;background:#181818}
+#optionsDialog .ai-account.active{border-color:#3d6f5c;background:#17211d}
+#optionsDialog .ai-account-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0}
+#optionsDialog .ai-account-name strong{font-size:12px;color:#e3e3e3}
+#optionsDialog .ai-account-name span{font-size:11.5px;color:#a9a9a9;overflow-wrap:anywhere}
+#optionsDialog .ai-account-name em{font-style:normal;font-size:10px;padding:1px 5px;border-radius:4px;background:#24372f;color:#7fd1ad}
+#optionsDialog .ai-account-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+#optionsDialog .ai-account-actions button,#optionsDialog .ai-account-add{font-size:11.5px;padding:4px 9px}
+#optionsDialog .ai-account-actions button[aria-pressed="true"]{color:#7fd1ad;border-color:#3d6f5c}
+#optionsDialog .ai-account-add{align-self:flex-start}

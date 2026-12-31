@@ -1,0 +1,30 @@
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#141414;color:#dedede;font:14px/1.6 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
+body{display:grid;place-items:center}
+main{width:min(420px,92vw);text-align:center;padding:26px 8px}
+.mascot{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 20px #acacac55)}
+h1{margin:10px 0 6px;font-size:22px;color:#eaeaea;letter-spacing:-.01em}
+.lead{margin:0 0 4px;color:#cccccc}
+.sub{margin:0 0 18px;color:#797979;font-size:12.5px;text-wrap:balance}
+.field{position:relative;margin-bottom:10px}
+#pass{width:100%;height:46px;padding:0 64px 0 14px;border-radius:12px;border:1px solid #3a3a3a;background:#111111;color:#eaeaea;font:inherit;font-size:15px;outline:0}
+#pass:focus{border-color:#9a9a9a;box-shadow:0 0 0 3px #9a9a9a33}
+#eye{position:absolute;right:6px;top:7px;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#a5a5a5;cursor:pointer;font:inherit;font-size:12px}
+#eye:hover{color:#eaeaea;background:#1d1d1d}
+.primary{width:100%;height:46px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c7c7c,#686868);color:#ffffff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.primary:hover:not(:disabled){filter:brightness(1.1)}
+.primary:disabled,#pass:disabled{opacity:.5;cursor:default}
+#msg{min-height:22px;margin:12px 0 4px;color:#ff8a87;font-size:13px}
+#msg.ok{color:#4ed1b0}
+.links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.links button{border:0;background:transparent;color:#aeaeae;cursor:pointer;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px}
+.links button:hover{background:#1d1d1d;color:#aeaeae}
+#forgot{color:#a5a5a5}
+.hint{margin:10px 0 0;color:#696969;font-size:12px;text-wrap:balance}
+#confirm{margin-top:18px;padding:16px;border:1px solid #3b3b3b;border-radius:12px;background:#161616;text-align:left}
+#confirm p{margin:0 0 6px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.row button{height:34px;padding:0 14px;border-radius:8px;border:1px solid #3a3a3a;background:#1d1d1d;color:#d3d3d3;cursor:pointer;font:inherit}
+.row .danger{background:#c0392b;border-color:#c0392b;color:#ffffff;font-weight:700}
+[hidden]{display:none!important}

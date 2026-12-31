@@ -1,0 +1,57 @@
+/* 2.6.5 UI audit fixes: loaded last, overrides earlier option layers */
+
+/* Korean text breaks at word boundaries, not mid-word */
+#optionsDialog,.dock-body,dialog{word-break:keep-all;overflow-wrap:anywhere}
+#optionsDialog input,#optionsDialog textarea,#optionsDialog .folder-link,#optionsDialog code{word-break:normal}
+
+/* short controls never wrap */
+#optionsDialog button,#optionsDialog .cx-badge,#optionsDialog .cx-inline,#optionsDialog .op-label,#optionsDialog .financial-check{white-space:nowrap}
+#optionsDialog .on-bar-chip,#optionsDialog .quick-icon-grid button{white-space:normal}
+
+/* connections: Alpaca range row */
+#optionsDialog .cx-extra{flex-wrap:wrap;row-gap:6px}
+#optionsDialog .cx-inline{flex:0 0 auto}
+#optionsDialog .cx-inline select{width:auto;min-width:180px}
+#optionsDialog #cxAlpacaProgress{flex:1 1 160px;min-width:0}
+#optionsDialog #cxAlpacaRemove{flex:0 0 auto;margin-left:auto}
+/* broker / Alpaca cards: action rows line up at the bottom */
+#optionsDialog .cx-card{display:flex;flex-direction:column}
+#optionsDialog .cx-card>.cx-actions{margin-top:auto;padding-top:4px}
+/* FMP / SEC cards: no blank band above the title */
+#optionsDialog .financial-card>:first-child,#optionsDialog :is(article,.op-sec>div,.op-sec>section)>h4:first-child{margin-top:0}
+#optionsDialog .financial-card{display:flex;flex-direction:column;gap:2px}
+
+/* AI connection cards: same height per row, remove button inside the card */
+#optionsDialog .ai-provider-grid{align-items:stretch}
+#optionsDialog .ai-provider-grid>*{min-width:0}
+#optionsDialog .ai-provider-grid .row{flex-wrap:wrap;min-width:0}
+
+/* setup tab: right column is one column (was split 50/50 leaving a near-empty middle strip) */
+#options-setup .setup-column{grid-template-columns:minmax(0,1fr)!important}
+#options-setup .setup-threshold-card,#options-setup .setup-method-card{grid-column:auto!important;grid-row:auto!important}
+#options-setup .setup-threshold-card .op-row,#options-setup .setup-threshold-card label{min-width:0}
+
+/* presentation: help text needs air above the save button */
+#optionsDialog #options-presentation p.hint{margin:8px 0 10px}
+/* inline text links inside help sentences look like links, not buttons */
+#optionsDialog p.hint button.link{display:inline;padding:0;margin:0;border:0;background:none!important;min-height:0;height:auto;vertical-align:baseline;font:inherit;color:#aeaeae;text-decoration:underline;white-space:nowrap;box-shadow:none}
+
+/* toolbars: sub-tab card has no trash slot, so no reserved bottom space */
+.shelf-editor-window .shelf-editor-card.shelf-tab-card{padding-bottom:10px}
+
+/* shortcut key buttons: long mouse combos wrap inside the button instead of spilling out */
+#optionsDialog #shortcutRows .shortcut-row button{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+
+/* chart drawing rail: when icons overflow, fade the cut edge instead of showing a half icon */
+.oac-rail{-webkit-mask-image:linear-gradient(to bottom,#070707 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#070707 calc(100% - 22px),transparent);scrollbar-width:none}
+
+/* dock tab strip: many panels in one group shrank tabs to 22px and the labels ran into each other */
+.dock-header .dock-tab{flex:0 0 auto;min-width:58px;max-width:140px;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.dock-header .dock-tab[aria-selected=true]{flex-shrink:0;max-width:none}
+
+/* "label text + select" rows had the select glued to the label */
+#brokerDialog label:has(>select),#orderTab label.order-broker,#orderForm .row>label:has(>select){display:inline-flex;align-items:center;gap:8px}
+/* name dialogs (group / tab): button row sat flush under the input */
+#groupForm>.actions,#workspaceNameForm>.actions{margin-top:12px;gap:8px}
+/* 3.2.43: long button names in 종합 패널 설정 / 상단 버튼줄 편집 ("레이어 합치기 (선택한 그림이 속한 레이어들)") take two lines instead of being cut with … */
+#optionsDialog .on-bar-chip>span,#optionsDialog .quick-icon-grid button>span{white-space:normal!important;text-overflow:clip!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25;word-break:keep-all}

@@ -1,0 +1,67 @@
+/* 2.6.7 screener layout: two columns that scroll on their own (AI chat | screen), one scrollbar each.
+   Before, the page scrolled under a fixed chat column and the preset list / result table / symbol box
+   each had a scroll box of their own inside it. Also one control height (34px) and one left edge. */
+html,body{height:100%}
+body,body.with-chat,body.with-chat.chat-folded{display:flex;margin:0;padding:0!important;overflow:hidden}
+.ai-chat{order:-1;position:relative;flex:0 0 360px;width:360px;height:100%;background:var(--ink-1,#0f0f0f)}
+.ai-chat.folded{flex-basis:40px;width:40px}
+.scr-main{flex:1;min-width:0;height:100%;overflow:auto;padding:18px 24px 28px;scrollbar-gutter:stable}
+.scr-main>*{max-width:1320px}
+@media(max-width:1000px){.ai-chat:not(.folded){flex-basis:300px;width:300px}.scr-main{padding:14px 14px 24px}}
+@media(max-width:700px){.ai-chat:not(.folded){flex-basis:260px;width:260px}}
+
+/* header: title left, mode in the middle, actions right, all on one baseline */
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:0 0 14px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.top .titles{flex:1 1 220px;min-width:0}
+.screen-mode{margin:0}
+.top button{height:34px;min-height:34px;padding:0 14px;white-space:nowrap}
+#removeScreen{color:var(--tx-mut,#999999)}#removeScreen:hover{color:#ff9aa2}
+
+/* sections share one left edge and one card style */
+.preset-search-panel,#trendPanel,.filters,.runbar{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--ink-2,#151515)}
+.preset-search-panel{padding:16px 18px}
+.preset-search-head p{margin:4px 0 0}
+.preset-categories{margin:14px 0 12px}
+/* no inner scroll box: the list grows inside the page scroll */
+.preset-search-results{max-height:none!important;overflow:visible!important}
+.preset-search-results>*{min-width:0}
+.preset-count{margin:10px 0 0}
+
+/* filters: every control is 34px */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px}
+.filters .pill select,.filters select{height:34px;min-height:34px;padding:0 30px 0 12px;border-radius:8px;font-weight:600}
+.chip,.chip .label,.chip .x{min-height:34px;height:34px}
+.chip{border-radius:8px}
+.chip.add{width:34px;padding:0;justify-content:center}
+.filters .presets{display:flex;gap:2px;margin-left:auto}
+.filters .presets .ghost{height:34px;min-height:34px}
+/* direct symbol list: a full-width box under the filters instead of a 157px textarea floating between sections */
+#customSymbols{display:block;width:100%;min-height:64px;margin:-4px 0 12px;padding:10px 12px;border-radius:12px;resize:vertical;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.5}
+
+/* run bar: label | input | checkbox | run | stop | status (grows) | progress */
+.runbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:10px 14px}
+.runbar label.inline{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--tx-mut,#999999)}
+.runbar #limit{width:84px;height:34px;min-height:34px}
+.runbar button{height:34px;min-height:34px;padding:0 16px}
+.runbar #status{flex:1 1 240px;min-width:0}
+.runbar progress{flex:0 0 120px;width:120px}
+#scanHint{margin:0 2px 18px}
+
+/* result tools: segmented view switch, then search / sort, count and export to the right */
+.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.tabs>button,.tabs>input,.tabs>select{height:34px;min-height:34px}
+.tabs>button[aria-pressed]{padding:0 14px;color:var(--tx-mut,#999999)}
+.tabs>button[aria-pressed=true]{background:var(--acc-soft,rgba(129,129,129,.16));color:var(--tx,#e8e8e8);border-color:var(--acc-line,rgba(129,129,129,.5))}
+#results{overflow:visible}
+#results table{min-width:640px}
+#results thead th{background:var(--ink-0,#0b0b0b)}
+.failed{margin-top:14px}
+footer{margin-top:24px;color:var(--tx-faint,#696969);font-size:11px}
+
+/* preset list: "전체 보기" spans the whole grid, not one card column */
+.preset-search-results>.preset-show-all{grid-column:1/-1;height:34px;min-height:34px}
+.ai-chat:not(.folded){flex-basis:380px;width:380px}
+.ai-chat{border-right:1px solid var(--line);border-left:0}
+.preset-search-panel.simple .preset-source-badges{display:none}
+
+.preset-dropdown{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.preset-dropdown select{flex:1 1 280px;min-width:220px;height:34px}.preset-dropdown button{height:34px}.preset-dropdown-info{margin:6px 0 0;color:var(--muted,#9f9f9f);font-size:12px;min-height:16px}

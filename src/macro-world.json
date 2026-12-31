@@ -1,0 +1,1626 @@
+{
+ "note": "3.2.11: more 지표 items, all Yahoo symbols checked on 10/29 (price and 3 months of daily bars). g = group in the 지표 options. 'quote' = Yahoo gives the price but no daily history (no small chart). 4.1.0: g 'economy' = FRED series (fred: series id, fu: FRED units), needs the user's free FRED key.",
+ "items": [
+  {
+   "id": "SPX",
+   "y": "^GSPC",
+   "g": "us",
+   "ko": "S&P 500 지수",
+   "en": "S&P 500",
+   "unit": "index",
+   "aka": [
+    "spx",
+    "sp500",
+    "gspc"
+   ]
+  },
+  {
+   "id": "DJI",
+   "y": "^DJI",
+   "g": "us",
+   "ko": "다우존스 지수",
+   "en": "Dow Jones",
+   "unit": "index",
+   "aka": [
+    "dji",
+    "dowjones"
+   ]
+  },
+  {
+   "id": "IXIC",
+   "y": "^IXIC",
+   "g": "us",
+   "ko": "나스닥 종합지수",
+   "en": "Nasdaq Composite",
+   "unit": "index",
+   "aka": [
+    "ixic",
+    "nasdaqcomposite"
+   ]
+  },
+  {
+   "id": "RUT",
+   "y": "^RUT",
+   "g": "us",
+   "ko": "러셀2000 지수",
+   "en": "Russell 2000",
+   "unit": "index",
+   "aka": [
+    "rut",
+    "russell2000"
+   ]
+  },
+  {
+   "id": "SOX",
+   "y": "^SOX",
+   "g": "us",
+   "ko": "필라델피아 반도체 지수",
+   "en": "PHLX Semiconductor",
+   "unit": "index",
+   "aka": [
+    "soxindex",
+    "phlxsemiconductor"
+   ]
+  },
+  {
+   "id": "BKX",
+   "y": "^BKX",
+   "g": "us",
+   "ko": "KBW 은행 지수",
+   "en": "KBW Bank",
+   "unit": "index",
+   "aka": [
+    "bkx",
+    "kbwbank"
+   ]
+  },
+  {
+   "id": "NYFANG",
+   "y": "^NYFANG",
+   "g": "us",
+   "ko": "NYSE FANG+ 지수",
+   "en": "NYSE FANG+",
+   "unit": "index",
+   "aka": [
+    "nyfang"
+   ]
+  },
+  {
+   "id": "TSX",
+   "y": "^GSPTSE",
+   "g": "world",
+   "ko": "캐나다 TSX",
+   "en": "S&P/TSX Composite",
+   "unit": "index",
+   "aka": [
+    "tsx",
+    "gsptse"
+   ]
+  },
+  {
+   "id": "UKX",
+   "y": "^FTSE",
+   "g": "world",
+   "ko": "영국 FTSE 100",
+   "en": "FTSE 100",
+   "unit": "index",
+   "aka": [
+    "ukx",
+    "ftse",
+    "ftse100",
+    "uk100"
+   ]
+  },
+  {
+   "id": "DAX40",
+   "y": "^GDAXI",
+   "g": "world",
+   "ko": "독일 DAX",
+   "en": "DAX",
+   "unit": "index",
+   "aka": [
+    "dax40",
+    "gdaxi",
+    "de40",
+    "germany40"
+   ]
+  },
+  {
+   "id": "CAC40",
+   "y": "^FCHI",
+   "g": "world",
+   "ko": "프랑스 CAC 40",
+   "en": "CAC 40",
+   "unit": "index",
+   "aka": [
+    "cac40",
+    "fchi",
+    "fr40"
+   ]
+  },
+  {
+   "id": "SX5E",
+   "y": "^STOXX50E",
+   "g": "world",
+   "ko": "유로스톡스 50",
+   "en": "Euro Stoxx 50",
+   "unit": "index",
+   "aka": [
+    "sx5e",
+    "stoxx50",
+    "eurostoxx50",
+    "eu50"
+   ]
+  },
+  {
+   "id": "IBEX35",
+   "y": "^IBEX",
+   "g": "world",
+   "ko": "스페인 IBEX 35",
+   "en": "IBEX 35",
+   "unit": "index",
+   "aka": [
+    "ibex35",
+    "es35"
+   ]
+  },
+  {
+   "id": "FTSEMIB",
+   "y": "FTSEMIB.MI",
+   "g": "world",
+   "ko": "이탈리아 FTSE MIB",
+   "en": "FTSE MIB",
+   "unit": "index",
+   "aka": [
+    "ftsemib",
+    "it40"
+   ]
+  },
+  {
+   "id": "AEX",
+   "y": "^AEX",
+   "g": "world",
+   "ko": "네덜란드 AEX",
+   "en": "AEX",
+   "unit": "index",
+   "aka": [
+    "aexindex",
+    "nl25"
+   ]
+  },
+  {
+   "id": "SMI",
+   "y": "^SSMI",
+   "g": "world",
+   "ko": "스위스 SMI",
+   "en": "SMI",
+   "unit": "index",
+   "aka": [
+    "ssmi",
+    "swiss20",
+    "ch20"
+   ]
+  },
+  {
+   "id": "OMXS30",
+   "y": "^OMX",
+   "g": "world",
+   "ko": "스웨덴 OMX 30",
+   "en": "OMX Stockholm 30",
+   "unit": "index",
+   "aka": [
+    "omxs30",
+    "omx30"
+   ]
+  },
+  {
+   "id": "NI225",
+   "y": "^N225",
+   "g": "world",
+   "ko": "일본 닛케이 225",
+   "en": "Nikkei 225",
+   "unit": "index",
+   "aka": [
+    "ni225",
+    "nikkei",
+    "nikkei225",
+    "n225",
+    "jp225"
+   ]
+  },
+  {
+   "id": "KOSPI",
+   "y": "^KS11",
+   "g": "world",
+   "ko": "코스피 지수",
+   "en": "KOSPI",
+   "unit": "index",
+   "aka": [
+    "kospi",
+    "ks11",
+    "코스피"
+   ]
+  },
+  {
+   "id": "KOSDAQ",
+   "y": "^KQ11",
+   "g": "world",
+   "ko": "코스닥 지수",
+   "en": "KOSDAQ",
+   "unit": "index",
+   "aka": [
+    "kosdaq",
+    "kq11",
+    "코스닥"
+   ]
+  },
+  {
+   "id": "ASX200",
+   "y": "^AXJO",
+   "g": "world",
+   "ko": "호주 ASX 200",
+   "en": "S&P/ASX 200",
+   "unit": "index",
+   "aka": [
+    "asx200",
+    "xjo",
+    "axjo",
+    "au200"
+   ]
+  },
+  {
+   "id": "NZ50",
+   "y": "^NZ50",
+   "g": "world",
+   "ko": "뉴질랜드 NZX 50",
+   "en": "NZX 50",
+   "unit": "index",
+   "aka": [
+    "nz50",
+    "nzx50"
+   ]
+  },
+  {
+   "id": "HSI",
+   "y": "^HSI",
+   "g": "world",
+   "ko": "홍콩 항셍",
+   "en": "Hang Seng",
+   "unit": "index",
+   "aka": [
+    "hsi",
+    "hangseng",
+    "hk50"
+   ]
+  },
+  {
+   "id": "HSCEI",
+   "y": "^HSCE",
+   "g": "em",
+   "ko": "홍콩 H지수 (중국기업)",
+   "en": "Hang Seng China Enterprises",
+   "unit": "index",
+   "aka": [
+    "hscei",
+    "hsce",
+    "hshares",
+    "h지수"
+   ]
+  },
+  {
+   "id": "SSEC",
+   "y": "000001.SS",
+   "g": "em",
+   "ko": "중국 상하이 종합",
+   "en": "SSE Composite",
+   "unit": "index",
+   "aka": [
+    "ssec",
+    "shcomp",
+    "shanghai",
+    "000001"
+   ]
+  },
+  {
+   "id": "SZSC",
+   "y": "399001.SZ",
+   "g": "em",
+   "ko": "중국 선전 성분",
+   "en": "Shenzhen Component",
+   "unit": "index",
+   "aka": [
+    "szsc",
+    "shenzhen",
+    "399001"
+   ]
+  },
+  {
+   "id": "TAIEX",
+   "y": "^TWII",
+   "g": "em",
+   "ko": "대만 가권 (TAIEX)",
+   "en": "TAIEX",
+   "unit": "index",
+   "aka": [
+    "taiex",
+    "twii",
+    "taiwan"
+   ]
+  },
+  {
+   "id": "SENSEX",
+   "y": "^BSESN",
+   "g": "em",
+   "ko": "인도 센섹스",
+   "en": "BSE Sensex",
+   "unit": "index",
+   "aka": [
+    "sensex",
+    "bsesn"
+   ]
+  },
+  {
+   "id": "NIFTY",
+   "y": "^NSEI",
+   "g": "em",
+   "ko": "인도 니프티 50",
+   "en": "Nifty 50",
+   "unit": "index",
+   "aka": [
+    "nifty",
+    "nifty50",
+    "nsei"
+   ]
+  },
+  {
+   "id": "NIFTY100",
+   "y": "^CNX100",
+   "g": "em",
+   "ko": "인도 니프티 100",
+   "en": "Nifty 100",
+   "unit": "index",
+   "aka": [
+    "nifty100",
+    "cnx100"
+   ]
+  },
+  {
+   "id": "JKSE",
+   "y": "^JKSE",
+   "g": "em",
+   "ko": "인도네시아 종합 (JCI)",
+   "en": "Jakarta Composite",
+   "unit": "index",
+   "aka": [
+    "jkse",
+    "jakarta"
+   ]
+  },
+  {
+   "id": "KLCI",
+   "y": "^KLSE",
+   "g": "em",
+   "ko": "말레이시아 KLCI",
+   "en": "FTSE Bursa Malaysia KLCI",
+   "unit": "index",
+   "aka": [
+    "klci",
+    "klse"
+   ]
+  },
+  {
+   "id": "SGSTI",
+   "y": "^STI",
+   "g": "em",
+   "ko": "싱가포르 STI",
+   "en": "Straits Times",
+   "unit": "index",
+   "aka": [
+    "stiindex",
+    "straitstimes",
+    "sg30"
+   ]
+  },
+  {
+   "id": "SET",
+   "y": "^SET.BK",
+   "g": "em",
+   "ko": "태국 SET",
+   "en": "SET (Thailand)",
+   "unit": "index",
+   "aka": [
+    "setindex",
+    "thailand"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "PSEI",
+   "y": "PSEI.PS",
+   "g": "em",
+   "ko": "필리핀 PSEi",
+   "en": "PSEi",
+   "unit": "index",
+   "aka": [
+    "psei",
+    "philippines"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "VNINDEX",
+   "y": "^VNINDEX.VN",
+   "g": "em",
+   "ko": "베트남 VN지수",
+   "en": "VN-Index",
+   "unit": "index",
+   "aka": [
+    "vnindex",
+    "vietnam"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "BVSP",
+   "y": "^BVSP",
+   "g": "em",
+   "ko": "브라질 보베스파",
+   "en": "Ibovespa",
+   "unit": "index",
+   "aka": [
+    "bvsp",
+    "ibov",
+    "ibovespa",
+    "bovespa"
+   ]
+  },
+  {
+   "id": "MEXBOL",
+   "y": "^MXX",
+   "g": "em",
+   "ko": "멕시코 IPC",
+   "en": "S&P/BMV IPC",
+   "unit": "index",
+   "aka": [
+    "mexbol",
+    "mxx",
+    "ipc"
+   ]
+  },
+  {
+   "id": "XU100",
+   "y": "XU100.IS",
+   "g": "em",
+   "ko": "튀르키예 BIST 100",
+   "en": "BIST 100",
+   "unit": "index",
+   "aka": [
+    "xu100",
+    "bist100",
+    "turkey"
+   ]
+  },
+  {
+   "id": "TA125",
+   "y": "^TA125.TA",
+   "g": "em",
+   "ko": "이스라엘 TA-125",
+   "en": "TA-125",
+   "unit": "index",
+   "aka": [
+    "ta125"
+   ]
+  },
+  {
+   "id": "JALSH",
+   "y": "^J203.JO",
+   "g": "em",
+   "ko": "남아공 전체주가 (JSE)",
+   "en": "JSE All Share",
+   "unit": "index",
+   "aka": [
+    "jalsh",
+    "j203",
+    "jse",
+    "southafrica"
+   ]
+  },
+  {
+   "id": "EGX30",
+   "y": "^CASE30",
+   "g": "em",
+   "ko": "이집트 EGX 30",
+   "en": "EGX 30",
+   "unit": "index",
+   "aka": [
+    "egx30",
+    "case30",
+    "egypt"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "TASI",
+   "y": "^TASI.SR",
+   "g": "em",
+   "ko": "사우디 타다울 (TASI)",
+   "en": "Tadawul All Share",
+   "unit": "index",
+   "aka": [
+    "tasi",
+    "tadawul",
+    "saudi"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "FADGI",
+   "y": "FADGI.FGI",
+   "g": "em",
+   "ko": "아부다비 ADX",
+   "en": "FTSE ADX General",
+   "unit": "index",
+   "aka": [
+    "fadgi",
+    "abudhabi"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "WIG20",
+   "y": "WIG20.WA",
+   "g": "em",
+   "ko": "폴란드 WIG20",
+   "en": "WIG20",
+   "unit": "index",
+   "aka": [
+    "wig20",
+    "poland"
+   ],
+   "quote": 1
+  },
+  {
+   "id": "USDEUR",
+   "y": "EUR=X",
+   "g": "fx",
+   "ko": "달러·유로",
+   "en": "USD/EUR",
+   "unit": "EUR",
+   "aka": [
+    "usdeur",
+    "eur=x"
+   ]
+  },
+  {
+   "id": "USDGBP",
+   "y": "GBP=X",
+   "g": "fx",
+   "ko": "달러·파운드",
+   "en": "USD/GBP",
+   "unit": "GBP",
+   "aka": [
+    "usdgbp",
+    "gbp=x"
+   ]
+  },
+  {
+   "id": "USDCHF",
+   "y": "CHF=X",
+   "g": "fx",
+   "ko": "달러·스위스프랑",
+   "en": "USD/CHF",
+   "unit": "CHF",
+   "aka": [
+    "usdchf",
+    "chf=x"
+   ]
+  },
+  {
+   "id": "USDCAD",
+   "y": "CAD=X",
+   "g": "fx",
+   "ko": "달러·캐나다달러",
+   "en": "USD/CAD",
+   "unit": "CAD",
+   "aka": [
+    "usdcad",
+    "cad=x"
+   ]
+  },
+  {
+   "id": "USDAUD",
+   "y": "AUD=X",
+   "g": "fx",
+   "ko": "달러·호주달러",
+   "en": "USD/AUD",
+   "unit": "AUD",
+   "aka": [
+    "usdaud",
+    "aud=x"
+   ]
+  },
+  {
+   "id": "USDNZD",
+   "y": "NZD=X",
+   "g": "fx",
+   "ko": "달러·뉴질랜드달러",
+   "en": "USD/NZD",
+   "unit": "NZD",
+   "aka": [
+    "usdnzd",
+    "nzd=x"
+   ]
+  },
+  {
+   "id": "USDCNY",
+   "y": "CNY=X",
+   "g": "fx",
+   "ko": "달러·위안",
+   "en": "USD/CNY",
+   "unit": "CNY",
+   "aka": [
+    "usdcny",
+    "usdcnh",
+    "cny=x"
+   ]
+  },
+  {
+   "id": "USDHKD",
+   "y": "HKD=X",
+   "g": "fx",
+   "ko": "달러·홍콩달러",
+   "en": "USD/HKD",
+   "unit": "HKD",
+   "aka": [
+    "usdhkd",
+    "hkd=x"
+   ]
+  },
+  {
+   "id": "USDSGD",
+   "y": "SGD=X",
+   "g": "fx",
+   "ko": "달러·싱가포르달러",
+   "en": "USD/SGD",
+   "unit": "SGD",
+   "aka": [
+    "usdsgd",
+    "sgd=x"
+   ]
+  },
+  {
+   "id": "EURKRW",
+   "y": "EURKRW=X",
+   "g": "fx",
+   "ko": "유로·원",
+   "en": "EUR/KRW",
+   "unit": "KRW",
+   "aka": [
+    "eurkrw"
+   ]
+  },
+  {
+   "id": "JPYKRW",
+   "y": "JPYKRW=X",
+   "g": "fx",
+   "ko": "엔·원 (1엔)",
+   "en": "JPY/KRW",
+   "unit": "KRW",
+   "aka": [
+    "jpykrw"
+   ]
+  },
+  {
+   "id": "USDINR",
+   "y": "INR=X",
+   "g": "emfx",
+   "ko": "달러·인도루피",
+   "en": "USD/INR",
+   "unit": "INR",
+   "aka": [
+    "usdinr",
+    "inr=x"
+   ]
+  },
+  {
+   "id": "USDIDR",
+   "y": "IDR=X",
+   "g": "emfx",
+   "ko": "달러·인도네시아루피아",
+   "en": "USD/IDR",
+   "unit": "IDR",
+   "aka": [
+    "usdidr",
+    "idr=x"
+   ]
+  },
+  {
+   "id": "USDTHB",
+   "y": "THB=X",
+   "g": "emfx",
+   "ko": "달러·태국바트",
+   "en": "USD/THB",
+   "unit": "THB",
+   "aka": [
+    "usdthb",
+    "thb=x"
+   ]
+  },
+  {
+   "id": "USDPHP",
+   "y": "PHP=X",
+   "g": "emfx",
+   "ko": "달러·필리핀페소",
+   "en": "USD/PHP",
+   "unit": "PHP",
+   "aka": [
+    "usdphp",
+    "php=x"
+   ]
+  },
+  {
+   "id": "USDVND",
+   "y": "VND=X",
+   "g": "emfx",
+   "ko": "달러·베트남동",
+   "en": "USD/VND",
+   "unit": "VND",
+   "aka": [
+    "usdvnd",
+    "vnd=x"
+   ]
+  },
+  {
+   "id": "USDMYR",
+   "y": "MYR=X",
+   "g": "emfx",
+   "ko": "달러·말레이시아링깃",
+   "en": "USD/MYR",
+   "unit": "MYR",
+   "aka": [
+    "usdmyr",
+    "myr=x"
+   ]
+  },
+  {
+   "id": "USDPKR",
+   "y": "PKR=X",
+   "g": "emfx",
+   "ko": "달러·파키스탄루피",
+   "en": "USD/PKR",
+   "unit": "PKR",
+   "aka": [
+    "usdpkr",
+    "pkr=x"
+   ]
+  },
+  {
+   "id": "USDBDT",
+   "y": "BDT=X",
+   "g": "emfx",
+   "ko": "달러·방글라데시타카",
+   "en": "USD/BDT",
+   "unit": "BDT",
+   "aka": [
+    "usdbdt",
+    "bdt=x"
+   ]
+  },
+  {
+   "id": "USDLKR",
+   "y": "LKR=X",
+   "g": "emfx",
+   "ko": "달러·스리랑카루피",
+   "en": "USD/LKR",
+   "unit": "LKR",
+   "aka": [
+    "usdlkr",
+    "lkr=x"
+   ]
+  },
+  {
+   "id": "USDBRL",
+   "y": "BRL=X",
+   "g": "emfx",
+   "ko": "달러·브라질헤알",
+   "en": "USD/BRL",
+   "unit": "BRL",
+   "aka": [
+    "usdbrl",
+    "brl=x"
+   ]
+  },
+  {
+   "id": "USDMXN",
+   "y": "MXN=X",
+   "g": "emfx",
+   "ko": "달러·멕시코페소",
+   "en": "USD/MXN",
+   "unit": "MXN",
+   "aka": [
+    "usdmxn",
+    "mxn=x"
+   ]
+  },
+  {
+   "id": "USDARS",
+   "y": "ARS=X",
+   "g": "emfx",
+   "ko": "달러·아르헨티나페소",
+   "en": "USD/ARS",
+   "unit": "ARS",
+   "aka": [
+    "usdars",
+    "ars=x"
+   ]
+  },
+  {
+   "id": "USDCLP",
+   "y": "CLP=X",
+   "g": "emfx",
+   "ko": "달러·칠레페소",
+   "en": "USD/CLP",
+   "unit": "CLP",
+   "aka": [
+    "usdclp",
+    "clp=x"
+   ]
+  },
+  {
+   "id": "USDCOP",
+   "y": "COP=X",
+   "g": "emfx",
+   "ko": "달러·콜롬비아페소",
+   "en": "USD/COP",
+   "unit": "COP",
+   "aka": [
+    "usdcop",
+    "cop=x"
+   ]
+  },
+  {
+   "id": "USDPEN",
+   "y": "PEN=X",
+   "g": "emfx",
+   "ko": "달러·페루솔",
+   "en": "USD/PEN",
+   "unit": "PEN",
+   "aka": [
+    "usdpen",
+    "pen=x"
+   ]
+  },
+  {
+   "id": "USDTRY",
+   "y": "TRY=X",
+   "g": "emfx",
+   "ko": "달러·튀르키예리라",
+   "en": "USD/TRY",
+   "unit": "TRY",
+   "aka": [
+    "usdtry",
+    "try=x"
+   ]
+  },
+  {
+   "id": "USDZAR",
+   "y": "ZAR=X",
+   "g": "emfx",
+   "ko": "달러·남아공랜드",
+   "en": "USD/ZAR",
+   "unit": "ZAR",
+   "aka": [
+    "usdzar",
+    "zar=x"
+   ]
+  },
+  {
+   "id": "USDEGP",
+   "y": "EGP=X",
+   "g": "emfx",
+   "ko": "달러·이집트파운드",
+   "en": "USD/EGP",
+   "unit": "EGP",
+   "aka": [
+    "usdegp",
+    "egp=x"
+   ]
+  },
+  {
+   "id": "USDNGN",
+   "y": "NGN=X",
+   "g": "emfx",
+   "ko": "달러·나이지리아나이라",
+   "en": "USD/NGN",
+   "unit": "NGN",
+   "aka": [
+    "usdngn",
+    "ngn=x"
+   ]
+  },
+  {
+   "id": "USDKES",
+   "y": "KES=X",
+   "g": "emfx",
+   "ko": "달러·케냐실링",
+   "en": "USD/KES",
+   "unit": "KES",
+   "aka": [
+    "usdkes",
+    "kes=x"
+   ]
+  },
+  {
+   "id": "USDRUB",
+   "y": "RUB=X",
+   "g": "emfx",
+   "ko": "달러·러시아루블",
+   "en": "USD/RUB",
+   "unit": "RUB",
+   "aka": [
+    "usdrub",
+    "rub=x"
+   ]
+  },
+  {
+   "id": "USDPLN",
+   "y": "PLN=X",
+   "g": "emfx",
+   "ko": "달러·폴란드즐로티",
+   "en": "USD/PLN",
+   "unit": "PLN",
+   "aka": [
+    "usdpln",
+    "pln=x"
+   ]
+  },
+  {
+   "id": "USDHUF",
+   "y": "HUF=X",
+   "g": "emfx",
+   "ko": "달러·헝가리포린트",
+   "en": "USD/HUF",
+   "unit": "HUF",
+   "aka": [
+    "usdhuf",
+    "huf=x"
+   ]
+  },
+  {
+   "id": "USDSAR",
+   "y": "SAR=X",
+   "g": "emfx",
+   "ko": "달러·사우디리얄",
+   "en": "USD/SAR",
+   "unit": "SAR",
+   "aka": [
+    "usdsar",
+    "sar=x"
+   ]
+  },
+  {
+   "id": "USDAED",
+   "y": "AED=X",
+   "g": "emfx",
+   "ko": "달러·UAE디르함",
+   "en": "USD/AED",
+   "unit": "AED",
+   "aka": [
+    "usdaed",
+    "aed=x"
+   ]
+  },
+  {
+   "id": "USDILS",
+   "y": "ILS=X",
+   "g": "emfx",
+   "ko": "달러·이스라엘셰켈",
+   "en": "USD/ILS",
+   "unit": "ILS",
+   "aka": [
+    "usdils",
+    "ils=x"
+   ]
+  },
+  {
+   "id": "PLATINUM",
+   "y": "PL=F",
+   "g": "commodity",
+   "ko": "백금 선물",
+   "en": "Platinum futures",
+   "unit": "USD",
+   "aka": [
+    "platinum",
+    "pl1!",
+    "xptusd",
+    "백금"
+   ]
+  },
+  {
+   "id": "PALLADIUM",
+   "y": "PA=F",
+   "g": "commodity",
+   "ko": "팔라듐 선물",
+   "en": "Palladium futures",
+   "unit": "USD",
+   "aka": [
+    "palladium",
+    "pa1!",
+    "xpdusd",
+    "팔라듐"
+   ]
+  },
+  {
+   "id": "ALUMINUM",
+   "y": "ALI=F",
+   "g": "commodity",
+   "ko": "알루미늄 선물",
+   "en": "Aluminum futures",
+   "unit": "USD",
+   "aka": [
+    "aluminum",
+    "aluminium",
+    "ali1!",
+    "알루미늄"
+   ]
+  },
+  {
+   "id": "GASOLINE",
+   "y": "RB=F",
+   "g": "commodity",
+   "ko": "휘발유 선물 (RBOB)",
+   "en": "RBOB gasoline futures",
+   "unit": "USD",
+   "aka": [
+    "gasoline",
+    "rbob",
+    "rb1!",
+    "휘발유"
+   ]
+  },
+  {
+   "id": "HEATOIL",
+   "y": "HO=F",
+   "g": "commodity",
+   "ko": "난방유 선물",
+   "en": "Heating oil futures",
+   "unit": "USD",
+   "aka": [
+    "heatingoil",
+    "heatoil",
+    "ho1!",
+    "난방유"
+   ]
+  },
+  {
+   "id": "ZC",
+   "y": "ZC=F",
+   "g": "commodity",
+   "ko": "옥수수 선물",
+   "en": "Corn futures",
+   "unit": "USc",
+   "aka": [
+    "zc1!",
+    "옥수수",
+    "corn1!",
+    "cornfutures"
+   ]
+  },
+  {
+   "id": "WHEAT",
+   "y": "ZW=F",
+   "g": "commodity",
+   "ko": "밀 선물",
+   "en": "Wheat futures",
+   "unit": "USc",
+   "aka": [
+    "wheat",
+    "zw1!",
+    "밀"
+   ]
+  },
+  {
+   "id": "SOYBEAN",
+   "y": "ZS=F",
+   "g": "commodity",
+   "ko": "대두 선물",
+   "en": "Soybean futures",
+   "unit": "USc",
+   "aka": [
+    "soybean",
+    "soybeans",
+    "zs1!",
+    "대두",
+    "콩"
+   ]
+  },
+  {
+   "id": "COFFEE",
+   "y": "KC=F",
+   "g": "commodity",
+   "ko": "커피 선물",
+   "en": "Coffee futures",
+   "unit": "USc",
+   "aka": [
+    "coffee",
+    "kc1!",
+    "커피"
+   ]
+  },
+  {
+   "id": "SUGAR",
+   "y": "SB=F",
+   "g": "commodity",
+   "ko": "설탕 선물",
+   "en": "Sugar futures",
+   "unit": "USc",
+   "aka": [
+    "sugar",
+    "sb1!",
+    "설탕"
+   ]
+  },
+  {
+   "id": "COCOA",
+   "y": "CC=F",
+   "g": "commodity",
+   "ko": "코코아 선물",
+   "en": "Cocoa futures",
+   "unit": "USD",
+   "aka": [
+    "cocoa",
+    "cc1!",
+    "코코아"
+   ]
+  },
+  {
+   "id": "COTTON",
+   "y": "CT=F",
+   "g": "commodity",
+   "ko": "면화 선물",
+   "en": "Cotton futures",
+   "unit": "USc",
+   "aka": [
+    "cotton",
+    "ct1!",
+    "면화"
+   ]
+  },
+  {
+   "id": "CATTLE",
+   "y": "LE=F",
+   "g": "commodity",
+   "ko": "생우 선물",
+   "en": "Live cattle futures",
+   "unit": "USc",
+   "aka": [
+    "cattle",
+    "livecattle",
+    "le1!",
+    "생우"
+   ]
+  },
+  {
+   "id": "HOGS",
+   "y": "HE=F",
+   "g": "commodity",
+   "ko": "돈육 선물",
+   "en": "Lean hog futures",
+   "unit": "USc",
+   "aka": [
+    "hogs",
+    "leanhogs",
+    "he1!",
+    "돈육"
+   ]
+  },
+  {
+   "id": "US3M",
+   "y": "^IRX",
+   "g": "rates",
+   "ko": "미국 3개월 국채",
+   "en": "US 13-week T-bill",
+   "unit": "%",
+   "aka": [
+    "us3m",
+    "irx",
+    "us03my"
+   ]
+  },
+  {
+   "id": "ZN",
+   "y": "ZN=F",
+   "g": "rates",
+   "ko": "미국 10년 국채 선물",
+   "en": "10-year T-note futures",
+   "unit": "pt",
+   "aka": [
+    "zn1!",
+    "tnotefutures"
+   ]
+  },
+  {
+   "id": "ZB",
+   "y": "ZB=F",
+   "g": "rates",
+   "ko": "미국 30년 국채 선물",
+   "en": "T-bond futures",
+   "unit": "pt",
+   "aka": [
+    "zb1!",
+    "tbondfutures"
+   ]
+  },
+  {
+   "id": "ZT",
+   "y": "ZT=F",
+   "g": "rates",
+   "ko": "미국 2년 국채 선물",
+   "en": "2-year T-note futures",
+   "unit": "pt",
+   "aka": [
+    "zt1!"
+   ]
+  },
+  {
+   "id": "VXN",
+   "y": "^VXN",
+   "g": "vol",
+   "ko": "나스닥100 변동성 (VXN)",
+   "en": "Nasdaq-100 volatility",
+   "unit": "index",
+   "aka": [
+    "vxn"
+   ]
+  },
+  {
+   "id": "VIX3M",
+   "y": "^VIX3M",
+   "g": "vol",
+   "ko": "VIX 3개월",
+   "en": "VIX 3-month",
+   "unit": "index",
+   "aka": [
+    "vix3m"
+   ]
+  },
+  {
+   "id": "VVIX",
+   "y": "^VVIX",
+   "g": "vol",
+   "ko": "VIX의 변동성 (VVIX)",
+   "en": "VVIX",
+   "unit": "index",
+   "aka": [
+    "vvix"
+   ]
+  },
+  {
+   "id": "SKEW",
+   "y": "^SKEW",
+   "g": "vol",
+   "ko": "CBOE SKEW 지수",
+   "en": "CBOE SKEW",
+   "unit": "index",
+   "aka": [
+    "skewindex",
+    "cboeskew"
+   ]
+  },
+  {
+   "id": "OVX",
+   "y": "^OVX",
+   "g": "vol",
+   "ko": "원유 변동성 (OVX)",
+   "en": "Crude oil volatility",
+   "unit": "index",
+   "aka": [
+    "ovx"
+   ]
+  },
+  {
+   "id": "GVZ",
+   "y": "^GVZ",
+   "g": "vol",
+   "ko": "금 변동성 (GVZ)",
+   "en": "Gold volatility",
+   "unit": "index",
+   "aka": [
+    "gvz"
+   ]
+  },
+  {
+   "id": "XRPUSD",
+   "y": "XRP-USD",
+   "g": "crypto",
+   "ko": "리플",
+   "en": "XRP",
+   "unit": "USD",
+   "utc0": 1,
+   "aka": [
+    "xrpusd",
+    "ripple"
+   ]
+  },
+  {
+   "id": "BNB",
+   "y": "BNB-USD",
+   "g": "crypto",
+   "ko": "바이낸스코인",
+   "en": "BNB",
+   "unit": "USD",
+   "utc0": 1,
+   "aka": [
+    "bnbusd"
+   ]
+  },
+  {
+   "id": "DOGE",
+   "y": "DOGE-USD",
+   "g": "crypto",
+   "ko": "도지코인",
+   "en": "Dogecoin",
+   "unit": "USD",
+   "utc0": 1,
+   "aka": [
+    "dogeusd",
+    "dogecoin"
+   ]
+  },
+  {
+   "id": "ADA",
+   "y": "ADA-USD",
+   "g": "crypto",
+   "ko": "에이다",
+   "en": "Cardano",
+   "unit": "USD",
+   "utc0": 1,
+   "aka": [
+    "adausd",
+    "cardano"
+   ]
+  },
+  {
+   "id": "USCPI",
+   "fred": "CPIAUCSL",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 CPI (전년 대비)",
+   "en": "US CPI (YoY)",
+   "unit": "%",
+   "aka": [
+    "cpi",
+    "물가",
+    "소비자물가"
+   ]
+  },
+  {
+   "id": "USCORECPI",
+   "fred": "CPILFESL",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 근원 CPI (전년 대비)",
+   "en": "US core CPI (YoY)",
+   "unit": "%",
+   "aka": [
+    "corecpi",
+    "근원물가"
+   ]
+  },
+  {
+   "id": "USPCE",
+   "fred": "PCEPI",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 PCE 물가 (전년 대비)",
+   "en": "US PCE prices (YoY)",
+   "unit": "%",
+   "aka": [
+    "pce"
+   ]
+  },
+  {
+   "id": "USCOREPCE",
+   "fred": "PCEPILFE",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 근원 PCE (전년 대비)",
+   "en": "US core PCE (YoY)",
+   "unit": "%",
+   "aka": [
+    "corepce",
+    "근원pce"
+   ]
+  },
+  {
+   "id": "USPPI",
+   "fred": "PPIFIS",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 PPI 최종수요 (전년 대비)",
+   "en": "US PPI final demand (YoY)",
+   "unit": "%",
+   "aka": [
+    "ppi",
+    "생산자물가"
+   ]
+  },
+  {
+   "id": "USBEI10",
+   "fred": "T10YIE",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 10년 기대인플레이션",
+   "en": "US 10Y breakeven inflation",
+   "unit": "%",
+   "aka": [
+    "breakeven",
+    "기대인플레"
+   ]
+  },
+  {
+   "id": "USFEDRATE",
+   "fred": "DFEDTARU",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 기준금리 (목표 상단)",
+   "en": "Fed funds target (upper)",
+   "unit": "%",
+   "aka": [
+    "fomc",
+    "fedfunds",
+    "기준금리"
+   ]
+  },
+  {
+   "id": "USREAL10",
+   "fred": "DFII10",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 10년 실질금리",
+   "en": "US 10Y real yield",
+   "unit": "%",
+   "aka": [
+    "tips",
+    "실질금리"
+   ]
+  },
+  {
+   "id": "USHYOAS",
+   "fred": "BAMLH0A0HYM2",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 하이일드 스프레드",
+   "en": "US high yield spread",
+   "unit": "%",
+   "aka": [
+    "hyoas",
+    "하이일드",
+    "신용스프레드"
+   ]
+  },
+  {
+   "id": "USUNEMP",
+   "fred": "UNRATE",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 실업률",
+   "en": "US unemployment rate",
+   "unit": "%",
+   "aka": [
+    "unrate",
+    "실업률",
+    "고용"
+   ]
+  },
+  {
+   "id": "USNFP",
+   "fred": "PAYEMS",
+   "fu": "chg",
+   "g": "economy",
+   "ko": "미국 비농업 고용 증감 (천 명)",
+   "en": "US nonfarm payrolls change (thousands)",
+   "unit": "K",
+   "aka": [
+    "nfp",
+    "payrolls",
+    "비농업",
+    "고용"
+   ]
+  },
+  {
+   "id": "USCLAIMS",
+   "fred": "ICSA",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 신규 실업수당 청구 (건)",
+   "en": "US initial jobless claims",
+   "unit": "count",
+   "aka": [
+    "icsa",
+    "실업수당",
+    "고용"
+   ]
+  },
+  {
+   "id": "USJOLTS",
+   "fred": "JTSJOL",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 구인 건수 JOLTS (천 건)",
+   "en": "US job openings, JOLTS (thousands)",
+   "unit": "K",
+   "aka": [
+    "jolts",
+    "구인",
+    "고용"
+   ]
+  },
+  {
+   "id": "USWAGE",
+   "fred": "CES0500000003",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 시간당 임금 (전년 대비)",
+   "en": "US average hourly earnings (YoY)",
+   "unit": "%",
+   "aka": [
+    "wage",
+    "임금",
+    "고용"
+   ]
+  },
+  {
+   "id": "USGDP",
+   "fred": "A191RL1Q225SBEA",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미국 실질 GDP (전기 대비 연율)",
+   "en": "US real GDP (QoQ annualized)",
+   "unit": "%",
+   "aka": [
+    "gdp",
+    "성장률"
+   ]
+  },
+  {
+   "id": "USRETAIL",
+   "fred": "RSAFS",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 소매판매 (전년 대비)",
+   "en": "US retail sales (YoY)",
+   "unit": "%",
+   "aka": [
+    "retail",
+    "소매판매"
+   ]
+  },
+  {
+   "id": "USUMICH",
+   "fred": "UMCSENT",
+   "fu": "lin",
+   "g": "economy",
+   "ko": "미시간대 소비자심리",
+   "en": "U. Michigan consumer sentiment",
+   "unit": "index",
+   "aka": [
+    "umich",
+    "소비자심리"
+   ]
+  },
+  {
+   "id": "USM2",
+   "fred": "M2SL",
+   "fu": "pc1",
+   "g": "economy",
+   "ko": "미국 M2 통화량 (전년 대비)",
+   "en": "US M2 money stock (YoY)",
+   "unit": "%",
+   "aka": [
+    "m2",
+    "통화량"
+   ]
+  }
+ ]
+}

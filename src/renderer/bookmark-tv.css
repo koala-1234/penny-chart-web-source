@@ -1,0 +1,148 @@
+/* Bookmark list in the TradingView manner: "■ group ▾" heading, one row of round group buttons, a rounded-square
+   color marker in front of every symbol. Loaded last: it overrides the stacked watch-panel patches above it. */
+#watchTab .watch-heading h3#watchHeading{flex:0 1 auto;margin-right:auto;min-width:0;display:inline-flex;align-items:center;gap:8px;padding:4px 7px 4px 5px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#watchTab .watch-heading h3#watchHeading::before{content:'';flex:none;width:12px;height:12px;border-radius:4px;background:var(--group-color,#cccccc)}
+#watchTab .watch-heading h3#watchHeading::after{content:'';flex:none;width:6px;height:6px;margin:-3px 0 0 2px;border-right:1.5px solid #a3a3a3;border-bottom:1.5px solid #a3a3a3;transform:rotate(45deg)}
+#watchTab .watch-heading h3#watchHeading:hover{background:#232323}
+.popup-menu .group-square{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:8px;flex:none;vertical-align:-1px}
+
+#watchTab>#watchColorTags{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;grid-template-columns:none!important;width:auto!important;margin:2px 12px 0!important;padding:4px 0 10px!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:0}
+#watchTab>#watchColorTags::-webkit-scrollbar{display:none}
+#watchTab #watchColorTags .color-tag{position:relative;flex:none!important;display:grid!important;place-items:center;box-sizing:border-box;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;margin:0!important;grid-row:auto!important;grid-column:auto!important;border:1px solid #404040!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;font-size:0!important;line-height:0!important}
+#watchTab #watchColorTags .color-tag .flag{position:static!important;width:12px!important;height:12px!important;border-radius:4px!important;clip-path:none!important;box-shadow:none!important}
+#watchTab #watchColorTags .color-tag span:not(.flag){display:none!important}
+#watchTab #watchColorTags .color-tag:hover{border-color:#747474!important}
+#watchTab #watchColorTags .color-tag.selected{background:#ededed!important;border-color:#ededed!important}
+#watchTab #watchColorTags .color-tag[data-color="all"]::before{content:'';width:12px;height:12px;border-radius:4px;background:conic-gradient(#f36773 0 25%,#35c5a2 0 50%,#629dff 0 75%,#eac14d 0)}
+#watchTab #watchColorTags .bookmark-add{border-style:dashed!important;color:#a3a3a3!important;font-size:16px!important;line-height:1!important}
+#watchTab #watchColorTags .color-tag.watch-drop-group{outline:2px solid #aeaeae;outline-offset:1px}
+
+#watchRows .watch-flag{display:inline-grid!important;place-items:center;width:18px!important;height:24px!important;flex:none}
+#watchRows .watch-flag .flag{width:10px!important;height:10px!important;border-radius:4px!important;clip-path:none!important;box-shadow:none!important}
+#watchRows .bookmark-token{border-left:1px solid #3a3a3a!important}
+#watchTab .watch-heading{gap:2px}
+#watchTab .watch-heading h3#watchHeading{flex:0 0 auto;max-width:58%}
+#watchTab .watch-heading h3#watchHeading::after{border-width:0 2px 2px 0}
+#watchTab .watch-heading button{flex:none;padding:0 5px!important;white-space:nowrap}
+#watchTab #watchTagSort{font-size:11px!important}
+#watchRows .bookmark-token{background:transparent!important;border:0!important;padding:5px 2px!important;min-width:0!important;font-weight:600}
+#watchTab .watch-heading button:not(#watchTagSort){font-size:16px!important;padding:0 4px!important}
+/* the square sits dead centre (older patches push it to the start); no ring, a soft fill instead */
+#watchTab #watchColorTags .color-tag{justify-content:center!important;align-content:center!important;border:0!important;outline:0;background:#212121!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important}
+#watchTab #watchColorTags .color-tag:hover{background:#2f2f2f!important}
+#watchTab #watchColorTags .color-tag.selected{background:#ededed!important}
+#watchTab #watchColorTags .bookmark-add{border:1px dashed #515151!important;background:transparent!important}
+
+/* 그룹 · 태그 관리 window */
+#bookmarkManager{width:440px;max-width:94vw;padding:14px 16px;background:#181818;color:#dfdfdf;border:1px solid #3a3a3a;border-radius:12px}
+#bookmarkManager[data-popout]{display:flex!important;flex-direction:column;gap:4px;padding:14px 16px!important;overflow:auto!important}
+#bookmarkManager .hd-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#bookmarkManager h2{margin:0;font-size:15px;font-weight:700}
+#bookmarkManager .bm-close{width:28px;height:28px;padding:0;font-size:16px;border:0;background:transparent;color:#a3a3a3}
+#bookmarkManager .bm-section{padding:12px 0;border-top:1px solid #2c2c2c}
+#bookmarkManager .bm-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#bookmarkManager h3{margin:0;font-size:13px;font-weight:600;color:#b7b7b7}
+#bookmarkManager button{height:28px;padding:0 10px;font-size:12px;white-space:nowrap;border-radius:6px;border:1px solid #3e3e3e;background:#222222;color:#dfdfdf}
+#bookmarkManager button:hover:not(:disabled){background:#2f2f2f}
+#bookmarkManager button:disabled{opacity:.45}
+#bookmarkManager .bm-add-group,#bookmarkManager .bm-add-tag{border-color:#5a5a5a;color:#e0e0e0;background:#282828}
+#bookmarkManager .bm-list{display:flex;flex-direction:column;gap:5px}
+#bookmarkManager .bm-row{display:flex;align-items:center;gap:8px}
+#bookmarkManager .bm-square{flex:none;width:12px;height:12px;border-radius:4px}
+#bookmarkManager input{flex:1;min-width:0;height:28px;padding:0 8px;font-size:12px;box-sizing:border-box;border:1px solid #363636;border-radius:6px;background:#121212;color:#e9e9e9}
+#bookmarkManager input:focus{border-color:#878787;outline:0}
+#bookmarkManager .bm-row small{flex:none;min-width:44px;text-align:right;font-size:11px;color:#929292}
+#bookmarkManager .bm-row button{color:#e59a9a}
+#bookmarkManager .bm-new{display:flex;gap:6px;margin-bottom:8px}
+#bookmarkManager .bm-empty,#bookmarkManager .bm-hint{margin:6px 0 0;font-size:11px;line-height:1.5;color:#929292}
+#bookmarkManager .bm-message{min-height:16px;margin:0;font-size:12px;color:#bdbdbd}
+/* no circle at all: only the rounded squares; the chosen group gets a white outline around its square */
+#watchTab #watchColorTags .color-tag,#watchTab #watchColorTags .color-tag:hover,#watchTab #watchColorTags .color-tag.selected,#watchTab #watchColorTags .bookmark-add{background:transparent!important;border:0!important;box-shadow:none!important;width:24px!important;min-width:24px!important;max-width:24px!important;height:24px!important;min-height:24px!important;border-radius:6px!important}
+#watchTab #watchColorTags{gap:6px!important}
+#watchTab #watchColorTags .color-tag .flag,#watchTab #watchColorTags .color-tag[data-color="all"]::before{width:14px!important;height:14px!important;border-radius:4px!important;transition:box-shadow .12s}
+#watchTab #watchColorTags .color-tag:hover .flag,#watchTab #watchColorTags .color-tag[data-color="all"]:hover::before{box-shadow:0 0 0 2px #101010,0 0 0 3px #646464!important}
+#watchTab #watchColorTags .color-tag.selected .flag,#watchTab #watchColorTags .color-tag.selected[data-color="all"]::before{box-shadow:0 0 0 2px #101010,0 0 0 4px #ededed!important}
+#watchTab #watchColorTags .bookmark-add{color:#979797!important;font-size:18px!important}
+#watchTab #watchColorTags .bookmark-add:hover{color:#e9e9e9!important}
+/* bigger squares; "전체" a touch larger and pinned dead centre; the chosen one gets a thick ring and a lift */
+#watchTab #watchColorTags{gap:4px!important}
+#watchTab #watchColorTags .color-tag,#watchTab #watchColorTags .color-tag:hover,#watchTab #watchColorTags .color-tag.selected,#watchTab #watchColorTags .bookmark-add{width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important}
+#watchTab #watchColorTags .color-tag .flag{width:18px!important;height:18px!important;border-radius:6px!important;transition:box-shadow .12s,transform .12s}
+#watchTab #watchColorTags .color-tag[data-color="all"]::before{position:absolute!important;left:50%!important;top:50%!important;margin:0!important;width:20px!important;height:20px!important;border-radius:6px!important;transform:translate(-50%,-50%);transition:box-shadow .12s,transform .12s}
+#watchTab #watchColorTags .color-tag.selected .flag{transform:scale(1.12);box-shadow:0 0 0 2px #101010,0 0 0 4px #ffffff,0 0 10px 3px #ffffff40!important}
+#watchTab #watchColorTags .color-tag.selected[data-color="all"]::before{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 2px #101010,0 0 0 4px #ffffff,0 0 10px 3px #ffffff40!important}
+#watchTab #watchColorTags .color-tag:not(.selected) .flag,#watchTab #watchColorTags .color-tag:not(.selected)[data-color="all"]::before{opacity:.82}
+#watchTab #watchColorTags .color-tag:hover .flag,#watchTab #watchColorTags .color-tag:hover[data-color="all"]::before{opacity:1}
+#watchTab #watchColorTags .bookmark-add{font-size:20px!important}
+/* room for the selected ring (the strip scrolls, so it would clip it); no stray box on hover, focus or press */
+#watchTab>#watchColorTags{margin:0 6px!important;padding:6px 6px 10px!important}
+#watchTab #watchColorTags .color-tag:hover,#watchTab #watchColorTags .color-tag:focus,#watchTab #watchColorTags .color-tag:focus-visible,#watchTab #watchColorTags .color-tag:active{background:transparent!important;box-shadow:none!important;outline:0!important;filter:none!important}
+#watchTab #watchColorTags .color-tag::after{content:none!important}
+#watchTab #watchColorTags .color-tag:focus-visible .flag,#watchTab #watchColorTags .color-tag:focus-visible[data-color="all"]::before{outline:1px dashed #aeaeae;outline-offset:5px}
+#watchTab #watchColorTags .color-tag.selected .flag,#watchTab #watchColorTags .color-tag.selected[data-color="all"]::before{box-shadow:0 0 0 2px #101010,0 0 0 4px #ffffff!important;opacity:1!important}
+/* window rows read as a list, not a form: names look like text until hovered or edited, delete is a quiet × */
+#bookmarkManager .bm-list{gap:1px}
+#bookmarkManager .bm-row{height:34px;padding:0 4px 0 8px;border-radius:6px}
+#bookmarkManager .bm-row:hover{background:#1f1f1f}
+#bookmarkManager .bm-square{width:14px;height:14px;border-radius:4px}
+#bookmarkManager .bm-row input{height:28px;border-color:transparent;background:transparent;font-size:13px;padding:0 6px;margin-left:-6px}
+#bookmarkManager .bm-row:hover input{border-color:#363636}
+#bookmarkManager .bm-row input:focus{border-color:#878787;background:#121212}
+#bookmarkManager .bm-row small{min-width:48px}
+#bookmarkManager .bm-row .bm-remove{width:26px;height:26px;padding:0;border:0;background:transparent;color:#868686;font-size:17px;line-height:1;opacity:0}
+#bookmarkManager .bm-row:hover .bm-remove,#bookmarkManager .bm-row .bm-remove:focus-visible{opacity:1}
+#bookmarkManager .bm-row .bm-remove:hover{background:#3a2226!important;color:#ff8c8c}
+#bookmarkManager .bm-tags .bm-row{padding-left:30px;position:relative}
+#bookmarkManager .bm-tags .bm-row::before{content:'#';position:absolute;left:10px;color:#797979;font-size:13px}
+#bookmarkManager .bm-new input{height:30px}
+#bookmarkManager .bm-new button{height:30px}
+#bookmarkManager input,#bookmarkManager .bm-row input{margin-top:0!important;margin-bottom:0!important}
+#bookmarkManager .bm-tags .bm-row::before{position:static;width:14px;flex:none;text-align:center;margin-left:-22px}
+/* list rows show the whole symbol (the old 4-letter chip cut KRW-BTC to "KRW-") */
+#watchRows .bookmark-token{max-width:none!important;flex:1 1 auto;text-align:left;overflow:hidden;text-overflow:ellipsis}
+/* list rows: no boxed rings (they floated over the columns); the chart's symbol and the picked row are a soft fill */
+#watchRows .watch-row,#watchRows .watch-row.current,#watchRows .watch-row.selected{box-shadow:none!important;outline:0!important;border-radius:6px}
+#watchRows .watch-row:hover{background:#1d1d1d!important}
+#watchRows .watch-row.current{background:#1f1f1f!important}
+#watchRows .watch-row.selected{background:#2a2a2a!important}
+#watchRows .watch-row.current .bookmark-token{color:#ffffff}
+#watchRows .watch-row{border:0!important;box-sizing:border-box;padding-left:6px!important;padding-right:8px!important}
+/* breathing room inside rows, and the column header padded to line up with them (the rows lose 8px to the scrollbar) */
+#watchTab #watchRows .watch-row.watch-row{padding:0 8px 0 6px!important;box-sizing:border-box!important}
+#watchTab #watchColumns#watchColumns{padding:0 16px 0 6px!important;box-sizing:border-box!important}
+#watchTab #watchColumns#watchColumns{padding:0 8px 0 6px!important;margin-right:20px!important;width:auto!important}
+/* a long symbol (KRW-BTC, BTCUSDT) ends in … inside its column instead of running under the price */
+#watchRows .watch-symbol-cell{min-width:0!important;overflow:hidden}
+#watchRows .watch-symbol-cell .bookmark-token{min-width:0!important;white-space:nowrap}
+/* narrow panel: drop the 체인지 column (변동% says the same) so symbol and price are not cut */
+#watchTab{container-type:inline-size}
+@container (max-width:360px){
+ #watchTab #watchColumns,#watchTab .watch-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.7fr)!important}
+ #watchTab .watch-change,#watchTab #watchColumns>:nth-child(3){display:none!important}
+}
+
+/* 그룹 · 태그 관리: a drop-down under the ⋯ / + button (like the indicator menu), not a window */
+#bookmarkManager.bm-drop{position:fixed;z-index:2000;width:320px;max-width:calc(100vw - 16px);max-height:min(560px,calc(100vh - 16px));overflow:auto;padding:4px 12px 8px;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+#bookmarkManager.bm-drop[hidden]{display:none!important}
+#bookmarkManager.bm-drop .bm-section:first-child{border-top:0}
+#bookmarkManager .bm-title small{font-size:11px;color:#929292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+#bookmarkManager .bm-tags .bm-row{padding-left:4px}
+#bookmarkManager .bm-tags .bm-row::before{content:none}
+#bookmarkManager .bm-row input.bm-tick{flex:none;width:15px;height:15px;margin:0 2px 0 4px!important;padding:0;accent-color:#b7b7b7}
+#bookmarkManager .bm-new{margin:8px 0 0}
+
+/* 3.2.92: round logo + small chart in the bookmark rows and the symbol search (symbol-visual.mjs) */
+.sv-icon{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#3a3a3a;color:#e6e6e6;font:700 10px/20px system-ui,sans-serif;text-align:center;overflow:hidden;display:inline-block}
+.sv-icon.has-logo{background:transparent;box-shadow:none;border:0}
+.sv-icon img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:50%;transform:scale(1.12)}
+.sv-icon.has-logo.plain{background:#fff}
+.sv-icon.plain img{object-fit:contain;transform:none;border-radius:0;padding:3px;box-sizing:border-box}
+#watchRows .watch-symbol-cell{display:flex;align-items:center;gap:6px}
+#watchRows .watch-symbol-cell .sv-icon{margin-left:2px}
+.sv-spark-slot{flex:0 0 46px;width:46px;height:18px;margin-left:auto;display:inline-flex;align-items:center}
+.sv-spark{width:46px;height:18px;display:block}
+.sv-spark polyline{fill:none;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.sv-spark.up polyline{stroke:#26a69a}
+.sv-spark.down polyline{stroke:#ef5350}
+.ss-flag.has-logo{background:transparent!important;border:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+.ss-flag.has-logo .sv-icon{width:22px;height:22px}

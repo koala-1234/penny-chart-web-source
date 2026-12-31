@@ -1,0 +1,10 @@
+
+#scriptDialog .sc-progress[hidden]{display:none!important}
+#scriptDialog .sc-progress{display:flex;align-items:center;gap:8px;padding:8px 10px;flex-shrink:0;border:1px solid #515151;border-radius:8px;background:#252525;color:#aeaeae;font-size:12px}
+.sc-spinner{display:inline-block;flex-shrink:0;width:14px;height:14px;border:2px solid #505050;border-top-color:#aeaeae;border-radius:50%;animation:script-spin .8s linear infinite}
+@keyframes script-spin{to{transform:rotate(360deg)}}
+#scriptDialog.script-file-hover .sc-code{outline:2px dashed #aeaeae;outline-offset:-4px;background:#212121}
+#scriptDialog .sc-main{padding:8px;gap:7px}
+#scriptDialog .sc-msg:empty{display:none}
+.pane-caption{cursor:pointer}
+.pane-caption:hover,.pane-caption:focus-visible{background:#272727!important;outline:1px solid #939393;outline-offset:-1px}

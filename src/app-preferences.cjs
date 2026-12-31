@@ -1,0 +1,31 @@
+const L10N=(k,v)=>require('./main-locale.cjs').t(k,v);
+const {app,ipcMain,BrowserWindow}=require('electron');const fs=require('fs'),path=require('path');
+module.exports=async function registerPreferences(){
+ const {defaults,validateBindings,stripReserved}=await import('./renderer/shortcut-model.mjs');
+ const file=path.join(app.getPath('userData'),'app-preferences.json');
+ let saved={};try{saved=JSON.parse(fs.readFileSync(file,'utf8'));}catch{}
+ // v3: Tab / Shift+Tab belong to the head tabs only; copy / paste / undo / Enter are reserved. Old bindings that used them are dropped first.
+ if((saved.shortcutsVersion||1)<3&&saved.shortcuts){const s=structuredClone(saved.shortcuts);s.nextSubTab=(s.nextSubTab||[]).filter(k=>k!=='Tab');s.previousSubTab=(s.previousSubTab||[]).filter(k=>k!=='Shift+Tab');s.nextTab=['Tab'];s.previousTab=['Shift+Tab'];saved.shortcuts=s;}
+ // v4: symbol search is the single fixed key Q (typing a letter no longer opens it).
+ if((saved.shortcutsVersion||1)<4&&saved.shortcuts)saved.shortcuts.search=['Q'];
+ // v5: Space / Esc / Tab / Enter / Backspace / Delete / arrows are protected basic keys. stripReserved drops them from old bindings;
+ // the actions that lose their only key get the new default (Alt+Enter maximize, Ctrl+Tab tabs, Alt+] sub-tabs …) when that key is free.
+ const v5=(saved.shortcutsVersion||1)<5&&!!saved.shortcuts,v6=(saved.shortcutsVersion||1)<6&&!!saved.shortcuts;
+ if(saved.shortcuts)saved.shortcuts=stripReserved(saved.shortcuts);
+ let shortcuts;try{shortcuts=validateBindings(saved.shortcuts||defaults());}catch{shortcuts=defaults();}
+ // v6: Space is the chart maximize key again (only Space; it stays protected from every other action).
+ if(v6&&!Object.values(shortcuts).flat().includes('Space')){shortcuts.maximize=['Space',...(shortcuts.maximize||[]).filter(k=>k!=='Space')].slice(0,2);}
+ if(v5){const fresh=defaults(),used=new Set(Object.values(shortcuts).flat());for(const id of ['maximize','restore','nextTab','previousTab','nextSubTab','previousSubTab']){const keys=fresh[id]||[];if(keys.length&&!(shortcuts[id]||[]).length&&keys.every(k=>!used.has(k))){shortcuts[id]=[...keys];keys.forEach(k=>used.add(k));}}}
+ // v2: give the newly added default keys to actions the user never bound (never overrides a key the user already uses).
+ if((saved.shortcutsVersion||1)<3&&saved.shortcuts){const fresh=defaults(),used=new Set(Object.values(shortcuts).flat());for(const [id,keys] of Object.entries(fresh))if(keys.length&&!(shortcuts[id]||[]).length&&keys.every(k=>!used.has(k))){shortcuts[id]=[...keys];keys.forEach(k=>used.add(k));}try{shortcuts=validateBindings(shortcuts);}catch{shortcuts=validateBindings(saved.shortcuts);}}
+ // v7: Alt alone opens the radial menu: the former default keys that held Alt move to Shift when that key is free.
+ if((saved.shortcutsVersion||1)<7&&saved.shortcuts){const fresh=defaults(),used=new Set(Object.values(shortcuts).flat()),off=k=>k.startsWith('Ctrl+Alt+')?'Ctrl+Shift+'+k.slice(9):k.startsWith('Alt+Shift+')?'Ctrl+Shift+'+k.slice(10):k.startsWith('Alt+')?'Shift+'+k.slice(4):'';for(const [id,keys] of Object.entries(fresh))shortcuts[id]=(shortcuts[id]||[]).map(k=>{const n=off(k);if(!n||!keys.includes(n)||used.has(n))return k;used.add(n);return n;});}
+ let installed={};try{installed=JSON.parse(fs.readFileSync(path.join(process.resourcesPath,'install-language.json'),'utf8'));}catch{}
+ const installChoice=installed.uiSetupVersion===1&&installed.setupId!==saved.setupId;
+ let state={version:1,language:installChoice?(installed.language==='en'?'en':'ko'):(saved.language==='en'?'en':'ko'),style:saved.style==='light'?'light':'dark',startMode:installChoice?(installed.startMode==='starter'?'starter':'basic'):(saved.startMode==='starter'?'starter':'basic'),uiSetupVersion:installChoice||saved.uiSetupVersion===1||app.pennyHadUserData||process.argv.some(x=>/^--(verify|smoke-test)/.test(x))?1:0 /* existing data or an automated check: no first-run dialog */,setupId:installChoice?installed.setupId:saved.setupId,backgroundOnClose:saved.backgroundOnClose!==false,closeChoice:(saved.closeChoiceVersion||1)>=2&&['ask','background','quit'].includes(saved.closeChoice)?saved.closeChoice:'ask',closeChoiceVersion:2 /* 3.2.107: a choice remembered before this version is asked again once (the close dialog had seemed to vanish) */,desktopNotifications:saved.desktopNotifications!==false,backgroundRenderSleep:saved.backgroundRenderSleep!==false,backgroundReleaseGpu:saved.backgroundReleaseGpu!==false,compassRefresh:saved.compassRefresh!==false,shortcuts,shortcutsVersion:7};
+ const get=()=>structuredClone(state),listeners=new Set();
+ const save=patch=>{const next={...state};if(Object.hasOwn(patch,'startMode')){if(!['basic','starter'].includes(patch.startMode))throw Error('Invalid start mode');next.startMode=patch.startMode;}if(Object.hasOwn(patch,'style')){if(!['dark','light'].includes(patch.style))throw Error('Invalid style');next.style=patch.style;}if(patch.uiSetupVersion===1)next.uiSetupVersion=1;if(Object.hasOwn(patch,'language')){if(!['ko','en'].includes(patch.language))throw Error('Invalid language');next.language=patch.language;}for(const key of ['backgroundOnClose','desktopNotifications','backgroundRenderSleep','backgroundReleaseGpu','compassRefresh'])if(Object.hasOwn(patch,key)){if(typeof patch[key]!=='boolean')throw Error(L10N('en103.main.prefs.values'));next[key]=patch[key];}if(Object.hasOwn(patch,'closeChoice')){if(!['ask','background','quit'].includes(patch.closeChoice))throw Error(L10N('en103.main.prefs.values'));next.closeChoice=patch.closeChoice;}if(Object.hasOwn(patch,'shortcuts'))next.shortcuts=validateBindings(patch.shortcuts);const temp=file+'.tmp';fs.writeFileSync(temp,JSON.stringify(next,null,2));fs.renameSync(temp,file);state=next;for(const w of BrowserWindow.getAllWindows())if(!w.isDestroyed())w.webContents.send('preferences:changed',get());for(const fn of listeners)fn(get());return get();};
+ const handle=(name,fn)=>ipcMain.handle(name,async(_event,payload)=>{try{return {ok:true,data:await fn(payload||{})};}catch(e){return {ok:false,error:{message:e.message}};}});
+ handle('app:preferences',get);handle('app:preferences-save',save);
+ return {get,save,onChange(fn){listeners.add(fn);return()=>listeners.delete(fn);}};
+};

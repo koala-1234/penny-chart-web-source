@@ -1,0 +1,25 @@
+/* Easy drawing alerts (draw-alerts.mjs): bell on the drawing toolbar, its one-click menu, and the tidy alert editor. */
+.oac-drawbar .easy-alert-btn[data-on="true"]{color:#f5b942!important}
+.easy-alert-btn[data-on="true"] svg{filter:drop-shadow(0 0 3px rgba(245,185,66,.45))}
+.easy-alert-menu{position:absolute;z-index:60;min-width:200px;max-width:min(280px,calc(100% - 8px));padding:6px;box-sizing:border-box;
+ background:var(--oac-menu-bg,#232323);color:var(--oac-fg,#e2e2e2);border:1px solid var(--oac-border,#3a3a3a);border-radius:8px;
+ box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12.5px;line-height:1.35}
+.easy-alert-menu__head{padding:4px 8px 6px;font-weight:600;color:#bdbdbd;font-size:12px}
+.easy-alert-menu__item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:none;color:inherit;
+ font:inherit;text-align:left;cursor:pointer}
+.easy-alert-menu__item:hover,.easy-alert-menu__item:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.easy-alert-menu__check{flex:none;width:14px;height:14px;border:1.5px solid #6b6b6b;border-radius:4px;box-sizing:border-box}
+.easy-alert-menu__item[data-on="true"] .easy-alert-menu__check{background:#f5b942;border-color:#f5b942;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231b1b1b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.easy-alert-menu__item.is-plain .easy-alert-menu__check{visibility:hidden;width:0;margin-right:-8px}
+.easy-alert-menu__item.is-danger{color:#ef8a80}
+.easy-alert-menu__sep{height:1px;margin:5px 4px;background:var(--oac-border,#3a3a3a)}
+.easy-alert-menu__note{margin:4px 8px 2px;color:#8f8f8f;font-size:11.5px}
+
+/* Alert editor: rarely used rows wait behind '자세히'. A row showing an error is never hidden.
+   :not(#easy-alert) only adds id weight, to win over engine-compact.css (its row rule includes an #optionsDialog selector). */
+.oac-alert-editor:not(.show-more):not(#easy-alert) .oac-row:is([data-key="inputInstanceId"],[data-key="inputPlotKey"],[data-key="cooldownSeconds"],[data-key="expiresAt"],[data-key="message"],[data-key="enabled"]):not(:has(.oac-input-error:not([hidden]))){display:none!important}
+/* The cooldown only matters when the alert repeats. */
+.oac-alert-editor.show-more:not(#easy-alert):not(:has(select[id$="-repeat"] option[value="everyTime"]:checked)) .oac-row[data-key="cooldownSeconds"]{display:none!important}
+.easy-alert-more{display:block;margin:6px 0 0;padding:4px 0;border:0;background:none;color:#8fb4ff;font:inherit;font-size:12px;cursor:pointer}
+.easy-alert-more:hover{text-decoration:underline}

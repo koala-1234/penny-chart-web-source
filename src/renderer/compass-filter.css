@@ -1,0 +1,32 @@
+/* 3.3.7: Market Compass filter panel (compass window dialog and options tab). Colors work on dark and light. */
+.market-filter.is-on{color:#7fb3ff;border-color:#2f5f9e}
+.cfilter-dialog{width:min(760px,94vw);max-height:86vh;padding:16px 18px;box-sizing:border-box;border:1px solid #333;border-radius:12px;background:#151515;color:#ddd}
+.cfilter-dialog::backdrop{background:rgba(0,0,0,.45)}
+.cfilter-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.cfilter-head h3{margin:0;font-size:15px}
+.cfilter-close{background:transparent;border:0;font-size:20px;color:inherit;cursor:pointer}
+.cfilter{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cfilter-dialog .cfilter{max-height:calc(86vh - 70px)}
+.cfilter-hint{margin:0;font-size:12px;line-height:1.5;opacity:.75}
+.cfilter-bar{display:flex;gap:8px}.cfilter-search{flex:1;min-width:0}
+.cfilter-list{flex:1;min-height:180px;max-height:420px;overflow:auto;border:1px solid rgba(128,128,128,.25);border-radius:8px}
+.cfilter-sector{border-bottom:1px solid rgba(128,128,128,.18)}.cfilter-sector:last-child{border-bottom:0}
+.cfilter-sector>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none}
+.cfilter-sector>summary::-webkit-details-marker{display:none}
+.cfilter-sector>summary::after{content:'▸';margin-left:6px;opacity:.6}.cfilter-sector[open]>summary::after{content:'▾'}
+.cfilter-sector>summary b{flex:1;font-weight:600}.cfilter-count{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.cfilter-stocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 10px;padding:4px 12px 10px 32px}
+.cfilter-stocks.is-off{opacity:.45}
+.cfilter-stock{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;padding:2px 0;cursor:pointer}
+.cfilter-stock b{font-weight:600}.cfilter-stock small{opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfilter-add{display:flex;flex-direction:column;gap:4px;font-size:12px}.cfilter-add span{opacity:.8}
+.cfilter-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cfilter-status{flex:1;font-size:12px;opacity:.8}
+.cfilter-status[data-tone="warn"]{color:#e0a64a;opacity:1}.cfilter-status[data-tone="on"]{color:#7fb3ff;opacity:1}
+.cfilter-link{background:transparent;border:0;color:#7fb3ff;cursor:pointer;padding:0;font-size:12px}
+html[data-style="light"] .cfilter-dialog{background:#fbf8f1;border-color:#d8cfbb;color:#2b2a26}
+html[data-style="light"] .market-filter.is-on,html[data-style="light"] .cfilter-status[data-tone="on"],html[data-style="light"] .cfilter-link{color:#2f64b5}
+html[data-style="light"] .cfilter-status[data-tone="warn"]{color:#9c6a1b}
+/* the compass window styles every input as a full-width field: keep the switches small */
+.cfilter input[type="checkbox"]{width:auto;min-width:0;height:auto;flex:none;margin:0;padding:0}
+.cfilter-sector>summary b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfilter-count{flex:none}
+.cfilter-stock b{flex:none;white-space:nowrap}.cfilter-stock small{flex:1;min-width:0}

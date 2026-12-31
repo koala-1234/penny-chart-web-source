@@ -1,0 +1,19 @@
+.simplify-toggle{flex:none;white-space:nowrap;padding:5px 12px;font:700 11px system-ui,sans-serif;color:#aeaeae;background:#3c3c3c;border:1px solid #939393;border-radius:6px;cursor:pointer;-webkit-app-region:no-drag}
+.simplify-toggle:hover{background:#575757;border-color:#aeaeae}.simplify-toggle[aria-pressed=true]{color:#fff0ce;background:#634c24;border-color:#cba65e}
+#screenSimplifyMenu{position:fixed;z-index:26000;width:min(310px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;padding:16px;background:#1d1d1d;border:1px solid #545454;border-radius:12px;box-shadow:0 14px 45px #07070799;color:#afafaf;font:12px system-ui,sans-serif}
+.simplify-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.simplify-heading strong{font-size:14px}.simplify-state{font-size:11px;color:#aeaeae}.simplify-note{font-size:11px;line-height:1.6;color:#a6a6a6;margin:10px 0}.simplify-items{display:grid;gap:3px}.simplify-items label{display:flex;align-items:center;gap:10px;padding:8px;border-radius:6px;cursor:pointer}.simplify-items label:hover{background:#373737}.simplify-items input{margin:0;width:15px;height:15px;accent-color:#aeaeae}.simplify-hint{font-size:10px;line-height:1.6;color:#a0a0a0;margin:12px 0}#screenSimplifyMenu :focus-visible{outline:2px solid #aeaeae;outline-offset:2px}
+html body.simplify-topToolbar #commandRow{display:none!important}
+html body.simplify-leftToolbar #shelf-left,html body.simplify-leftToolbar #drawingControls,html body.simplify-leftToolbar #terminal .oac-stage .oac-rail,html body.simplify-leftToolbar .dock-floating .oac-rail{display:none!important}
+html body.simplify-rightToolbar #shelf-right,html body.simplify-rightToolbar #rightRail{display:none!important}
+html body.simplify-headerTools #shelf-head,html body.simplify-headerTools #topMarketTicker,html body.simplify-headerTools #workspaceHeader>button:not(#dockTabsToggle):not(#headerCamera):not(#openLayouts):not(#newWorkspace):not(#mergeBack){display:none!important}
+html body.simplify-workspaceTabs #workspaceTabs,html body.simplify-workspaceTabs #newWorkspace{display:none!important}
+html body.simplify-panelTabs .dock-group>.dock-header,html body.simplify-panelTabs .dock-floating>.dock-header,html body.simplify-panelTabs .desk-tabs{display:none!important}
+html body.simplify-auxTools [data-attach],html body.simplify-auxTools [data-attach-side],html body.simplify-auxTools #attach,html body.simplify-auxTools #detachSubpanel,html body.simplify-auxTools #openPanelScript{display:none!important}
+html body.simplify-statusBar #terminalStatus{display:none!important}
+#workspaceHeader #headerCamera,#windowUtilityHeader #headerCamera{display:inline-flex!important;flex:none;-webkit-app-region:no-drag}
+.simplify-items label{margin:0;min-height:0;line-height:1.5}
+.simplify-note,.simplify-hint{word-break:keep-all}
+/* 4.0.12 (user): 양옆 보조탭 — every docked panel group or split without a chart cell, the dividers and the collapsed side rails.
+   Floating panels stay. screen-simplify.mjs gives the chart nodes left beside a hidden panel the space it leaves (--simp-grow). */
+html body.simplify-sidePanels #dockWorkspace :is(.dock-group,.dock-split):not(:has(.oac-grid__cell)),html body.simplify-sidePanels #dockWorkspace .dock-divider,html body.simplify-sidePanels #dockWorkspace .dock-side-rail{display:none!important}
+html body.simplify-sidePanels #dockWorkspace [data-simp-fill]{flex:var(--simp-grow,1) 1 0!important;max-width:none!important}

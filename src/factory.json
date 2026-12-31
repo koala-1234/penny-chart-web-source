@@ -1,0 +1,9 @@
+{
+  "id": "factory",
+  "name": {
+    "ko": "Factory",
+    "en": "Factory"
+  },
+  "version": "0.0.42",
+  "note": "Factory (formerly 전략공방) is versioned apart from Penny Chart. Bump this number on every Factory change and log it in CHANGELOG-factory.md."
+}

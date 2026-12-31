@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+// The page of a sub-tab module (commands.js, module-host.mjs). Its headers make it a sandbox: own origin, no network. It waits for one text and becomes it.
+if (self.origin !== 'null') throw new Error('module runner: not sandboxed');
+addEventListener('message', function take(e) {
+  if (e.source !== parent || !e.data || typeof e.data.pennyPage !== 'string') return;
+  removeEventListener('message', take); document.open(); document.write(e.data.pennyPage); document.close();
+});
+parent.postMessage({ pennyRunner: 'ready' }, '*');
+</script>

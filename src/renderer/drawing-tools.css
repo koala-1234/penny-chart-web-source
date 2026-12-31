@@ -1,0 +1,13 @@
+.oac-rail .drawing-quick-tools{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0;border-bottom:1px solid #272727;flex:none}
+.oac-rail .drawing-quick-tools button{display:flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:30px;padding:4px;border:1px solid transparent;border-radius:6px;color:#bbbbbb;cursor:pointer}
+.oac-rail .drawing-quick-tools button svg{width:21px;height:21px;display:block}
+.oac-rail .drawing-quick-tools button:hover{background:#272727;color:#ffffff}
+.oac-rail .drawing-quick-tools button.is-active{background:#363636;border-color:#8e8e8e;color:#aeaeae}
+.oac-rail .oac-rail__btn--magnet,.action-shelf button[data-shelf-action=magnet]{position:relative}
+.oac-rail [data-magnet-mode=weak]::after,.action-shelf button[data-magnet-mode=weak]::after{content:'약'}
+.oac-rail [data-magnet-mode=strong]::after,.action-shelf button[data-magnet-mode=strong]::after{content:'강'}
+.oac-rail [data-magnet-mode=weak]::after,.oac-rail [data-magnet-mode=strong]::after,.action-shelf button[data-magnet-mode=weak]::after,.action-shelf button[data-magnet-mode=strong]::after{position:absolute;right:0;top:0;min-width:10px;font-size:9px;line-height:12px;border-radius:4px;background:#4a4a4a;color:#aeaeae;pointer-events:none;text-align:center}
+.action-shelf button[data-shelf-action=magnet].selected{background:#363636;border-color:#8e8e8e;color:#aeaeae}
+.oac-widget .pine-drop-note.busy{display:flex;align-items:center;gap:9px}
+.oac-widget .pine-drop-note.busy::before{content:'';width:13px;height:13px;border:2px solid #636363;border-top-color:#aeaeae;border-radius:50%;animation:pine-drop-spin .8s linear infinite;flex:none}
+@keyframes pine-drop-spin{to{transform:rotate(360deg)}}

@@ -1,0 +1,66 @@
+/* 2.2.0 layout fixes. Loaded after every other stylesheet so these win over the older layered rules. */
+
+/* Close dialog: the global input{width:100%} (style.css) stretched the checkbox across the card */
+#closeDialog .cd-remember{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:12px 2px 0;padding:0;font-size:12.5px;line-height:1.4;color:#b5b5b5;cursor:pointer}
+#closeDialog .cd-remember input{flex:none;display:inline-block;width:16px;height:16px;margin:0;padding:0;accent-color:#acacac;cursor:pointer}
+#closeDialog .cd-remember span{flex:1;min-width:0}
+
+/* Options: each group in the left menu gets a divider and a readable heading */
+#optionsDialog .options-nav .nav-group{margin-top:8px;padding:12px 10px 6px;border-top:1px solid #272727;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none;color:#a1a1a1}
+#optionsDialog .options-nav .nav-group:first-child{margin-top:0;padding-top:2px;border-top:0}
+
+/* Options › AI 연결: the "AI 분석" row is a card with inner padding; the guide button sits inside it */
+#optionsDialog #aiOptionsSection>.op-row{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 0 14px;border:1px solid #282828;border-radius:12px;background:#191919}
+#optionsDialog #aiOptionsSection>.op-row .op-label{flex:1;min-width:0;padding:0}
+#optionsDialog #aiOptionsSection>.op-row .op-ctrl{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;width:auto}
+#optionsDialog #aiOptionsSection .ai-connection-card>.op-row{display:flex;align-items:center;gap:12px}
+#optionsDialog #aiOptionsSection .ai-connection-card>.op-row .op-label{flex:0 0 120px;min-width:0}
+#optionsDialog #aiOptionsSection .ai-connection-card>.op-row .op-ctrl{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;text-align:right}
+
+/* AI 분석 composer: model and effort take the width of their selected text, so "Low · 기본" is never cut (4K / 150–200 % scale) */
+#aiTab #aiComposerModel,#aiTab #aiComposerReasoning{field-sizing:content;width:auto;min-width:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aiTab #aiComposerModel{flex:0 1 auto;max-width:62%}
+#aiTab #aiComposerReasoning{flex:0 0 auto}
+#aiTab .ai-compose-spacer{display:block;flex:1 1 0;min-width:0}
+
+/* Close dialog: 취소 is a small centred text button; the automatic focus ring stays subtle */
+#closeDialog .cd-cancel{display:block;width:auto!important;margin:10px auto 0;padding:7px 22px;border-radius:8px}
+#closeDialog button.cd-cancel[data-choice]:focus-visible{outline:2px solid #acacac55;outline-offset:1px;box-shadow:none}
+/* script window: name and language on one row */
+#scriptDialog .sc-top{display:flex;align-items:center;gap:8px;min-width:0}
+#scriptDialog .sc-top .sc-name{flex:1 1 auto;min-width:0;width:auto}
+#scriptDialog .sc-more{margin-top:6px}
+#scriptDialog .sc-more summary{cursor:pointer;color:#a5a5a5;font-size:12px;padding:4px 2px}
+#scriptDialog .sc-more .sc-actions2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+#scriptDialog .sc-more .sc-actions2 button{min-height:32px;white-space:normal;line-height:1.35;padding:6px 8px}
+#scriptDialog .sc-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+#scriptTab #scriptDialog .sc-actions button,#scriptDialog .sc-more .sc-actions2 button{min-width:0;min-height:34px;height:34px;padding:5px 4px;font-size:11px;white-space:nowrap;line-height:1.3}
+#scriptDialog .sc-lang{flex:0 0 auto;width:auto;height:32px;border-radius:8px;border:1px solid #3a3a3a;background:#141414;color:#eaeaea;padding:0 8px;font:inherit}
+
+/* 2.5.2: the toolbar editor is a regular options page. */
+#optionsDialog #options-toolbars{height:100%;min-height:480px}
+#optionsDialog #shelfEditorWindow.shelf-options-editor{position:relative!important;inset:auto!important;transform:none!important;display:flex;flex-direction:column;width:100%!important;height:100%;min-height:480px;max-height:none!important;margin:0;resize:none;z-index:auto;border:0;border-radius:0;box-shadow:none;background:transparent}
+#optionsDialog #shelfEditorWindow[hidden]{display:none!important}
+#optionsDialog #shelfEditorWindow .shelf-win-head{flex:none;cursor:default;padding:0 0 12px;gap:10px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid #2b2b2b}
+#optionsDialog #shelfEditorWindow .shelf-win-head .hint{flex:1 1 250px;line-height:1.5}
+#optionsDialog #shelfEditorWindow .shelf-win-head strong{line-height:26px}#optionsDialog #shelfEditorWindow .shelf-win-head .hint{padding-top:4px}
+#optionsDialog #shelfEditorWindow .shelf-win-close{display:none}
+#optionsDialog #shelfEditorWindow .shelf-win-body{display:grid;grid-template-columns:minmax(250px,1fr) minmax(240px,1fr);flex:1;min-height:0;gap:16px;padding:12px 0;overflow:hidden}
+#optionsDialog #shelfEditorWindow .shelf-pane{min-width:0;min-height:0;overflow:auto;flex:initial}
+#optionsDialog #shelfEditorWindow .shelf-pane-right{padding-left:14px;border-left:1px solid #2b2b2b}
+#optionsDialog #shelfEditorWindow .shelf-editor-footer{display:flex;flex-wrap:wrap;flex:none;gap:6px;padding:10px 0 0;border-top:1px solid #2b2b2b}
+#optionsDialog #shelfEditorWindow .shelf-editor-footer button{min-height:32px;font-size:11px;padding:5px 9px}
+#optionsDialog #shelfEditorWindow .quick-result{flex:1 1 100%;min-height:16px;margin:0;font-size:11px}
+#dockWorkspace{overflow:auto}
+#scriptTab #scriptDialog .sc-more .sc-actions2{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container(max-width:760px){#scriptTab #scriptDialog .sc-body{grid-template-columns:minmax(0,1fr)}#scriptTab #scriptDialog .sc-side{max-height:130px;border-right:0;border-bottom:1px solid #292929}#scriptTab #scriptDialog .sc-top{flex-wrap:nowrap}}
+@media(max-width:850px){#optionsDialog #shelfEditorWindow{height:auto!important}#optionsDialog #shelfEditorWindow .shelf-win-body{grid-template-columns:minmax(0,1fr);overflow:visible}#optionsDialog #shelfEditorWindow .shelf-pane{overflow:visible}#optionsDialog #shelfEditorWindow .shelf-pane-right{border-left:0;padding-left:0;border-top:1px solid #2b2b2b;padding-top:12px}}
+
+/* 2.5.4: source editor uses the whole pane; saved scripts remain in the indicator picker. */
+#scriptTab #scriptDialog .sc-body{display:grid;grid-template-columns:minmax(0,1fr)!important}
+#scriptDialog .sc-more>.sc-ex{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:11px}
+#scriptDialog .sc-more>.sc-ex select{flex:1;min-width:0;width:auto;margin:0}
+.oac-widget.pine-drop-target::after{content:'Pine Script를 놓으면 이 차트에 추가합니다';position:absolute;inset:5px;z-index:70;display:grid;place-items:center;pointer-events:none;border:2px dashed #a8a8a8;border-radius:6px;background:#38383866;color:#aeaeae;font:600 14px sans-serif}
+.oac-widget.symbol-drop-target::after{content:'놓으면 이 차트에서 종목을 엽니다';position:absolute;inset:5px;z-index:70;display:grid;place-items:center;pointer-events:none;border:2px solid #d4d4d4;border-radius:6px;background:#ffffff12;color:#e6e6e6;font:600 14px sans-serif}
+.oac-widget .pine-drop-note{position:absolute;z-index:75;left:16px;right:16px;top:70px;padding:10px 14px;border:1px solid #7f7f7f;border-radius:8px;background:#232323;color:#aeaeae;font-size:12px;line-height:1.5;pointer-events:none;white-space:pre-wrap}
+.oac-widget .pine-drop-note.bad{border-color:#c36b79;background:#222222;color:#ffd6dd}

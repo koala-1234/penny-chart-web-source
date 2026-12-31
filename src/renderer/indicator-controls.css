@@ -1,0 +1,94 @@
+.indicator-controls{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.indicator-control-row{position:absolute;pointer-events:auto;cursor:default!important;border-radius:4px;box-sizing:border-box;outline:1px solid transparent;user-select:none;touch-action:none}
+.indicator-control-row:not(:has(button:hover)){cursor:grab!important}
+.indicator-copy-target{outline:1px solid #86b8d1!important;outline-offset:-2px}
+.indicator-control-row:hover,.indicator-control-row.selected,.indicator-control-row:focus-visible{outline-color:#979797;background:#96969609}
+.indicator-control-row button{position:absolute;top:0;height:100%;padding:0;margin:0;min-width:0;border:0;border-radius:4px;background:transparent;cursor:pointer!important;touch-action:none}
+.indicator-control-row button:hover,.indicator-control-row button:focus-visible{outline:1px solid #aeaeae;background:#aeaeae18}
+
+
+/* Shared by built-in and script indicators, including detached settings windows. */
+.oac-widget .oac-indset .oac-dialog__head{padding:8px 12px;min-height:38px;gap:8px}
+.oac-widget .oac-indset .oac-dialog__title{font-size:13px;line-height:1.35}
+.oac-widget .oac-indset .oac-dialog__body{display:flex;flex-direction:column;padding:4px 12px 8px;min-height:0;overflow:hidden}
+.oac-widget .oac-indset .oac-tabs--row{gap:4px;margin-bottom:6px;flex-shrink:0}
+.oac-widget .oac-indset .oac-indset__pane{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable}
+.oac-widget .oac-indset .oac-tab{min-height:28px;padding:4px 10px;font-size:12px}
+.oac-widget .oac-indset .oac-form{display:flex!important;flex-direction:column;gap:0!important;align-items:stretch}
+.oac-widget .oac-indset .oac-form__group{display:contents}
+.oac-widget .oac-indset .oac-head{margin:8px 0 3px!important;padding:4px 0 3px!important;border-bottom:1px solid var(--oac-bd);font-size:11px;font-weight:600;line-height:16px}
+.oac-widget .oac-indset .oac-head:first-child{margin-top:0!important}
+.oac-widget .oac-indset .oac-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:0 6px!important;min-height:26px!important;height:auto!important;padding:1px 0!important;flex:0 0 auto}
+.oac-widget .oac-indset .oac-row__sw{flex:0 0 14px!important;width:14px!important;height:14px!important;min-height:0!important;padding:0!important;margin:0!important;align-self:center}
+.oac-widget .oac-indset .oac-row__label{flex:1 1 0;min-width:0;margin:0;font-size:12px;line-height:16px;overflow-wrap:anywhere}
+.oac-widget .oac-indset .oac-row__ctl{width:min(168px,45%);min-width:0;gap:4px}
+.oac-widget .oac-indset .oac-row__ctl input:not([type=checkbox]):not([type=color]),
+.oac-widget .oac-indset .oac-row__ctl select{height:24px!important;min-height:24px!important;padding:0 6px!important;margin:0!important;font-size:12px;line-height:22px;max-width:100%}
+.oac-widget .oac-indset .oac-row__ctl .oac-select{min-width:0;max-width:100%}
+.oac-widget .oac-indset .oac-row__ctl .oac-color__trigger{width:28px;height:22px;min-height:0;padding:0;border-radius:4px}
+.oac-widget .oac-indset .oac-inline{gap:4px}
+.oac-widget .oac-indset .oac-inline__item{gap:3px}
+.oac-widget .oac-indset .oac-input-error:not([hidden]){flex-basis:100%;margin:2px 0 2px 20px;font-size:11px;line-height:14px}
+.oac-widget .oac-indset .oac-dialog__foot{padding:7px 12px;gap:6px;flex-shrink:0}
+.oac-widget .oac-indset .oac-dialog__foot .oac-btn{min-height:27px;padding:4px 10px;font-size:12px}
+
+/* High-contrast states remain visible against both dark and light themes. */
+.oac-widget .oac-indset[data-popout]{overflow:hidden!important}
+.oac-widget .oac-indset input[type=checkbox]{appearance:none!important;display:inline-block!important;background:#e9e9e9!important;border:1px solid #bababa!important;border-radius:4px!important;box-shadow:0 0 0 1px #18181844;cursor:pointer}
+.oac-widget .oac-indset input[type=checkbox]:checked{background-color:#b1b1b1!important;border-color:#d3d3d3!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%230b2545' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-size:14px 14px!important;background-position:center!important;background-repeat:no-repeat!important}
+.oac-widget .oac-indset input[type=checkbox]:focus-visible{outline:2px solid #c7c7c7!important;outline-offset:3px}
+.oac-widget .oac-indset input[type=checkbox]:disabled{opacity:.45;cursor:default}
+.oac-widget .oac-indset .penny-color-palette{margin:3px 0 7px 20px;padding:8px;border:1px solid var(--oac-bd);border-radius:6px;min-width:0}
+.oac-widget .oac-indset .penny-color-palette__title{font-size:12px;font-weight:600;line-height:18px}
+.oac-widget .oac-indset .penny-color-palette__help{font-size:11px;line-height:16px;margin:2px 0 7px;color:var(--oac-fg);opacity:.8}
+.oac-widget .oac-indset .penny-color-palette__swatches{display:flex;flex-wrap:wrap;gap:6px}
+.oac-widget .oac-indset .penny-color-palette__swatches>.oac-row{flex:0 0 auto;min-height:28px!important;padding:0!important;overflow:visible}
+.oac-widget .oac-indset .penny-color-palette__swatches .oac-row__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.oac-widget .oac-indset .penny-color-palette__swatches span.oac-row__sw{display:none}
+.oac-widget .oac-indset .penny-color-palette__swatches .oac-row__ctl{width:auto}
+.oac-widget .oac-indset .penny-color-palette__swatches .oac-color__trigger{width:28px;height:28px;border:1px solid #bababa88;box-shadow:inset 0 0 0 1px #18181833}
+.oac-widget .oac-indset .penny-color-palette__swatches .oac-color__trigger:hover{outline:2px solid #d3d3d3;outline-offset:1px}
+
+/* Two section columns, with original controls inside each card. */
+.oac-widget .oac-indset{width:920px}
+.oac-widget .oac-indset .oac-form.penny-option-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-content:start;align-items:start;padding:2px 5px 8px 0}
+.oac-widget .oac-indset .penny-option-section{min-width:0;border:1px solid var(--oac-bd);border-radius:8px;padding:9px 10px;background:var(--oac-panel)}
+.oac-widget .oac-indset .penny-option-section[hidden],.oac-widget .oac-indset .oac-tab[hidden]{display:none!important}
+.oac-widget .oac-indset .penny-option-section__title,.oac-widget .oac-indset .oac-head.penny-option-section__title{font-size:12px;font-weight:600;line-height:18px;margin:0 0 6px!important;padding:0 0 5px!important;border-bottom:1px solid var(--oac-bd)}
+.oac-widget .oac-indset .penny-option-section__content{display:flex;flex-direction:column;min-width:0;gap:1px}
+.oac-widget .oac-indset .penny-option-section .oac-row__ctl{width:min(132px,40%)}
+.oac-widget .oac-indset .penny-option-section .penny-color-palette{margin:4px 0}
+.oac-widget .oac-indset .penny-option-section .penny-color-palette__swatches .oac-row__ctl{width:auto}
+.oac-widget .oac-indset .penny-option-help{font-size:11px;line-height:17px;opacity:.8;margin:4px 0}
+.oac-widget .oac-indset .penny-option-style-help{grid-column:1/-1;border:1px solid var(--oac-bd);border-radius:6px;padding:7px 10px;margin:0}
+.oac-widget .oac-indset .penny-ma-link{align-self:flex-start;margin-top:4px;font-size:12px;padding:5px 8px;color:#cacaca}
+.oac-widget .oac-indset [data-ma-master]{border-color:#8e8e8e}
+.oac-widget .oac-indset .penny-option-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* 3.2.30 layers: legend rows drag to reorder; the candle layer line + tag */
+.indicator-control-row{cursor:grab!important}
+.indicator-control-row.dragging{opacity:.55;outline-color:#c9c9c9}
+.indicator-controls.layer-dragging,.indicator-controls.layer-dragging *{cursor:grabbing!important}
+.layer-drop{position:absolute;height:3px;margin-left:-2px;border-radius:2px;background:#4c9aff;box-shadow:0 0 0 1px #0008;pointer-events:none;z-index:3}
+.layer-drop[hidden],.candle-layer[hidden]{display:none}
+.candle-layer{position:absolute;height:0;border-top:1px dashed #c9a24d8c;pointer-events:none;z-index:2}
+.candle-layer__tag{position:absolute;left:calc(100% + 24px);top:-9px;height:17px;padding:0 7px 0 6px;margin:0;border:1px solid #c9a24d66;border-radius:9px;background:#1a1a1ae6;color:#d8b25e;font:600 10px/15px system-ui,sans-serif;white-space:nowrap;pointer-events:auto;cursor:grab!important;touch-action:none;display:inline-flex;align-items:center;gap:4px}
+.candle-layer__tag::before{content:"";width:3px;height:9px;border-left:1px solid currentColor;border-right:1px solid currentColor;opacity:.8}
+.candle-layer__tag:hover,.candle-layer__tag.dragging{border-color:#929da6;background:#20262ce0}
+.candle-layer.on-top .candle-layer__tag{color:#e7c46f}
+/* 3.2.31: a faded tooltip (opacity 0) stayed clickable over the legend (.oac-layer > * wins over .oac-tip) and ate row clicks */
+.oac-widget .oac-layer > .oac-tip{pointer-events:none!important}
+/* 3.2.32 layer rows for the candles and drawing layers, in the legend slots the engine leaves free */
+.layer-vrow{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 5px;box-sizing:border-box;border-radius:4px;pointer-events:auto;cursor:grab!important;user-select:none;touch-action:none;white-space:nowrap;font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#c9c9c9;outline:1px solid transparent}
+.layer-vrow:hover,.layer-vrow:focus-visible{outline-color:#979797;background:#96969612}
+.layer-vrow.dragging{opacity:.55}
+.layer-vrow__ico{display:inline-flex;color:#9aa4b2}
+.layer-vrow.is-src{color:#d8b25e}.layer-vrow.is-src .layer-vrow__ico{color:#d8b25e}
+.layer-vrow.is-hidden .layer-vrow__name,.layer-vrow.is-hidden .layer-vrow__ico{opacity:.45}
+.layer-vrow__eye{display:inline-flex;align-items:center;justify-content:center;width:20px;height:18px;padding:0;margin:0;border:0;border-radius:4px;background:transparent;color:#9b9b9b;cursor:pointer!important}
+.layer-vrow__eye:hover{background:#aeaeae18;color:#e0e0e0}
+/* 3.2.107: a setting name breaks between words, not inside one ("transparenc / y") */
+.oac-widget .oac-indset .oac-row__label{overflow-wrap:normal;min-width:min-content}
+/* 3.2.107: light style checkboxes, written by hand (the light converter turned the dark style's light-grey boxes into dark ones,
+   so an unticked box looked ticked). Rules naming data-style are left as they are by tools/build-light-css.mjs. */
+html[data-style=light] .oac-widget .oac-indset input[type=checkbox]:not(:checked){background:#fffdf7!important;}html[data-style=light] .oac-widget .oac-indset input[type=checkbox]{border:1px solid #b3a88f!important;box-shadow:none!important}
+html[data-style=light] .oac-widget .oac-indset input[type=checkbox]:checked{background-color:#d8c9a3!important;border-color:#8e8571!important}

@@ -1,0 +1,91 @@
+<!doctype html><html lang="ko"><head><script src="locale-gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src penny-module:;"><title data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.193&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">백테스트</title><link rel="stylesheet" href="backtest-lab.css"></head><body>
+<header class="lab-top">
+ <img class="lab-logo" src="./assets/penny-head.png" alt="">
+ <div class="lab-titles"><span class="lab-eyebrow" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.193&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">백테스트</span><strong data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.213&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">지표 신호로 여러 종목 한 번에</strong></div>
+ <span class="lab-grow"></span>
+ <span id="labStatus" class="lab-status" role="status"></span>
+</header>
+<main class="lab-main">
+ <aside class="lab-setup" aria-label="백테스트 설정" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.214&quot;]]}">
+  <div class="lab-scroll">
+   <section class="lab-sec">
+    <h3 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.33&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">지표</h3>
+    <select id="labIndicator" aria-label="지표" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.33&quot;]]}"></select>
+    <p class="lab-hint" id="labIndicatorHint" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.215&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">매수·매도 신호(alertcondition)가 있는 지표만 나옵니다.</p>
+    <div class="lab-sig"><span class="lab-sig-label buy" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.216&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">매수 신호</span><div id="labEntry" class="lab-chips" role="group" aria-label="매수 신호" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.216&quot;]]}"></div></div>
+    <div class="lab-sig"><span class="lab-sig-label sell" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.210&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">매도 신호</span><div id="labExit" class="lab-chips" role="group" aria-label="매도 신호" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.210&quot;]]}"></div></div>
+   </section>
+   <section class="lab-sec lab-drop" id="labUniverseBox">
+    <h3 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.31&quot;,&quot;&quot;,&quot; &quot;]],&quot;attrs&quot;:[]}">종목 <small id="labCount"></small></h3>
+    <select id="labUniverse" aria-label="종목 묶음 추가" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.217&quot;]]}"></select>
+    <div id="labSources" class="lab-sources" aria-label="고른 종목 묶음" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.218&quot;]]}"></div>
+    <textarea id="labSymbols" rows="2" spellcheck="false" placeholder="종목 코드 직접 추가: 쉼표·줄바꿈 (NVDA, AAPL, 005930)" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;placeholder&quot;,&quot;backtestLab.219&quot;]]}"></textarea>
+    <p class="lab-hint" id="labUniverseHint"></p>
+    <div class="lab-drop-hint" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.220&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">관심종목·북마크에서 종목을 끌어 놓아도 추가됩니다</div>
+   </section>
+   <section class="lab-sec">
+    <h3 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.221&quot;,&quot;&quot;,&quot; &quot;]],&quot;attrs&quot;:[]}">기간 <small data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.222&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">일봉</small></h3>
+    <div class="lab-row"><input type="date" id="labFrom" aria-label="시작일" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.223&quot;]]}"><span class="lab-dash">~</span><input type="date" id="labTo" aria-label="종료일" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.224&quot;]]}"></div>
+    <div class="lab-quick" id="labQuick"><button type="button" data-years="1" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.225&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">1년</button><button type="button" data-years="3" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.226&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">3년</button><button type="button" data-years="5" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.227&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">5년</button><button type="button" data-years="10" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.228&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">10년</button><button type="button" data-years="0" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.229&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">전체</button></div>
+   </section>
+   <section class="lab-sec">
+    <h3 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.230&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">매매 규칙</h3>
+    <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.231&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">체결</span><select id="labFill"><option value="nextOpen" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.232&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">신호 다음 봉 시가</option><option value="close" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.233&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">신호 봉 종가</option></select></label>
+    <div class="lab-grid2">
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.234&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">수수료 %</span><input id="labFee" type="number" step="0.005" min="0" max="5"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.235&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">슬리피지 %</span><input id="labSlip" type="number" step="0.01" min="0" max="5"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.236&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">손절 %</span><input id="labStop" type="number" step="0.5" min="0" max="100" placeholder="없음" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;placeholder&quot;,&quot;backtestLab.136&quot;]]}"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.237&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">익절 %</span><input id="labTake" type="number" step="0.5" min="0" max="1000" placeholder="없음" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;placeholder&quot;,&quot;backtestLab.136&quot;]]}"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.238&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">최대 보유 봉</span><input id="labHold" type="number" step="1" min="0" max="2000" placeholder="없음" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;placeholder&quot;,&quot;backtestLab.136&quot;]]}"></label>
+    </div>
+   </section>
+   <section class="lab-sec">
+    <h3 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.239&quot;,&quot;&quot;,&quot; &quot;]],&quot;attrs&quot;:[]}">자금 <small data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.184&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">포트폴리오</small></h3>
+    <div class="lab-grid2">
+     <label class="lab-field lab-span2"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.240&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">초기 자금</span><input id="labCapital" type="number" step="1000000" min="1"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.241&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">동시 보유 최대</span><input id="labMaxPos" type="number" step="1" min="1" max="200"></label>
+     <label class="lab-field"><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.242&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">종목당 비중 %</span><input id="labWeight" type="number" step="1" min="1" max="100"></label>
+    </div>
+    <p class="lab-hint" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.243&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">같은 날 신호가 여러 개면 거래대금이 큰 종목부터 삽니다.</p>
+   </section>
+   <section class="lab-sec">
+    <label class="lab-check"><input type="checkbox" id="labRepaint" checked><span data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.244&quot;,&quot;&quot;,&quot; &quot;]],&quot;attrs&quot;:[]}">실행 전 신호 점검 <small data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.245&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">나중에 바뀌는 신호(리페인트)인지 표본 3종목으로 확인</small></span></label>
+   </section>
+  </div>
+  <div class="lab-run">
+   <div class="lab-progress" id="labProgress" hidden><i></i></div>
+   <p class="lab-progress-text" id="labProgressText"></p>
+   <div class="lab-run-buttons"><button type="button" id="labRun" class="lab-primary" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.246&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">백테스트 실행</button><button type="button" id="labStop" class="lab-ghost" disabled data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.247&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">중지</button></div>
+  </div>
+ </aside>
+ <section class="lab-results" aria-label="결과" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.248&quot;]]}">
+  <div id="labEmpty" class="lab-empty">
+   <img src="./assets/penny-head.png" alt="">
+   <h2 data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.249&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">지표의 매수·매도 신호로 여러 종목을 한 번에 시험합니다</h2>
+   <p data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.250&quot;,&quot;&quot;,&quot; &quot;],[2,&quot;backtestLab.251&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">왼쪽에서 지표와 종목 묶음을 고르고 <b data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.246&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">백테스트 실행</b>을 누르세요. 저장된 일봉을 쓰며, 자료가 없는 종목은 건너뜁니다.</p>
+   <ul><li data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.252&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">신호는 봉이 끝났을 때 판단하고 다음 봉 시가에 체결</li><li data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.253&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">수수료·슬리피지는 사고팔 때 모두 차감</li><li data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.254&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">종목별 결과와 자금을 나눠 쓰는 포트폴리오 결과를 함께 표시</li></ul>
+  </div>
+  <div id="labOut" hidden>
+   <div id="labWarn" class="lab-warn" hidden></div>
+   <div class="lab-cards" id="labCards"></div>
+   <div class="lab-chart-box">
+    <div class="lab-chart-head"><strong data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.255&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">자산 곡선</strong><span class="lab-legend" data-locale-bind="{&quot;text&quot;:[[1,&quot;backtestLab.184&quot;,&quot;&quot;,&quot;&quot;],[3,&quot;backtestLab.256&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}"><i class="p"></i>포트폴리오<i class="b"></i>단순 보유(동일 비중)</span><span class="lab-grow"></span><span id="labChartNote" class="lab-hint"></span></div>
+    <canvas id="labChart" aria-label="자산 곡선" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.255&quot;]]}"></canvas>
+    <div id="labTip" class="lab-tip" hidden></div>
+   </div>
+   <div class="lab-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="symbols" class="on" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.171&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">종목별</button>
+    <button type="button" role="tab" data-tab="analysis" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.257&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">분석</button>
+    <button type="button" role="tab" data-tab="trades" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.258&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">거래 내역</button>
+    <button type="button" role="tab" data-tab="check" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.259&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">점검·안내</button>
+    <span class="lab-grow"></span>
+    <select id="labTradeMode" aria-label="거래 내역 범위" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;aria-label&quot;,&quot;backtestLab.260&quot;]]}"><option value="portfolio" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.62&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">포트폴리오 거래</option><option value="all" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.112&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">종목별 모든 거래</option></select>
+    <input id="labFilter" type="search" placeholder="종목 찾기" aria-label="종목 찾기" data-locale-bind="{&quot;text&quot;:[],&quot;attrs&quot;:[[&quot;placeholder&quot;,&quot;backtestLab.261&quot;],[&quot;aria-label&quot;,&quot;backtestLab.261&quot;]]}">
+    <button type="button" id="labCsv" class="lab-ghost" data-locale-bind="{&quot;text&quot;:[[0,&quot;backtestLab.262&quot;,&quot;&quot;,&quot;&quot;]],&quot;attrs&quot;:[]}">CSV 저장</button>
+   </div>
+   <div class="lab-table-wrap"><table id="labTable"></table><div id="labCheck" class="lab-check-pane" hidden></div><div id="labAnalysis" class="lab-analysis" hidden></div></div>
+  </div>
+ </section>
+</main>
+<script type="module" src="backtest-lab-boot.mjs"></script>
+</body></html>

@@ -1,0 +1,1 @@
+window.__localeGate={};window.ready=new Promise((resolve,reject)=>Object.assign(window.__localeGate,{resolve,reject}));window.__localeGate.promise=window.ready;

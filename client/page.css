@@ -1,0 +1,8 @@
+/* the PC app's windows as pages over the charts */
+html.penny-web-page body{-webkit-app-region:no-drag}
+#webHelp{align-items:center}#webHelp .help-link{padding:8px 12px;color:#8cc8b8;font-size:13px}[data-style=light] #webHelp .help-link{color:#17614f}
+/* no AI on the web: the guide page keeps the tour and the manual */
+.penny-web-page #aiChat,.penny-web-page #slAi,.penny-web-page .market-ai,.penny-web-page:has(#webHelp) :is(#engine,.compose,#chat,.topics:not(#webHelp)){display:none!important}
+/* 4.1.0: on a phone the Compass buttons get a row of their own under the name, and the state card stacks its lines */
+@media(max-width:760px){.penny-web-page .compass-unified .compass-app-header{height:98px;padding:10px 14px 52px}.penny-web-page .compass-unified .market-actions{top:50px!important;left:10px!important;right:10px!important;height:40px!important;gap:6px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.penny-web-page .compass-unified .market-actions>*{flex:none;white-space:nowrap}
+.penny-web-page .compass-unified .market-state-card .market-reason{grid-row:2}.penny-web-page .compass-unified .market-state-card .market-coverage{grid-row:3}}

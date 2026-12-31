@@ -1,0 +1,28 @@
+/* Keep operational detail in its options window, out of the chart chrome. */
+#syncPill,#downloadBadge{display:none!important}
+#connectionStatus{display:inline-flex!important;align-items:center;gap:7px;margin-left:12px;padding-right:4px;white-space:nowrap;color:#c6c6c6!important;font-size:11px}
+#connectionStatus::before{content:'';width:7px;height:7px;border-radius:50%;background:#919191;flex:none}
+#connectionStatus[data-tone=ok]::before{background:#42d39b;box-shadow:0 0 4px #42d39b55}
+#connectionStatus[data-tone=loading]::before{background:#f1c451;box-shadow:0 0 4px #f1c45155}
+#connectionStatus[data-tone=error]::before{background:#ed7979}
+.tf-picker{position:relative;flex:none}
+.tf-picker>summary{list-style:none;cursor:pointer;font-size:12px;white-space:nowrap;padding:4px 8px;border:1px solid #454545;border-radius:6px;background:#1f1f1f;color:#d5d5d5}
+.tf-picker>summary::-webkit-details-marker{display:none}
+.tf-menu{position:absolute;top:calc(100% + 5px);left:0;z-index:1000;width:250px;padding:9px;border:1px solid #515151;border-radius:8px;background:#1c1c1c;box-shadow:0 9px 24px #0007}
+.tf-menu .tf-search{display:block;width:100%;box-sizing:border-box;margin:0 0 6px}
+.tf-options{display:flex;flex-direction:column;gap:3px;max-height:260px;overflow:auto}
+.tf-options .tf-chip{text-align:left;display:flex;justify-content:space-between;align-items:center;border-radius:4px;height:28px;flex-shrink:0}
+.tf-selected{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.tag-filter{gap:5px;margin:6px 0;position:relative}
+.tag-filter .tf-chips:empty{display:none}
+.tf-chips .tf-chip{height:23px;padding:0 8px;font-size:11px}
+.tag-dialog[data-popout]{padding:12px!important;display:flex!important;flex-direction:column;overflow:hidden!important}
+.tag-dialog .td-list{flex:1;overflow:auto;min-height:0;max-height:none}
+.tag-dialog .td-head{font-weight:600;margin-bottom:8px}
+.tag-dialog .td-list label{display:flex;align-items:center;gap:7px;min-height:29px;font-size:12px}
+.tag-dialog input[type=checkbox]{accent-color:#b7b7b7;width:15px;height:15px;padding:0}
+.tag-dialog .td-new{display:flex;gap:5px;margin-top:10px}
+.tag-dialog .td-new input{flex:1;min-width:0}
+/* 3.2.87: history collection reached 99.9 % - only the live edge is left */
+#connectionStatus[data-tone=done]{color:#42d39b!important}
+#connectionStatus[data-tone=done]::before{background:#42d39b;box-shadow:0 0 6px #42d39b99}

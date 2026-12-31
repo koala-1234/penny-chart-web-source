@@ -1,0 +1,10 @@
+import {t as l10n} from "./i18n.mjs";
+export function textTarget(target){return !!target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');}
+export function clipboardFile(data){const file=[...(data?.files||[])].find(f=>f.type?.startsWith('image/'));if(file)return file;for(const item of data?.items||[])if(item.kind==='file'&&item.type?.startsWith('image/')){const f=item.getAsFile();if(f)return f;}return null;}
+export function installChartImagePaste({doc=document,grid=()=>window.grid,bridge=window.tossDesk,insertImage,pasteImage,say=()=>{}}){
+ const widget=target=>{if(textTarget(target)||doc.querySelector('dialog[open],.oac-overlay-stack [role="dialog"]'))return null;const g=grid();if(!g)return null;const cell=g.cells().find(c=>c.element.contains(target));if(!cell&&target!==doc.body&&target!==doc.documentElement)return null;const c=cell||g.active();return c?.widget&&!c.widget.isDestroyed?c.widget:null;};
+ const paste=e=>{if(e.defaultPrevented)return;const w=widget(e.target),file=clipboardFile(e.clipboardData);if(!w||!file)return;e.preventDefault();e.stopImmediatePropagation();void insertImage({file,widget:w});};
+ // Electron 44 clipboard reads are asynchronous. Delegate non-image clipboard data to native drawing paste.
+ const key=e=>{if(e.defaultPrevented||e.repeat||!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey||e.key?.toLowerCase()!=='v')return;const w=widget(e.target);if(!w||!bridge?.clipboardReadImage)return;e.preventDefault();e.stopImmediatePropagation();void (async()=>{try{const r=await bridge.clipboardReadImage();if(!r.ok)throw Error(r.error?.message||l10n("ui.bea6ad9a908c"));if(!r.data){await w.draw?.paste?.();return;}if(pasteImage)await pasteImage({data:r.data,widget:w});else await insertImage({file:new Blob([r.data.bytes],{type:r.data.mime}),widget:w});}catch(error){say(error.message);}})();};
+ const keyTarget=doc.defaultView||doc;doc.addEventListener('paste',paste,true);keyTarget.addEventListener('keydown',key,true);return ()=>{doc.removeEventListener('paste',paste,true);keyTarget.removeEventListener('keydown',key,true);};
+}

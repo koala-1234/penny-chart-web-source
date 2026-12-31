@@ -1,0 +1,63 @@
+/* 3.2.109: flow tab list (one card per stock and day), flow detail dialog and the 특이 수급동향 popup.
+   Net buying is red and net selling blue (Korean market colours). The light style is generated from this file. */
+.fh-meta{color:#8f959e;font-size:12px;line-height:1.55}
+/* two classes: the light style's html[data-style=light] :is(b,strong,...){color:inherit} would win over one */
+.fh-buy,:is(.fh-card,.fh-dialog,.fu-card,#flowTab) .fh-buy{color:#f0616d}
+.fh-sell,:is(.fh-card,.fh-dialog,.fu-card,#flowTab) .fh-sell{color:#5b9cf6}
+.fh-code{flex:none;white-space:nowrap;font-size:12px;color:#8f959e;font-variant-numeric:tabular-nums}
+#flowTab .flow-neg{color:#5b9cf6}
+#flowTab .flow-history{margin-top:14px;border-top:1px solid #242424;padding-top:8px}
+#flowTab .flow-history>h4{font-size:13px;margin:0 0 2px;color:#d2d2d2}
+.fh-day{margin:12px 2px 4px;font-size:12px;font-weight:600;color:#8f959e}
+.fh-card{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 6px;padding:9px 10px 8px;border:1px solid #2c2f35;border-radius:8px;background:#1b1c1f;color:#e4e6ea;font:inherit;cursor:pointer}
+.fh-card:hover{border-color:#454a52;background:#1f2024}
+.fh-card.fh-hot{border-color:#6b3a3f;box-shadow:inset 3px 0 0 #f0616d}
+.fh-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px;min-width:0}
+.fh-top strong{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fh-top time{margin-left:auto;flex:none;font-size:11px;color:#8f959e;font-variant-numeric:tabular-nums}
+.fh-tag{flex:none;font-style:normal;font-size:11px;font-weight:600;padding:1px 6px;border-radius:8px;background:#f0616d22}
+.fh-tag.fh-sell{background:#5b9cf622}
+.fh-stats{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px}
+.fh-stat{flex:1 1 calc(50% - 6px);min-width:max-content;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+.fh-stat>span{font-size:12px;color:#9aa0a8}
+.fh-stat>b{justify-self:end;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fh-stat>b small{font-size:10px;font-weight:400;color:#8f959e;margin-left:1px}
+.fh-stat>em{grid-column:2;justify-self:end;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+.fh-foot{margin-top:6px;font-size:11px;color:#7f858d}
+.fh-more{display:block;margin:6px auto;padding:4px 12px;border:1px solid #33363c;border-radius:12px;background:transparent;color:#c9ccd1;font:inherit;font-size:12px;cursor:pointer}
+.fh-dialog{box-sizing:border-box;width:min(440px,94vw);max-height:85vh;overflow:auto;background:#1b1c1f;color:#e9ebee;border:1px solid #3a3d44;border-radius:12px;padding:16px 18px}
+.fh-dialog::backdrop{background:#0008}
+.fh-heading{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.fh-heading h3{margin:0;font-size:15px}
+.fh-heading button{font-size:20px;min-width:32px;min-height:32px;background:transparent;border:0;color:inherit;cursor:pointer}
+.fh-name{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.fh-name strong{font-size:17px}
+.fh-dialog h4{margin:16px 0 6px;font-size:13px;color:#c9ccd1}
+.fh-dialog h4 small{font-weight:400;color:#8f959e;margin-left:4px}
+.fh-banner{margin:10px 0 0;padding:7px 10px;border-radius:8px;background:#f0616d1c;font-size:13px;font-weight:600}
+.fh-banner.fh-sell{background:#5b9cf61c}
+.fh-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.fh-table th,.fh-table td{padding:6px 4px;border-bottom:1px solid #ffffff12;text-align:right;white-space:nowrap}
+.fh-table th:first-child{text-align:left;font-weight:500;color:#b9bdc4}
+.fh-table tr:first-child th{font-size:11px;font-weight:500;color:#8f959e}
+.fh-table td{font-weight:600}
+.fh-steps tr.fh-hotrow th:first-child{color:#f0616d}
+.fh-scroll{max-height:220px;overflow:auto}
+#flowPopups{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 32px))}
+.fu-card{box-sizing:border-box;padding:11px 13px 10px;background:#1d1e22f5;color:#eceef1;border:1px solid #3a3d44;border-left:4px solid #f0616d;border-radius:12px;box-shadow:0 10px 30px #0009;font-size:13px}
+.fu-card.fu-sell{border-left-color:#5b9cf6}
+.fu-head{display:flex;align-items:center;gap:7px;min-width:0}
+.fu-badge{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;background:#f0616d26;color:#ff8f98}
+.fu-card.fu-sell .fu-badge{background:#5b9cf626;color:#8db8ff}
+.fu-head strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fu-head time{margin-left:auto;flex:none;font-size:11px;color:#9aa0a8;font-variant-numeric:tabular-nums}
+.fu-close{flex:none;width:24px;height:24px;padding:0;border:0;background:transparent;color:#aeb3ba;font-size:17px;line-height:1;cursor:pointer}
+.fu-name{display:flex;align-items:baseline;gap:7px;margin:8px 0 6px}
+.fu-name strong{font-size:16px}
+.fu-name em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.fu-rows{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-variant-numeric:tabular-nums}
+.fu-rows span{color:#9aa0a8}
+.fu-rows b{justify-self:end;font-size:13px}
+.fu-rows .fu-total{font-size:14.5px}
+.fu-note{margin:7px 0 6px;font-size:11px;color:#858b93}
+.fu-detail{padding:3px 10px;border:1px solid #42464d;border-radius:12px;background:transparent;color:#d8dbe0;font:inherit;font-size:12px;cursor:pointer}

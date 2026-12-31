@@ -1,0 +1,54 @@
+/* Settings always use JSON. Only the chart data file contains price history. */
+#optionsDialog #options-data .bundle-settings .bundle-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px}
+#optionsDialog #options-data .bundle-settings .bundle-row{display:inline-flex;align-items:center;gap:6px;width:auto;min-width:0;flex:none;margin:0;padding:4px 0;border:0;min-height:0}
+#optionsDialog #options-data .bundle-row>span{display:inline}
+#optionsDialog #options-data .bundle-row span span{font-size:12px;color:#d1d1d1}
+#optionsDialog #options-data .bundle-all{display:flex;border-bottom:1px solid #2a2a2a;margin-bottom:6px;padding-bottom:7px}
+#optionsDialog #options-data .bundle-settings>.hint{margin:0 0 8px;line-height:1.5}
+#optionsDialog #options-data .bundle-settings>.bundle-box{padding:12px}
+#optionsDialog #options-data .bundle-box h4{margin-bottom:8px}
+#optionsDialog #options-data .chart-data-transfer{margin:12px 0}
+#optionsDialog #options-data .chart-data-transfer .transfer-card{padding:12px}
+#optionsDialog #options-data .chart-data-transfer .transfer-card h4{margin:0 0 6px}
+#optionsDialog #options-data .chart-data-transfer .transfer-card .hint{min-height:0;margin:0 0 8px}
+#optionsDialog #options-data .bundle-settings .row{margin:8px 0 0}
+#optionsDialog #options-data .bundle-settings [role=status]:empty,#optionsDialog #options-data #chartTransferStatus:empty{display:none}
+/* A horizontal 30px feature row replaces the tall, vertical palette cards. */
+#optionsDialog #shelfEditorWindow .shelf-pane-right{container-type:inline-size;container-name:shelf-catalog}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))!important;gap:3px}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;height:30px!important;min-height:30px!important;max-height:30px!important;padding:3px 6px!important;font-size:11px!important;border-radius:6px;overflow:hidden;text-align:left}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>svg{width:17px;height:17px;flex:0 0 17px}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>.quick-interval{flex:0 0 auto;min-width:25px;max-width:none}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>kbd{display:none}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>.on-bar{flex:none;max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;padding:0 3px;margin:0}
+#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-catalog>h5{margin:10px 0 5px;font-size:11px}
+#optionsDialog #shelfEditorWindow .shelf-catalog-head{gap:5px;padding-bottom:6px}
+#optionsDialog #shelfEditorWindow .shelf-catalog-head .quick-search{min-width:100px;width:auto!important;flex:1 1 140px}
+@container shelf-catalog (max-width:360px){#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))!important}#optionsDialog #shelfEditorWindow .shelf-pane-right .quick-icon-grid>button>.on-bar{display:none}}
+
+.financial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.financial-card{padding:14px;border:1px solid #3e3e3e;border-radius:12px;background:#161616;min-width:0}.financial-card h4{margin:0 0 10px}.financial-card label:not(.financial-check){display:grid;gap:6px;margin:12px 0}.financial-card input:not([type=checkbox]){width:100%;box-sizing:border-box}.financial-card .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.financial-check{display:flex;align-items:center;gap:6px}.financial-preference{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.financial-preference select{margin-left:8px}.financial-options [role=status]{font-size:12px;overflow-wrap:anywhere}.financial-card a{color:#aeaeae}@media(max-width:720px){.financial-grid{grid-template-columns:1fr}}
+
+.tab-list .tab-chip{display:flex;align-items:center;gap:8px}.tab-list .tab-name{flex:1;min-width:80px}.tab-list [data-panel-visibility]{width:150px;flex:none}.shelf-tab-card .hint{white-space:normal;line-height:1.6}
+
+.standalone-subtabs .subtab-manager-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.standalone-subtabs .subtab-manager-title{min-width:0}
+.standalone-subtabs .subtab-manager-title h3{margin:0 0 4px}
+.standalone-subtabs .subtab-manager-title p{margin:0;font-size:12px;line-height:1.5;color:#aaa}
+.standalone-subtabs .subtab-create{flex:none}
+.standalone-subtabs .tab-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid #343434;border-radius:8px;overflow:hidden}
+.standalone-subtabs .tab-list .tab-chip{display:grid;grid-template-columns:20px minmax(65px,112px) minmax(0,1fr) 112px;align-items:center;gap:10px;min-height:42px;padding:5px 10px;border:0;border-radius:0;background:#1b1b1b}
+.standalone-subtabs .tab-list .tab-chip+.tab-chip{border-top:1px solid #303030}
+.standalone-subtabs .tab-list .tab-chip:hover{background:#232323}
+.standalone-subtabs .tab-list .tab-name{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.standalone-subtabs .tab-description{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#aaa;font-size:12px;line-height:1.5}
+.standalone-subtabs .tab-chip[data-panel-state="hidden"] :is(.tab-name,.tab-icon){color:#a5a5a5}
+.standalone-subtabs .tab-list [data-panel-visibility]{width:100%;min-width:0;height:30px}
+.subtab-creation{border:1px solid #343434;border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.subtab-creation>summary{cursor:pointer;font-weight:600}
+.subtab-creation .ext-create{margin-top:8px}
+@container settings (max-width:570px){
+ .standalone-subtabs .tab-list .tab-chip{grid-template-columns:20px minmax(0,1fr) 100px;gap:2px 8px}
+ .standalone-subtabs .tab-description{grid-column:2;grid-row:2}
+ .standalone-subtabs .tab-list [data-panel-visibility]{grid-column:3;grid-row:1/3}
+}

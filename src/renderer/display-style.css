@@ -1,0 +1,111 @@
+/* 3.2.85 말풍선 · 설명 스타일 (display-style.mjs): one panel used by the top bar popup, the options 표시 tab */
+.pds{--pds-bg:#1b1b1b;--pds-line:#333;--pds-fg:#d4d4d4;--pds-dim:#8c8c8c;--pds-on:#e0b341;color:var(--pds-fg);font:12px/1.4 system-ui,sans-serif}
+.pds-prev{position:sticky;top:0;z-index:2;background:var(--pds-bg);padding:0 0 8px}
+.pds-prev .pds-big{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:6px}
+.pds-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 18px}
+.pds h4{margin:10px 0 4px;font-size:12.5px;color:#f2f2f2;border-bottom:1px solid var(--pds-line);padding-bottom:4px}
+.pds-row{margin:6px 0 8px}
+.pds-name{font-size:11px;color:var(--pds-dim);margin:0 0 3px}
+.pds-tiles{display:flex;flex-wrap:wrap;gap:6px}
+.pds-tile{display:flex;flex-direction:column;align-items:center;gap:2px;width:110px;padding:3px 3px 4px;border:1px solid var(--pds-line);border-radius:6px;background:#141414;color:var(--pds-dim);cursor:pointer;font:11px system-ui,sans-serif}
+.pds-tile svg{display:block;width:102px;height:auto;border-radius:4px}
+.pds-tile:hover{border-color:#5a5a5a;color:var(--pds-fg)}
+.pds-tile[aria-pressed=true]{border-color:var(--pds-on);box-shadow:0 0 0 1px var(--pds-on) inset;color:#fff}
+.pds-foot{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0 2px;padding-top:8px;border-top:1px solid var(--pds-line);color:var(--pds-dim);font-size:11px}
+.pds-reset{padding:3px 10px;border:1px solid var(--pds-line);border-radius:999px;background:transparent;color:var(--pds-fg);cursor:pointer;font-size:11px}
+.pds-reset:hover{border-color:#5a5a5a}
+/* popup */
+.pds-pop{position:fixed;z-index:2147483100;width:min(780px,calc(100vw - 16px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;background:#1b1b1b;border:1px solid #444;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.6);color:#d4d4d4;-webkit-app-region:no-drag}
+.pds-pop.center{left:50%;top:50%;transform:translate(-50%,-50%);max-height:calc(100vh - 40px)}
+.pds-pop>header{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid #333;font:13px system-ui,sans-serif}
+.pds-pop .pds-sub{font-size:11px;color:#8c8c8c;border:1px solid #444;border-radius:999px;padding:0 7px}
+.pds-pop .pds-x{margin-left:auto;width:26px;height:26px;border:0;border-radius:4px;background:transparent;color:#bdbdbd;font-size:18px;cursor:pointer}
+.pds-pop .pds-x:hover{background:#2c2c2c;color:#fff}
+.pds-pop .pds-body{overflow:auto;padding:10px 14px 12px}
+.pds-back{position:fixed;inset:0;z-index:2147483099;background:rgba(0,0,0,.45)}
+/* top bar button */
+.pds-head-btn{display:inline-flex;align-items:center;gap:5px}
+.pds-head-btn[aria-expanded=true]{color:#fff0ce;background:#634c24;border-color:#cba65e}
+/* options window 표시 tab */
+.pds-options .pds{--pds-bg:transparent}
+/* the bubble look is one app-wide setting now: the old per-indicator bubble inputs are hidden from the indicator settings */
+.oac-row[data-key="__tagTransparency"],.oac-row[data-key="__tagBorder"],.oac-row[data-key="__tagFont"],.oac-row[data-key="__tagLayout"],.oac-row[data-key="__tagPreset"]{display:none!important}
+
+/* 3.2.85 대시보드 section */
+.pds h4 small{font-weight:400;color:var(--pds-dim);font-size:10.5px;margin-left:6px}
+.pds-note{margin:4px 0 2px;font-size:10.5px;color:var(--pds-dim);line-height:1.45}
+.sl-gstyle .pds{--pds-bg:var(--panel,#1b1b1b)}
+.sl-dcol.wide{grid-column:span 2}
+@media (max-width:1100px){.sl-dcol.wide{grid-column:auto}}
+
+/* dashboard bg/alpha + part border colour */
+.pds-dash-bg,.pds-part-border{display:flex;flex-wrap:wrap;gap:10px 16px;margin:8px 0;align-items:center}
+.pds-dash-bg label,.pds-part-border label{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.pds-dash-bg input[type=range]{width:140px}
+.pds-dash-bg input[type=color],.pds-part-border input[type=color]{width:42px;height:28px;padding:0;border:1px solid rgba(255,255,255,.15);background:transparent;cursor:pointer}
+/* Compact chart display controls: one preview, three readable setting groups. */
+.pds,.pds *{box-sizing:border-box}
+.pds{container-type:inline-size;--pds-bg:#191b20;--pds-line:#343840;--pds-fg:#dce0e7;--pds-dim:#9ca3af;--pds-on:#d5b56c;font-size:12px}
+.pds-prev{position:relative;padding:12px;background:#111318;border:1px solid var(--pds-line);border-radius:8px;margin-bottom:16px}
+.pds-preview-label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e5e7eb;font-size:12px;margin-bottom:8px}
+.pds-preview-label span{font-size:11px;color:var(--pds-dim)}
+.pds-prev .pds-big{max-width:460px;max-height:220px}
+.pds-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.pds-cols>section{min-width:0}
+.pds h4{margin:0 0 14px;padding:0 0 9px;font-size:13px;font-weight:600;line-height:1.5}
+.pds h4 small{display:block;margin:3px 0 0;font-size:10px}
+.pds-row{margin:0 0 14px}
+.pds-name{margin-bottom:6px;font-size:11px;color:#b7bdc8}
+.pds-tiles{gap:5px}
+.pds-tile{flex:1 0 auto;width:auto;min-width:42px;min-height:30px;padding:6px 8px;border-radius:6px;background:#20232a;color:#b9c0cb;font-size:11px;line-height:1.4;justify-content:center}
+.pds-tile[data-k=preset]{flex-basis:calc(50% - 5px);min-width:0;padding:5px}
+.pds-tile svg{width:100%;max-width:88px;height:48px;object-fit:contain}
+.pds-tile:hover{background:#2b3039;border-color:#6b7280;color:#f3f4f6}
+.pds-tile[aria-pressed=true]{background:#393326;color:#ffe2a0;border-color:var(--pds-on);box-shadow:none}
+.pds button:focus-visible,.pds input:focus-visible,.pds-x:focus-visible{outline:2px solid #e3c783;outline-offset:3px}
+.pds-dash-bg,.pds-part-border{display:grid;grid-template-columns:1fr;gap:12px}
+.pds-dash-bg label,.pds-part-border label{font-size:11px;gap:6px}
+.pds-part-border small{display:block;color:var(--pds-dim);font-size:10px;margin-top:3px}
+.pds-dash-bg input[type=range]{width:100%;accent-color:var(--pds-on)}
+.pds-dash-bg input[type=color],.pds-part-border input[type=color]{width:100%;height:30px;border-radius:4px}
+.pds-foot{margin-top:6px;padding-top:12px;line-height:1.5}
+.pds-reset{border-radius:6px;padding:6px 10px;white-space:nowrap}
+.pds-pop{width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#191b20;border-color:#414651;border-radius:12px}
+.pds-pop>header{padding:12px 16px;border-color:#343840}
+.pds-pop .pds-body{min-height:0;padding:16px;overscroll-behavior:contain}
+@container (max-width:650px){.pds-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pds-dash{grid-column:1/-1}.pds-dash-bg{grid-template-columns:1fr 1fr}.pds-dash-bg input[type=color],.pds-part-border input[type=color]{max-width:180px}}
+@container (max-width:420px){.pds-cols{grid-template-columns:1fr}.pds-dash{grid-column:auto}.pds-preview-label{align-items:start;flex-direction:column;gap:3px}.pds-foot{align-items:start}.pds-dash-bg{grid-template-columns:1fr}}
+.pds-prev .pds-big{max-height:170px}
+.pds-row{margin-bottom:10px}
+.pds h4{margin-bottom:10px}
+.pds-tile svg{height:34px}
+.pds-pop,.pds-pop *{box-sizing:border-box}
+.pds-prev .pds-big{max-height:150px}
+.pds-row{margin-bottom:8px}
+/* Larger examples so signal labels and explanation text can be inspected. */
+.pds-prev .pds-big{width:100%;max-width:680px;max-height:none}
+.pds-tile[data-k=preset] svg{max-width:120px;height:64px}
+.pds-dash-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+.pds-switch{display:inline-flex;align-items:center;gap:8px;padding:5px 0;border:0;background:transparent;color:var(--pds-dim);font:12px system-ui,sans-serif;cursor:pointer}
+.pds-switch-track{position:relative;display:block;width:36px;height:20px;border:1px solid #616773;border-radius:20px;background:#343840}
+.pds-switch-track:after{content:'';position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#dce0e7;transition:transform .15s}
+.pds-switch[aria-checked=true]{color:#ffe2a0}
+.pds-switch[aria-checked=true] .pds-switch-track{background:#9b7935;border-color:#d5b56c}
+.pds-switch[aria-checked=true] .pds-switch-track:after{transform:translateX(16px);background:#fff3d1}
+/* 3.2.85: compact text controls, no example images. */
+.pds-pop{width:min(660px,calc(100vw - 24px))}
+.pds-pop>header{padding:9px 12px;font-size:12px}
+.pds-pop .pds-body{padding:12px}
+.pds-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.pds h4{font-size:12px;margin:0 0 9px;padding-bottom:7px}
+.pds-row{margin:0 0 9px}
+.pds-name{font-size:10.5px;margin-bottom:4px}
+.pds-tiles{gap:4px}
+.pds-tile,.pds-tile[data-k=preset]{flex:1 0 auto;flex-basis:auto;width:auto;min-width:38px;min-height:26px;padding:4px 6px;font-size:11px;line-height:1.4;border-radius:4px}
+.pds-dash{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 2px;border-top:1px solid var(--pds-line)}
+.pds .pds-dash h4{margin:0;padding:0;border:0}
+.pds-dash-toggle{gap:16px;font-size:11px}
+.pds-switch{font-size:11px}
+.pds-foot{font-size:10.5px;margin-top:10px;padding-top:9px}
+.pds-reset{font-size:10.5px;padding:5px 8px}
+@container (max-width:420px){.pds-cols{grid-template-columns:1fr}.pds-dash{grid-column:1}.pds-dash-toggle{gap:8px}}

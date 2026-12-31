@@ -1,0 +1,134 @@
+OpenAlgo Charts
+Copyright 2026 OpenAlgo
+
+This product includes software developed as part of the OpenAlgo project.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This is original, clean-room code with no third-party charting library
+dependencies. Should any third-party (Apache-2.0 or compatibly licensed)
+routine ever be incorporated, its copyright/license headers will be preserved
+and an attribution to its original authors will be added to this file.
+
+
+Penny Chart
+Copyright 2026 dorytossy (dorytossy@proton.me)
+Licensed under the GNU Affero General Public License v3.0 only (LICENSE); parts under other licenses are listed in LICENSING.md.
+This application incorporates OpenAlgo Charts (above), used under the Apache License, Version 2.0.
+Changes to the OpenAlgo Charts files are marked in the changed files.
+
+TradingAgents
+=============
+The multi-agent analysis window is a derivative work of TradingAgents by TauricResearch
+(https://github.com/TauricResearch/TradingAgents), licensed under the Apache License, Version 2.0.
+The full license text is in assets/licenses/TradingAgents-Apache-2.0.txt.
+Taken from the original: the agent roles, their prompts, the order of the analysis and the rating scale.
+Changed by Penny Chart: rewritten in JavaScript and Rust without the original Python code; the prompts were
+edited for data the app collects in advance; chart output, Korean output, the window and the report files were added.
+Paper: Xiao, Sun, Luo, Wang, "TradingAgents: Multi-Agents LLM Financial Trading Framework", arXiv:2412.20138.
+Penny Chart is not affiliated with or endorsed by TauricResearch.
+
+Public Pine import libraries (renderer/pine/libraries.mjs)
+Copyright Trendoscope Pty Ltd / Trendoscope and HeWhoMustNotBeNamed.
+Two unmodified, exact-version public library sources are included as data for
+local Pine import compatibility. Their original license/copyright headers and
+TradingView source URLs are preserved in PINE_LIBRARY_SOURCES.
+Both are under the Mozilla Public License 2.0.
+The original sources are delivered with the application in renderer/pine/libraries.mjs.
+See renderer/pine/THIRD-PARTY.md for the library list and license links.
+
+
+Six-digit pairing dependencies
+==============================
+
+array-buffer-to-hex 1.0.0 (MIT)
+LinusU/array-buffer-to-hex
+
+crypto-digest-sync 1.0.0 (MIT)
+LinusU/crypto-digest-sync
+
+crypto-random-hex 1.0.0 (MIT)
+LinusU/crypto-random-hex
+
+encode-utf8 1.0.3 (MIT)
+LinusU/encode-utf8
+
+hex-to-array-buffer 1.1.0 (MIT)
+LinusU/hex-to-array-buffer
+
+jsbn 1.1.0 (MIT)
+https://github.com/andyperlitch/jsbn.git
+
+Licensing
+---------
+
+This software is covered under the following copyright:
+
+/*
+ * Copyright (c) 2003-2005  Tom Wu
+ * All Rights Reserved.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS-IS" AND WITHOUT WARRANTY OF ANY KIND, 
+ * EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY 
+ * WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.  
+ *
+ * IN NO EVENT SHALL TOM WU BE LIABLE FOR ANY SPECIAL, INCIDENTAL,
+ * INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND, OR ANY DAMAGES WHATSOEVER
+ * RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER OR NOT ADVISED OF
+ * THE POSSIBILITY OF DAMAGE, AND ON ANY THEORY OF LIABILITY, ARISING OUT
+ * OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ *
+ * In addition, the following condition applies:
+ *
+ * All redistributions must retain an intact copy of this copyright notice
+ * and disclaimer.
+ */
+
+Address all questions regarding this license to:
+
+  Tom Wu
+  tjw@cs.Stanford.EDU
+
+pad-start 1.0.2 (MIT)
+git+https://github.com/gearcase/pad-start.git
+
+The MIT License (MIT)
+
+Copyright (c) 2016 W.Y.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+secure-remote-password 0.3.1 (MIT)
+LinusU/secure-remote-password
+

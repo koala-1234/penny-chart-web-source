@@ -1,0 +1,96 @@
+:root{color-scheme:dark}
+.penny-ui-setup{max-width:430px;width:calc(100% - 48px);padding:28px;background:#202124;color:#eee;border:1px solid #555;border-radius:20px;font:14px system-ui;box-sizing:border-box}
+.penny-ui-setup::backdrop{background:#0009}.penny-ui-setup label,.penny-ui-setup :is([data-ui-language],[data-ui-style]){display:block;margin:12px 0}.penny-ui-setup select{width:100%;padding:10px}.penny-ui-setup button{padding:12px 20px}
+#options-preferences{container-type:inline-size}
+#options-preferences .preferences-options{width:min(100%,680px);box-sizing:border-box;padding:18px 20px;border:1px solid #343434;border-radius:12px;background:#1c1c1c}
+#options-preferences .preferences-heading{margin:0 0 12px;font-size:16px;font-weight:650;line-height:1.4;color:#ededed}
+#options-preferences .preferences-fields label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);align-items:center;gap:8px 16px;min-height:54px;padding:6px 0;box-sizing:border-box;border-top:1px solid #303030;font-weight:600}
+#options-preferences .preferences-fields select{width:100%;min-width:0;margin:0;padding:6px 10px;font-weight:400}
+#options-preferences .preferences-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid #303030}
+#options-preferences .preferences-footer p{margin:0;color:#a6a6a6;font-size:12px}
+#options-preferences [data-ui-save]{margin-left:auto;min-width:108px;padding:6px 14px;border:1px solid #426c60;background:#254239;color:#e5f6ef;font-weight:650}
+#options-preferences [data-ui-save]:hover:not(:disabled){background:#305347}
+#options-preferences :is(select,button):focus-visible{outline:2px solid #6ab6a2;outline-offset:2px}
+#options-preferences .preferences-feedback{margin:10px 0 0;color:#f0a5a5}
+#options-preferences .preferences-feedback:empty{display:none}
+@container (max-width:440px){
+ #options-preferences .preferences-fields label{grid-template-columns:minmax(0,1fr);padding:8px 0}
+}
+html[data-style=light]{color-scheme:light;--bg:#f8f4ea;--bg2:#fdfaf3;--panel:#fdfaf3;--surface:#fdfaf3;--surface2:#f3eddd;--text:#26231d;--muted:#6f6858;--border:#ddd3bd;--line:#e8dfcb;--accent:#2f6fc4;--ink:#26231d}
+html[data-style=light] body{background:#f8f4ea!important;color:#26231d!important}
+html[data-style=light] :is(dialog,.panel,.op-sec,.settings-group,.options-content,.options-nav,.terminal-panel,.terminal-body,.sheet-heading,#sheetContent,#terminal,.penny-ui-setup){background:#fdfaf3!important;color:#26231d!important;border-color:#ddd3bd!important}
+/* no !important: inline colours (bookmark swatches, colour pickers) must still win */
+:where(html[data-style=light]) :is(input,select,textarea){color:#26231d;background-color:#fbf7ee;border-color:#d6cbb3}
+/* 3.3.0: buttons have no outline; a soft ink tint tells them apart (only form fields keep a border) */
+:where(html[data-style=light]) button{color:#26231d;background-color:rgba(38,35,29,.055);border-color:transparent}
+:where(html[data-style=light]) button:hover:not(:disabled){background-color:rgba(38,35,29,.095)}
+html[data-style=light] :is(p,label,h1,h2,h3,h4,strong,b,small,.hint,.muted,.small,.status){color:inherit}
+html[data-style=light] :is(.hint,.muted,small,.cd-tip,.cd-eyebrow){color:#6f6858!important}
+:where(html[data-style=light]) :is(header,nav,footer,.toolbar,.bottom-nav,.topbar,.statusbar,.terminal-header,.terminal-tabs,.watch-row,.sheet){background-color:#f5f0e3;color:#26231d;border-color:#ddd3bd}
+html[data-style=light] :is(.cd-card,#closeDialog .cd-card){color:#26231d;background:linear-gradient(145deg,#fffdf8,#f3eddd)!important;border-color:#d2c7ae!important;box-shadow:0 16px 50px #5c4a2a2b!important}
+html[data-style=light] #closeDialog .cd-head span{color:#6f6858}
+html[data-style=light] .cd-orbit{border-color:#9c8f7333}
+/* A transparent utility window must not inherit the application's opaque body. */
+html[data-close-window],html[data-close-window] body{background:transparent!important}
+html[data-close-window] #closeDialog{background:transparent!important;backdrop-filter:none!important}
+
+
+
+html[data-close-window],html[data-close-window] body,html[data-close-window] #closeDialog{background:transparent!important;backdrop-filter:none!important}
+/* light mode primary actions: calm slate with white text (an inverted mid grey reads as disabled) */
+html[data-style=light] :is(button.primary,.primary,.cx-primary,button[type=submit],.lab-primary){background:#3a352c!important;border-color:#3a352c!important;color:#fff!important}
+html[data-style=light] :is(button.primary,.primary,.cx-primary,button[type=submit],.lab-primary):hover:not(:disabled){background:#4a443a!important}
+html[data-style=light] :is(button.primary,.primary,.cx-primary,button[type=submit],.lab-primary):disabled{background:#c2b8a3!important;border-color:#c2b8a3!important}
+
+/* 3.2.100: sector rotation chart (SVG drawn with dark colours) in the light style */
+html[data-style=light] .rotation-quadrant-label>rect{fill:#fdfaf3;opacity:.97}html[data-style=light] .rotation-quadrant-label text{fill:#3a352c}html[data-style=light] .rotation-plot svg>text{fill:#77705f}html[data-style=light] .rotation-plot svg>line{stroke:#9b927f}
+/* 3.2.102: 환경설정 card in the ivory light style */
+html[data-style=light] #options-preferences .preferences-options{border-color:#ddd3bd;background:#fdfaf3}
+html[data-style=light] #options-preferences .preferences-heading{color:#26231d}
+html[data-style=light] #options-preferences :is(.preferences-fields label,.preferences-footer){border-top-color:#e8dfcb;color:#26231d}
+html[data-style=light] #options-preferences .preferences-footer p{color:#6f6858}
+html[data-style=light] #options-preferences [data-ui-save]{border-color:#8fc0ad;background:#e2f1ea;color:#1d5b4a}
+html[data-style=light] #options-preferences [data-ui-save]:hover:not(:disabled){background:#d2e9df}
+html[data-style=light] #options-preferences .preferences-feedback{color:#b03f3f}
+
+/* 3.3.0: button outlines. The header and toolbar icons are flat (a tint only on hover / when selected); the buttons that
+   drew a 1px outline in either style (selected interval, 화면 간소화, session switch, bookmark tools, panel actions) are
+   told apart by fill instead. Inputs and selects keep their border. */
+:is(#workspaceHeader,#shelf-top,.oac-rail,.price-view-controls,#watchTab,#flowTab,#aiTab,#insightTab) button{border-color:transparent!important}
+:is(#dockTabsToggle,#sessionPanelSwitch,#fixedTradeMarks,#watchStar,.color-tag,.in-btn,.ai-guide-ex button){border-color:transparent!important}
+:where(#workspaceHeader,#shelf-top) button:where(:not(.selected,.on,.active,[aria-pressed=true],#dockTabsToggle)){background-color:transparent}
+:where(html[data-style=light]) :where(#workspaceHeader,#shelf-top) button:hover:not(:disabled){background-color:rgba(38,35,29,.07)}
+:where(html:not([data-style=light])) :where(#workspaceHeader,#shelf-top) button:hover:not(:disabled){background-color:rgba(255,255,255,.07)}
+html[data-style=light] #shelf-top button.selected{background-color:rgba(38,35,29,.09)!important;color:#1d1a15!important;font-weight:650}
+html:not([data-style=light]) #shelf-top button.selected{background-color:rgba(255,255,255,.1)!important;color:#fff!important}
+html[data-style=light] #dockTabsToggle{background-color:rgba(38,35,29,.07)!important;color:#3a352c!important}
+html[data-style=light] #dockTabsToggle:hover{background-color:rgba(38,35,29,.11)!important}
+/* the active workspace tab: a lighter sheet on the header, no frame */
+html[data-style=light] #workspaceTabs .workspace-tab :is(.workspace-tab-open,.workspace-tab-close){border-color:transparent!important;background-color:transparent!important}
+html[data-style=light] #workspaceTabs .workspace-tab.active{background-color:#fdfaf3;border-color:transparent;box-shadow:0 1px 2px rgba(60,48,25,.10)}
+html[data-style=light] :is(#watchStar,#watchAdd,#watchFont,#watchManage,#bfRefresh,#aiOpenOptions,#aiHistoryToggle,.in-btn,.ai-guide-ex button){background-color:rgba(38,35,29,.055)!important}
+html[data-style=light] :is(#watchStar,#watchAdd,#watchFont,#watchManage,#bfRefresh,#aiOpenOptions,#aiHistoryToggle,.in-btn,.ai-guide-ex button):hover{background-color:rgba(38,35,29,.1)!important}
+html[data-style=light] .price-scale-cycle{background-color:rgba(250,246,234,.9)!important}
+/* bookmark colour swatches: no frame, the selected one gets a stronger fill */
+html #watchTab #watchColorTags .color-tag{border-color:transparent!important}
+html[data-style=light] #watchTab #watchColorTags .color-tag{background-color:rgba(38,35,29,.05)!important}
+html[data-style=light] #watchTab #watchColorTags .color-tag:hover{background-color:rgba(38,35,29,.1)!important}
+html[data-style=light] #watchTab #watchColorTags .color-tag.selected{background-color:rgba(38,35,29,.14)!important}
+/* order panel 롱 / 숏: the same weight in light (the automatic conversion made 롱 a pale tint but kept 숏 a dark fill) */
+html[data-style=light] #orderTab .ot-tool.long{background:#dcefe6!important;color:#14664a!important;border-color:transparent!important}
+html[data-style=light] #orderTab .ot-tool.long:hover{background:#cce6da!important}
+html[data-style=light] #orderTab .ot-tool.short{background:#f7e0e0!important;color:#a23434!important;border-color:transparent!important}
+html[data-style=light] #orderTab .ot-tool.short:hover{background:#f0d0d0!important}
+/* 3.3.0: buttons inside dialogs and pop-out windows (update, confirm, settings windows) follow the same rule: no outline, a soft
+   ink tint. Selected / active / tab buttons keep whatever marks them; coloured ones (inline background) are left alone. */
+html[data-style=light] :is(dialog,[data-popout]) button:not(.primary,.oac-btn--primary,.selected,.active,.on,[aria-pressed=true],[aria-selected=true],[role=tab],[type=submit],[style*=background]){border-color:transparent!important}
+html[data-style=light] :is(dialog,[data-popout]) button:not(.primary,.oac-btn--primary,.selected,.active,.on,[aria-pressed=true],[aria-selected=true],[role=tab],[type=submit],[style*=background],.pp-x,.ud-x,.color-tag){background-color:rgba(38,35,29,.065)}
+html[data-style=light] :is(dialog,[data-popout]) button:not(.primary,.oac-btn--primary,.selected,.active,.on,[aria-pressed=true],[aria-selected=true],[role=tab],[type=submit],[style*=background],.color-tag):hover:not(:disabled){background-color:rgba(38,35,29,.11)}
+html[data-style=light] .pp-x{border-color:transparent!important}
+html[data-style=light] .pp-x:hover{background:rgba(38,35,29,.09)!important;color:#26231d!important}
+/* market breadth: these labels sit on a saturated sector colour in both styles, so their text stays white */
+html[data-style=light] .brd-block,html[data-style=light] .brd-sl{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.55)}
+html[data-style=light] .scmp-tag text:is(.scmp-tag-name,.scmp-tag-val){fill:#fff;stroke:rgba(0,0,0,.45)}
+/* 4.0.14 (user): 일반모드 readability - the urgent news tag keeps white text on its red chip (the light rule that makes <b> inherit turned it dark), and the price-view badge (몸통 중심 / 선형 / 뒤집기) is no longer faded to 60% */
+html[data-style=light] .news-tag.urgent{color:#fff!important}
+html[data-style=light] .body-view-badge{opacity:1}

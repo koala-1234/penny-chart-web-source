@@ -1,0 +1,1 @@
+import {initCloseDialog} from './close-dialog.mjs';initCloseDialog().show();

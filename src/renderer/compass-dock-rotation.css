@@ -1,0 +1,16 @@
+/* 3.2.101: US sector rotation chart under the Market Compass side tab (compass-panel.mjs). Chart only: the table, the
+   date player and the settings stay in the Compass window. The plot is a square that follows the tab width. */
+#compassTab .compass-dock-rotation{margin:14px 0 4px}
+#compassTab .compass-dock-rotation #campusTab{height:auto;min-height:0;overflow:visible;padding:14px 14px 10px;border:1px solid #2a2a2a;border-radius:12px;background:#181818;container-type:inline-size}
+#compassTab .compass-dock-rotation .campus-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}
+#compassTab .compass-dock-rotation .campus-eyebrow{display:none}
+#compassTab .compass-dock-rotation .campus-heading h2{margin:0;font-size:15px;letter-spacing:-.3px;color:#ebebeb}
+#compassTab .compass-dock-rotation .rotation-status{margin:0;font-size:10.5px;color:#8a8a8a}
+#compassTab .compass-dock-rotation :is(.rotation-refresh,.rotation-tail,.rotation-tail-label,.compass-settings,.rotation-table-wrap,.rotation-navigator,.rotation-selection-note,.rotation-legend){display:none!important}
+#compassTab .compass-dock-rotation .rotation-stage{display:block;height:auto;min-height:0;max-height:none}
+#compassTab .compass-dock-rotation .rotation-main{display:block;width:100%;height:auto;min-width:0}
+#compassTab .compass-dock-rotation .rotation-plot{width:100%;aspect-ratio:1/1;height:auto;max-height:560px;border:1px solid #262626;border-radius:12px;background:#141414;overflow:hidden;padding:0}
+#compassTab .compass-dock-rotation .rotation-plot>svg{display:block;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;min-width:0!important;aspect-ratio:auto!important}
+#compassTab .compass-dock-rotation .campus-method{margin:10px 0 0;font-size:11px;color:#8a8a8a}
+#compassTab .compass-dock-rotation .campus-method summary{cursor:pointer}
+#compassTab .compass-dock-rotation .campus-method .hint{font-size:11px;line-height:1.55}

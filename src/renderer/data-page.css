@@ -1,0 +1,154 @@
+/* Data owns one scroll; compact paired actions, with downloads in the same page. */
+#optionsDialog #options-data.data-page{max-width:1200px;margin:0 auto;padding-bottom:16px}
+#options-data .data-page-heading{margin:0 0 14px}
+#options-data .data-page-heading h2{font-size:20px;margin:0 0 5px}
+#options-data .data-page-heading p{font-size:12px;color:#b0b0b0;margin:0}
+#optionsDialog #options-data .data-section{margin:0 0 14px;padding:16px;border:1px solid #2b2b2b;border-radius:12px;background:#161616}
+#optionsDialog #options-data .bundle-settings:not([hidden]){display:block}
+#optionsDialog #options-data .data-section>h3{font-size:15px;margin:0 0 5px;color:#afafaf}
+#optionsDialog #options-data .data-section>.hint{margin:0 0 12px;line-height:1.5;font-size:12px}
+#optionsDialog #options-data .transfer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#optionsDialog #options-data .transfer-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:13px 14px;border:1px solid #373737;border-radius:8px;background:#1c1c1c;min-width:0;margin:0}
+#options-data .transfer-card h4{font-size:13px;margin:0;color:#aeaeae}
+#optionsDialog #options-data .transfer-card .hint{min-height:0;margin:0;color:#b2b2b2;font-size:12px;line-height:1.5}
+#optionsDialog #options-data .transfer-card button{min-height:32px;padding:6px 14px;font-size:12px}
+#options-data .transfer-card>button,#options-data .transfer-card>.row{margin-top:auto}
+#optionsDialog #options-data .bundle-settings .row{margin:0;gap:6px;flex-wrap:wrap}
+#options-data .file-drop-zone.drop-active{border-color:#a0a0a0;background:#2d2d2d;outline:2px dashed #a0a0a0;outline-offset:-5px}
+#optionsDialog #options-data .bundle-preview{width:100%;border-top:1px solid #424242;margin:4px 0 0;padding-top:8px}
+#options-data .bundle-preview>.hint{margin:0 0 8px;line-height:1.5}
+#options-data .settings-import-actions select{max-width:100%;font-size:12px;padding:6px;margin:0}
+#options-data .transfer-result,#options-data #chartTransferStatus{color:#afafaf;font-size:12px;line-height:1.6;overflow-wrap:anywhere;margin:10px 0 0}
+#options-data .transfer-result:empty,#options-data #chartTransferStatus:empty{display:none}
+#optionsDialog #options-data .data-folder{padding:10px 13px;margin:0 0 14px;background:#1d1d1d;border-radius:8px}
+#options-data .data-folder .row{display:flex;flex-wrap:wrap;gap:6px}
+#options-data .data-folder button{font-size:12px;padding:6px 10px;white-space:nowrap}
+#optionsDialog #options-data .chart-location{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:12px 0 0;margin:12px 0 0;border-top:1px solid #373737}
+#options-data .chart-location>.op-label{font-size:12px;padding-top:4px}
+#options-data .chart-location>.op-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#options-data #historyLocationInfo{font-size:11px;line-height:1.5;overflow-wrap:anywhere;flex:1 1 100%;margin:0;color:#b7b7b7}
+#options-data .chart-location button{font-size:12px;padding:6px 10px}
+#options-data .history-manager .hd-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;border:0;padding:0}
+#options-data .download-source{padding:12px 14px;border:1px solid #373737;border-radius:8px;background:#1c1c1c;min-width:0}
+#options-data #alpacaBlock{margin:0}
+#options-data .download-source:only-of-type{grid-column:1/-1}
+#options-data .history-manager.single-source .download-source:first-child{grid-column:1/-1}
+#options-data .hd-src{color:#bababa;font-size:11px;margin:0 0 5px}
+#options-data #downloadSummary,#options-data #alpacaSummary{font-size:13px;font-weight:600;line-height:1.5;color:#aeaeae}
+#options-data .download-source progress{width:100%;height:7px;accent-color:#a9a9a9;margin:7px 0}
+#options-data #downloadDetails,#options-data #alpacaDetails{font-size:11px;line-height:1.6;color:#aeaeae;margin:0;overflow-wrap:anywhere}
+#options-data .hd-statline{grid-column:1/-1;border:0;margin:0;line-height:1.5;gap:6px 12px}
+#options-data #historyStats{font-weight:600;color:#aeaeae}
+#options-data .download-activity{display:flex;gap:6px;margin:10px 0}
+#optionsDialog #options-data .history-manager details{border:1px solid #373737;border-radius:8px;margin:8px 0 0;padding:0;background:transparent;font-size:12px}
+#options-data .history-manager details>summary{padding:11px 12px;cursor:pointer;color:#b1b1b1;font-weight:500}
+#options-data .history-manager details[open]>summary{border-bottom:1px solid #373737;margin-bottom:10px}
+#options-data #downloadGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:10px;padding:0 12px}
+#options-data .dl-group{min-width:0;padding:8px;border-color:#393939}
+#options-data .dl-check{font-size:12px;padding:5px 2px}
+#options-data .dl-check span{min-width:0;overflow-wrap:anywhere}
+#options-data .hd-foot{flex-wrap:wrap;padding:10px 12px}
+#options-data #downloadSelectionInfo{min-width:200px;line-height:1.5}
+#options-data .hd-range{margin:0;padding:0 12px 12px;border:0}
+#options-data .hd-range-note{font-size:11px;color:#b0b0b0;line-height:1.5;margin:0 0 10px}
+#options-data .hd-range-row{display:flex;gap:6px;flex-wrap:wrap}
+#options-data #rangeSymbols{flex:1 1 180px;min-width:0}
+#options-data .hd-range-row input[type=date]{width:125px;min-width:0}
+#options-data .hd-range-row select{max-width:100%;min-width:0}
+#options-data .hd-more>.row,#options-data .hd-more>label,#options-data .hd-more>p,#options-data .hd-more>.danger{margin:10px 12px}
+#options-data .hd-more>.row{display:flex;flex-wrap:wrap;gap:6px}
+#options-data .hd-more>label{display:block}
+#options-data .hd-more textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+#options-data #downloadErrors{font-size:11px;line-height:1.6;max-height:80px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#optionsDialog #options-data .transfer-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px;min-height:58px;box-sizing:border-box}
+#options-data .transfer-card>h4{display:none}
+#options-data .transfer-card>.hint{grid-column:1;grid-row:1}
+#options-data .transfer-card>button,#options-data .transfer-card>.row{grid-column:2;grid-row:1;margin:0}
+#optionsDialog #options-data .bundle-preview{grid-column:1/-1}
+#optionsDialog #options-data .chart-location>.op-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+#optionsDialog #options-data #historyLocationInfo{font-size:11px;grid-column:1;min-width:0}
+@container options-page (max-width:650px){
+ #optionsDialog #options-data .transfer-columns,#options-data .history-manager .hd-status,#options-data #downloadGroups{grid-template-columns:1fr}
+ #optionsDialog #options-data .data-section{padding:12px}
+ #optionsDialog #options-data .chart-location{grid-template-columns:1fr;gap:6px}
+ #options-data .data-folder .row{width:100%}
+ #options-data .dl-bars{grid-column:auto}
+ #optionsDialog #options-data .chart-location>.op-ctrl{grid-template-columns:1fr 1fr}
+ #optionsDialog #options-data #historyLocationInfo{grid-column:1/-1}
+}
+
+/* 3.2.87: pause / resume button inside each download card */
+.dl-card-toggle{display:inline-flex;align-items:center;margin-top:8px;height:26px;padding:0 10px;border:1px solid #3f444d;border-radius:6px;background:#1c1e22;color:#c4c8d0;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.dl-card-toggle:hover{background:#262931;border-color:#565c67}
+.dl-card-toggle[hidden]{display:none}
+
+#options-data .download-source{position:relative}
+
+/* 3.2.87: compact download board (data-board.mjs). Rows = market x bar size; the old cards and long hint are hidden. */
+#historyManager.has-board>.hd-status,#historyManager.has-board>p.hint{display:none}
+#historyManager .dlb{border:1px solid #2c3038;border-radius:8px;background:#15171b;padding:10px 12px;margin:6px 0 8px}
+#historyManager .dlb-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#historyManager .dlb-head strong{font-size:13px;color:#e6e8ec}
+#historyManager .dlb-total{font-size:11px;color:#4fc3f7;flex:1}
+#historyManager .dlb-head .download-activity{display:flex;gap:6px;margin:0}
+#historyManager .dlb-head .download-activity button{height:24px;padding:0 10px;font-size:12px}
+#historyManager .dlb-group{display:grid;grid-template-columns:96px 66px minmax(60px,1fr) 96px 150px;align-items:center;column-gap:8px;row-gap:3px;padding:4px 0;border-top:1px solid #23262c}
+#historyManager .dlb-group:first-child{border-top:0}
+#historyManager .dlb-market{grid-column:1/-1;font-size:11px;font-weight:700;color:#8b919c;letter-spacing:.04em;margin:2px 0 1px}
+#historyManager .dlb-row{display:contents}
+#historyManager .dlb-int{font-size:12px;color:#c9ccd3;padding-left:8px}
+#historyManager .dlb-row.derived .dlb-int{color:#7b818b;font-size:11px}
+#historyManager .dlb-src{display:flex;gap:4px;flex-wrap:wrap}
+#historyManager .dlb-chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;border:1px solid #3a4150;background:#1d222b;color:#cfd6e4;font:600 11px/1 system-ui,sans-serif}
+#historyManager button.dlb-chip{cursor:pointer}
+#historyManager button.dlb-chip:hover{border-color:#4fc3f7}
+#historyManager .dlb-chip.off{color:#7b818b;border-style:dashed}
+#historyManager .dlb-row.live .dlb-chip:first-child{border-color:#4fc3f7;color:#9fe0ff}
+#historyManager .dlb-bar{height:8px;border-radius:4px;background:#252931;overflow:hidden}
+#historyManager .dlb-bar i{display:block;height:100%;border-radius:4px;background:#3d7fb0;transition:width .4s}
+#historyManager .dlb-row.live .dlb-bar i{background:repeating-linear-gradient(-45deg,#4fc3f7 0 8px,#3a9fd0 8px 16px);background-size:22.6px 22.6px;animation:penny-dlb-flow .9s linear infinite}
+@keyframes penny-dlb-flow{to{background-position:22.6px 0}}
+#historyManager .dlb-num{font:11px/1 ui-monospace,Consolas,monospace;color:#aeb3bc;text-align:right;white-space:nowrap}
+#historyManager .dlb-state{font-size:11px;color:#8b919c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#historyManager .dlb{min-width:0;overflow:hidden}
+#historyManager .dlb-row.live .dlb-state{color:#4fc3f7}
+#historyManager .dlb-note{grid-column:3/-1;font-size:11px;color:#7b818b}
+#historyManager .dlb-foot{margin-top:6px;padding-top:6px;border-top:1px solid #23262c}
+#historyManager .dlb-foot .hd-statline{display:flex;gap:10px;font-size:11px;color:#8b919c;margin:0}
+#historyManager .dlb-foot #macroDownloadState{display:none}
+#historyManager .dlb-errors{margin:0 0 8px;font-size:12px}
+#historyManager .dlb-errors summary{cursor:pointer;color:#e0a458}
+#historyManager .dlb-errors pre{white-space:pre-wrap;margin:4px 0 0;font-size:11px;color:#c9a0a0}
+@media (prefers-reduced-motion:reduce){#historyManager .dlb-row.live .dlb-bar i{animation:none}}
+@media (max-width:620px){#historyManager .dlb-group{grid-template-columns:76px 90px 1fr 70px}#historyManager .dlb-state{display:none}}
+
+/* 3.2.87: 상세 현황 folds into one line under the download board */
+.data-detail .dd-fold>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:6px 0;list-style:none}
+.data-detail .dd-fold>summary::-webkit-details-marker{display:none}
+.data-detail .dd-fold>summary::before{content:'▸';color:#8b919c;font-size:11px}
+.data-detail .dd-fold[open]>summary::before{content:'▾'}
+.data-detail .dd-fold>summary b{font-size:13px;color:#e6e8ec}
+.data-detail .dd-fold>summary span{font-size:11px;color:#8b919c}
+.data-detail .dd-fold .dd-head{justify-content:flex-end}
+.data-detail .dd-fold details>summary{cursor:pointer;margin:8px 0 4px;font-size:12px;color:#c9ccd3}
+
+/* 3.2.87: the light runs around the whole 수집 현황 box while history is below 99.9 %; green frame once complete */
+#historyManager .dlb{position:relative}
+#historyManager .dlb.dl-done{border-color:#2f6b52}
+#historyManager .dlb-total.done{color:#42d39b}
+
+/* 3.2.87: 상세 현황 trimmed again. The board above already shows sources, progress and the Yahoo switch;
+   the summary cards, route essay, retention table (outdated after the 2-year 15m change) and per-job cards are hidden.
+   Kept: recent errors, storage paths, S&P500 date check. Elements stay in the DOM because data-diagnostics.mjs paints them. */
+.data-detail [data-dd-summary],.data-detail .dd-routes,.data-detail details:has(.dd-retention),.data-detail details:has(.dd-yahoo),.data-detail .dd-status{display:none!important}
+.data-detail .dd-fold[open]{padding-bottom:4px}
+.data-detail .dd-fold .dd-head{margin:2px 0 4px}
+.data-detail .dd-fold .dd-head button{height:26px;padding:0 10px;font-size:12px}
+.data-detail .dd-fold details{border-top:1px solid #23262c;padding:2px 0}
+
+/* 3.2.92: Toss IP block notice on the download board */
+#historyManager .dlb-ipnote{margin:0 0 10px;padding:10px 12px;border:1px solid #6b4a1f;border-radius:8px;background:#2a2115;color:#f0d9b5;font:12px/1.5 system-ui,sans-serif}
+#historyManager .dlb-ipline{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+#historyManager .dlb-iplabel{color:#c8b38f}
+#historyManager .dlb-ip{font:600 13px/1 ui-monospace,Consolas,monospace;color:#fff;user-select:all}
+#historyManager .dlb-ipline .dlb-chip:disabled{opacity:.5;cursor:default}

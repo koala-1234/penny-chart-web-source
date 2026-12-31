@@ -1,0 +1,107 @@
+/* Chart settings (options > 차트), drawing properties and the alert editor: label and control side by side,
+   as many columns of rows as the free width holds (a row needs about 250px). CSS only: nothing watches or rewrites the DOM. */
+.oac-widget .oac-panel.oac-props{width:600px;max-width:calc(100% - 16px)}
+.oac-widget .oac-panel.oac-alert-editor{width:640px;max-width:calc(100% - 24px)}
+.oac-props .oac-dialog__body,.oac-alert-editor .oac-dialog__body,#optionsDialog .inline-chart-settings{container:penny-form / inline-size}
+
+:is(.oac-props .oac-props__pane.oac-form,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form){display:grid!important;grid-template:none!important;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))!important;column-gap:18px;row-gap:0;align-content:start}
+:is(.oac-props,.oac-alert-editor,#optionsDialog .inline-chart-form) .oac-form>.oac-head,
+#optionsDialog .inline-chart-form>.oac-head{grid-column:1/-1;margin:0!important;padding:8px 0 3px!important;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--oac-faint,#8a8a8a);border-bottom:1px solid var(--oac-bd,#2c2c2c)}
+:is(.oac-props,.oac-alert-editor) .oac-form>.oac-head:first-child,#optionsDialog .inline-chart-form>.oac-head:first-child{padding-top:0!important}
+
+/* one row = [switch] label .... control */
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row{display:flex!important;align-items:center;gap:8px!important;min-height:30px!important;padding:2px 0!important;margin:0!important;border:0!important;box-sizing:border-box;min-width:0;grid-template-columns:none}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row__sw{flex:0 0 auto;grid-area:auto!important;margin:0!important}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) span.oac-row__sw:empty{display:none}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row__label{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-size:12px;line-height:16px;grid-area:auto!important}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row__ctl{flex:0 0 auto;width:min(150px,56%);justify-content:flex-end;gap:5px;grid-area:auto!important}
+.oac-alert-editor .oac-form .oac-row__ctl{width:min(190px,60%)}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row__ctl:has(>.oac-color:only-child,>.oac-color+.oac-color:last-child){width:auto}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-row__ctl :is(select,input:not([type=checkbox]):not([type=color]):not([type=range])){height:26px!important;min-height:26px!important;padding-top:0!important;padding-bottom:0!important;font-size:12px}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) .oac-color__trigger{width:24px!important;height:24px!important;min-height:0!important;border-radius:6px}
+
+/* rows that need the full width */
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form,#optionsDialog .inline-chart-form) :is(.oac-row--block,.oac-row--inline,.oac-row:has(textarea),.oac-row:has(>.oac-input-error:not([hidden])),.oac-layer){grid-column:1/-1}
+:is(.oac-props .oac-props__pane,.oac-alert-editor .oac-form) .oac-row--block>.oac-row__ctl{width:100%}
+.oac-alert-editor .oac-row:has(input[type=datetime-local]) .oac-row__ctl{width:min(210px,64%)}
+
+/* surrounding chrome */
+.oac-props .oac-props__tools{padding:0 12px 4px}
+.oac-props .oac-dialog__body,.oac-alert-editor .oac-dialog__body{padding:4px 14px 8px}
+.oac-props .oac-tabs--row{margin:0 0 4px}
+.oac-alert-editor .oac-alert-context{margin:0 0 4px;font-size:11px}
+.oac-alert-editor .oac-alert-help{margin:6px 0 0;font-size:11px;line-height:1.5}
+#optionsDialog .inline-chart-settings>h3{margin:0 0 6px}
+#optionsDialog .inline-chart-settings>select{height:30px;min-height:30px;margin:0 0 6px}
+
+
+/* Alert list and alert editor in one window (popout.mjs mergeAlertEditor): list on top, form below. */
+.oac-alerts[data-popout]{display:flex!important;flex-direction:column}
+.oac-alerts[data-popout]>.oac-dialog__body{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 14px}
+.oac-alerts[data-popout]:has(>.oac-alert-editor)>.oac-dialog__body{flex:0 0 auto;max-height:34vh}
+.oac-alerts[data-popout]:has(>.oac-alert-editor)>.oac-dialog__foot{display:none}
+.oac-alerts[data-popout]:has(>.oac-alert-editor) .oac-empty{margin:4px 0;padding:0}
+.oac-alerts>.oac-alert-editor[data-merged]{position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;max-height:none!important;min-height:0;flex:1 1 auto;display:flex;flex-direction:column;margin:0;border:0;border-top:1px solid var(--oac-bd,#2c2c2c);border-radius:0;box-shadow:none;background:transparent;overflow:hidden}
+.oac-alerts>.oac-alert-editor[data-merged]>.oac-dialog__head{min-height:0;padding:8px 14px 0}
+.oac-alerts>.oac-alert-editor[data-merged] .oac-dialog__title{font-size:13px}
+.oac-alerts>.oac-alert-editor[data-merged]>.oac-dialog__body{flex:1 1 auto;min-height:0;overflow:auto}
+.oac-alerts[data-popout]>.oac-dialog__head{min-height:0;padding:8px 14px}
+
+/* 종목 링크 · 기본 봉 주기: four "차트 n [주기]" pairs on one line, tighter box */
+#optionsDialog .link-options-section{padding:10px 14px!important;margin:8px 0!important;container:penny-link / inline-size}
+#optionsDialog .link-options-section h3{margin:0 0 4px!important;font-size:12px}
+#optionsDialog .link-options-section .link-enabled{margin:0 0 6px!important;min-height:0}
+#optionsDialog .link-options-section .link-periods{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px 14px!important;margin:0!important}
+#optionsDialog .link-options-section .link-periods label{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;margin:0!important;font-size:12px;white-space:nowrap}
+#optionsDialog .link-options-section .link-periods select{flex:1 1 auto;min-width:0;height:28px!important;min-height:28px!important;margin:0!important;padding-top:0!important;padding-bottom:0!important}
+#optionsDialog .link-options-section p{margin:6px 0!important;font-size:11px;line-height:1.5}
+#optionsDialog .link-options-section .link-actions{margin:0!important;gap:6px}
+#optionsDialog .link-options-section .link-actions button{min-height:26px;padding:3px 10px}
+@container penny-link (max-width:640px){#optionsDialog .link-options-section .link-periods{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container penny-link (max-width:340px){#optionsDialog .link-options-section .link-periods{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Indicator settings (indicator-settings-sections.mjs sets data-card-layout): the column count follows the free width.
+   flow  = cards of different heights in balanced columns (270px or more, count from fitTiles), no hole under a short card.
+   tiles = same-shaped cards (MA bundle line 1..10) in a grid (cells of 172px or more, count from fitTiles); the rest scroll down. */
+.oac-widget .oac-indset{width:min(920px,calc(100% - 16px))}
+.oac-widget .oac-indset .oac-form.penny-option-grid[data-card-layout]{display:block!important;padding:2px 4px 8px 0}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=flow]>.penny-option-cards{column-count:var(--penny-flow-cols,2);column-gap:8px}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=flow] .penny-option-cards>.penny-option-section{break-inside:avoid;margin:0 0 8px}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout]>.penny-option-style-help{margin:0 0 8px}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles]>.penny-option-cards{display:grid;grid-template-columns:repeat(var(--penny-tile-cols,3),minmax(0,1fr));gap:8px!important}
+.oac-widget .oac-indset .penny-option-cards>.penny-option-section{padding:7px 9px}
+.oac-widget .oac-indset .penny-option-grid .penny-option-section__title{margin:0 0 5px!important;padding:0 0 4px!important}
+
+/* inside a tile: "표시" goes up beside the title, 기간 and 색 share a line */
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .penny-option-cards>.penny-option-section{position:relative}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .penny-option-section__title{padding-right:64px!important}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row{grid-column:1/-1;flex-wrap:nowrap;min-height:26px!important}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:first-child:has(>input.oac-row__sw[type=checkbox]){position:absolute;top:6px;right:9px;min-height:20px!important;gap:5px!important}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:first-child:has(>input.oac-row__sw[type=checkbox]) .oac-row__label{flex:0 0 auto;font-size:11px}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:has(+.oac-row .oac-color){grid-column:1}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:has(.oac-color){grid-column:2}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:has(.oac-color) .oac-row__ctl{width:auto}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:not(:has(.oac-color)) .oac-row__ctl{width:min(118px,62%)}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-row:has(.oac-color) .oac-row__label{flex:0 0 auto}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] span.oac-row__sw:empty{display:none!important}
+.oac-widget .oac-indset .oac-indset__pane.penny-option-grid[data-card-layout]{scrollbar-gutter:auto}
+/* a tile that starts with its colour (선별 스타일: "MA 1 ■" under the title "MA 1"): the swatch goes up to the title line */
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:first-child:has(.oac-color){position:absolute;top:4px;right:9px;min-height:22px!important;grid-column:auto}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:first-child:has(.oac-color) .oac-row__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.oac-widget .oac-indset .penny-option-grid[data-card-layout=tiles] .oac-form__group>.oac-row:first-child:has(.oac-color) .oac-color__trigger{width:24px!important;height:20px!important}
+.oac-widget .oac-indset .penny-option-grid .penny-option-section__title{text-transform:none!important;letter-spacing:0!important;color:var(--oac-fg,#e2e2e2)!important;opacity:.92}
+.oac-widget .oac-indset .oac-indset__pane.penny-option-grid[data-card-layout]{overflow-x:hidden!important;overflow-y:auto!important}
+
+/* 3.2.39: slider + number box for opacity / line width (indicator-settings-sections.mjs addSliders) */
+.oac-widget .oac-indset .oac-row.penny-slider-row .oac-row__ctl{display:flex!important;align-items:center;width:min(210px,66%)!important;gap:8px}
+.oac-widget .oac-indset .oac-row.penny-slider-row input.penny-slider{flex:1 1 auto;min-width:70px;height:18px!important;min-height:0!important;margin:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;accent-color:#4f8ad6;cursor:pointer}
+.oac-widget .oac-indset .oac-row.penny-slider-row input.oac-input--num{flex:0 0 52px;width:52px!important;text-align:right}
+/* 3.2.40: one line per drawn part (switch · name · opacity slider); extra rows indented under it; folded plot style rows */
+.oac-widget .oac-indset .oac-row.penny-part-row .oac-row__label{color:inherit}
+.oac-widget .oac-indset .oac-row.penny-part-row:has(>input.oac-row__sw:not(:checked)) .oac-row__label,.oac-widget .oac-indset .oac-row.penny-part-row:has(>input.oac-row__sw:not(:checked)) .oac-row__ctl{opacity:.45}
+.oac-widget .oac-indset .oac-row.penny-part-sub{padding-left:23px!important}
+.oac-widget .oac-indset .oac-row.penny-part-sub .oac-row__label{font-size:.92em}
+.oac-widget .oac-indset .penny-plot-extra-hidden .oac-row.penny-fold-row,.oac-widget .oac-indset .penny-plot-extra-hidden .oac-row[data-key$=":lineStyle"],.oac-widget .oac-indset .penny-plot-extra-hidden .oac-row[data-key$=":type"]{display:none!important}
+.oac-widget .oac-indset .penny-plot-extra{margin:0 0 8px;font-size:12px}
+.oac-widget .oac-indset .penny-part-hidden{display:none!important}

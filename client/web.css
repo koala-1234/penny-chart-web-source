@@ -1,0 +1,175 @@
+/* Web version: looks like the PC app; what only the installed app can do answers with this note */
+#pennyInstalledOnly{position:fixed;left:50%;bottom:64px;z-index:2147483000;transform:translateX(-50%);display:flex;align-items:center;gap:12px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);padding:10px 8px 10px 16px;border:1px solid #3a7d6c;border-radius:10px;background:#1b1b1b;color:#f0f0f0;font-size:13.5px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#pennyInstalledOnly a{flex:none;color:#8cc8b8;font-weight:600;text-decoration:underline}
+#pennyInstalledOnly button{flex:none;width:32px;height:32px;border:0;border-radius:6px;background:none;color:inherit;font-size:18px;cursor:pointer}
+[data-style=light] #pennyInstalledOnly{border-color:#9cc9bd;background:#fff;color:#1c1c1c}[data-style=light] #pennyInstalledOnly a{color:#17614f}
+/* account button and dialog */
+html #pennyAccount{display:inline-flex;align-items:center;gap:6px;flex:none;height:28px;margin:0 8px;padding:0 12px;border:1px solid #3a7d6c;border-radius:6px;background:#1f3d35;color:#e9f5f1;font:600 12px/1 inherit;cursor:pointer;white-space:nowrap;-webkit-app-region:no-drag}
+html #pennyAccount:hover{background:#28503f}
+html #pennyHome{display:inline-flex;align-items:center;flex:none;height:28px;margin:0 0 0 8px;padding:0 10px;border:1px solid #3a3a3a;border-radius:6px;color:#d6d6d6;font:500 12px/1 inherit;text-decoration:none;white-space:nowrap;-webkit-app-region:no-drag}
+html #pennyHome:hover{background:#2a2a2a;color:#fff}
+[data-style=light] #pennyHome{border-color:#cfcfcf;color:#333}[data-style=light] #pennyHome:hover{background:#eee;color:#111}
+@media(max-width:700px){html #pennyHome{display:none}}
+#pennyAccount::before{content:"";width:7px;height:7px;border-radius:50%;background:#8a8a8a}
+#pennyAccount[data-state=saved]::before{background:#26c281}#pennyAccount[data-state=saving]::before{background:#e0b040}#pennyAccount[data-state=failed]::before{background:#ef5350}#pennyAccount[data-state=out]::before{display:none}
+#pennyAccountDialog{width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid #3a3a3a;border-radius:12px;background:#1b1b1b;color:#ececec;font-size:14px;line-height:1.5}
+#pennyAccountDialog::backdrop{background:rgba(0,0,0,.55)}
+#pennyAccountDialog .pa-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #2c2c2c}
+#pennyAccountDialog .pa-x{width:32px;height:32px;border:0;border-radius:6px;background:none;color:inherit;font-size:20px;cursor:pointer}
+#pennyAccountDialog[data-view=ask] .pa-x,#pennyAccountDialog[data-view=code] .pa-x{visibility:hidden}
+#pennyAccountDialog .pa-body{padding:16px}
+#pennyAccountDialog h3{margin:0 0 8px;font-size:16px}#pennyAccountDialog p{margin:0 0 12px}
+#pennyAccountDialog .pa-text{color:#a9a9a9;font-size:12.5px}
+#pennyAccountDialog .pa-tabs{display:flex;gap:4px;margin-bottom:12px;padding:3px;border-radius:8px;background:#111}
+#pennyAccountDialog .pa-tabs button{flex:1;height:34px;border:0;border-radius:6px;background:none;color:#a9a9a9;font:600 13px/1 inherit;cursor:pointer}
+#pennyAccountDialog .pa-tabs .on{background:#2d2d2d;color:#fff}
+#pennyAccountDialog .pa-field{display:block;margin:0 0 12px}
+#pennyAccountDialog .pa-field span{display:block;margin-bottom:4px;font-size:12.5px;color:#cfcfcf}
+#pennyAccountDialog .pa-field small{display:block;margin-top:4px;color:#8f8f8f;font-size:11.5px}
+#pennyAccountDialog .pa-field input{box-sizing:border-box;width:100%;height:40px;padding:0 12px;border:1px solid #3c3c3c;border-radius:8px;background:#101010;color:#fff;font-size:16px}
+#pennyAccountDialog .pa-field input:focus-visible,#pennyAccountDialog button:focus-visible{outline:2px solid #4fae96;outline-offset:1px}
+#pennyAccountDialog .pa-note{min-height:0;color:#ff8a80;font-size:13px}#pennyAccountDialog .pa-note:empty{display:none}
+#pennyAccountDialog .pa-choices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#pennyAccountDialog .pa-choices button,#pennyAccountDialog .pa-main{min-height:40px;padding:0 16px;border:1px solid #3c3c3c;border-radius:8px;background:#262626;color:#eee;font:600 13px/1.2 inherit;cursor:pointer}
+#pennyAccountDialog .pa-choices button{flex:1 1 auto}#pennyAccountDialog .pa-form>.pa-main{width:100%}
+#pennyAccountDialog .pa-main{border-color:#3a7d6c;background:#26705d;color:#fff}#pennyAccountDialog .pa-main:disabled{opacity:.6}
+#pennyAccountDialog .pa-link{margin-top:8px;padding:6px 0;border:0;background:none;color:#8cc8b8;font-size:12.5px;text-decoration:underline;cursor:pointer}
+#pennyAccountDialog .pa-links{display:flex;gap:16px}
+#pennyAccountDialog .pa-code{display:block;margin:0 0 12px;padding:12px;border:1px dashed #4fae96;border-radius:8px;background:#101010;color:#fff;font:600 15px/1.6 ui-monospace,Consolas,monospace;word-break:break-word;user-select:all}
+[data-style=light] #pennyAccountDialog{border-color:#d0d0d0;background:#fff;color:#1c1c1c}
+[data-style=light] #pennyAccountDialog .pa-head{border-color:#e4e4e4}[data-style=light] #pennyAccountDialog .pa-text,[data-style=light] #pennyAccountDialog .pa-field span,[data-style=light] #pennyAccountDialog .pa-field small{color:#555}
+[data-style=light] #pennyAccountDialog .pa-field input,[data-style=light] #pennyAccountDialog .pa-code{background:#fff;color:#111;border-color:#bbb}
+[data-style=light] #pennyAccountDialog .pa-tabs{background:#eee}[data-style=light] #pennyAccountDialog .pa-tabs .on{background:#fff;color:#111}
+[data-style=light] #pennyAccountDialog .pa-choices button:not(.pa-main){background:#f2f2f2;color:#222;border-color:#ccc}[data-style=light] #pennyAccountDialog .pa-link{color:#17614f}[data-style=light] #pennyAccountDialog .pa-note{color:#b3261e}
+#pennyWebFoot{display:inline-flex;gap:14px;margin-left:auto;padding:0 10px;color:#8d8d8d;font-size:11.5px;white-space:nowrap}
+#pennyWebFoot a{color:#a9c9c0;text-decoration:none}#pennyWebFoot a:hover{text-decoration:underline}
+[data-style=light] #pennyWebFoot{color:#666}[data-style=light] #pennyWebFoot a{color:#17614f}
+#pennyWebNotes{position:fixed;right:52px;bottom:40px;z-index:9000;display:grid;gap:8px;width:min(320px,calc(100vw - 64px))}
+#pennyWebNotes>div{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:12px;border:1px solid #3a7d6c;border-radius:10px;background:#1b1b1b;color:#eee;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#pennyWebNotes span,#pennyWebNotes .on{grid-column:1/-1}#pennyWebNotes button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer}#pennyWebNotes .on{justify-self:start;padding:4px 0;color:#8cc8b8;font-size:12.5px;text-decoration:underline}
+/* chart data on this computer (Settings > Data, account window), AI keys, free server note */
+.penny-local{padding:4px 0 16px;font-size:13px;line-height:1.55}
+.penny-local h3{margin:0 0 8px;font-size:16px}.penny-local h4,.pl-place h4{margin:14px 0 4px;font-size:13.5px;font-weight:600}
+.penny-local p,#pennyAccountDialog .pl-place p{margin:0 0 8px;color:#a9a9a9;font-size:12.5px}.penny-local .pl-used,#pennyAccountDialog .pl-place .pl-used{margin:0;color:#e6e6e6;font-size:13px}
+.pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 8px}.pl-row:empty{display:none}
+html .pl-row button{height:auto;min-height:34px;padding:0 14px;border:1px solid #3c3c3c;border-radius:8px;background:#262626;color:#eee;font:600 12.5px/1.2 inherit;cursor:pointer}
+html .pl-row .pl-main{border-color:#3a7d6c!important;background:#26705d!important;color:#fff!important}html .pl-row button:disabled{opacity:.45;cursor:default}
+.penny-local .pl-note,#pennyAccountDialog .pl-place .pl-note,#pennyAccountDialog .pl-note{color:#8cc8b8}.pl-note:empty{display:none}
+#pennyAccountDialog .pl-place{margin:0 0 14px;padding:0 12px 4px;border:1px solid #333;border-radius:8px}#pennyAccountDialog .penny-local .pl-place{padding:0;border:0}
+#pennyAccountDialog .pa-free,#pennyAccountDialog .pa-safe{padding:10px 12px;border-radius:8px;background:#26241a;color:#e3d6a8;font-size:12.5px}#pennyAccountDialog .pa-safe{background:#17251f;color:#b9dccf}
+#pennyAccountDialog .pa-field select{box-sizing:border-box;width:100%;height:40px;padding:0 10px;border:1px solid #3c3c3c;border-radius:8px;background:#101010;color:#fff;font-size:14px}
+#pennyAccountDialog a{color:#8cc8b8}#pennyAccountDialog [hidden]{display:none!important}
+#pennyAccountDialog[data-view=signup] form>.pa-main{position:sticky;bottom:0;z-index:1;box-shadow:0 -10px 14px #1b1b1b}[data-style=light] #pennyAccountDialog[data-view=signup] form>.pa-main{box-shadow:none}
+#pennyAiKeys{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 6px;color:#a9a9a9;font-size:12px}
+html #pennyAiKeys button{flex:none;height:auto;padding:4px 8px;border:1px solid #3a7d6c;border-radius:6px;background:none;color:#8cc8b8;font-size:12px;cursor:pointer}
+html.penny-web #aiProviderMenu [data-engine^=grok],html.penny-web #aiComposerReasoning{display:none!important}
+#pennyFree{color:#b9a767}
+[data-style=light] .penny-local p,[data-style=light] #pennyAccountDialog .pl-place p,[data-style=light] #pennyAiKeys{color:#555}[data-style=light] .penny-local .pl-used,[data-style=light] #pennyAccountDialog .pl-place .pl-used{color:#1c1c1c}
+html[data-style=light] .pl-row button:not(.pl-main){background:#f2f2f2!important;color:#222!important;border-color:#ccc}[data-style=light] .penny-local .pl-note,[data-style=light] #pennyAccountDialog .pl-note,[data-style=light] #pennyAccountDialog .pl-place .pl-note,[data-style=light] #pennyAccountDialog a,html[data-style=light] #pennyAiKeys button{color:#17614f}
+[data-style=light] #pennyAccountDialog .pl-place{border-color:#d8d8d8}[data-style=light] #pennyAccountDialog .pa-free{background:#f8f1da;color:#5d4d12}[data-style=light] #pennyAccountDialog .pa-safe{background:#e6f3ee;color:#17493c}
+[data-style=light] #pennyAccountDialog .pa-field select{background:#fff;color:#111;border-color:#bbb}[data-style=light] #pennyFree{color:#7a6413}
+/* the key window, the range window */
+#pennyAccountDialog .pa-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pennyAccountDialog .pa-two .pa-field{min-width:0}#pennyAccountDialog input[type=date]{padding:0 8px;color-scheme:dark;font-size:14px}[data-style=light] #pennyAccountDialog input[type=date]{color-scheme:light}
+#pennyAccountDialog .pa-more{color:#a9a9a9;font-size:12.5px}#pennyAccountDialog .pa-more summary{cursor:pointer}#pennyAccountDialog .pa-more ul{margin:8px 0 0;padding-left:18px}#pennyAccountDialog .pa-more li{margin-bottom:6px}
+[data-style=light] #pennyAccountDialog .pa-more{color:#555}
+/* screener, market compass, Factory, backtest lab, TradingAgents: pages over the charts (windows.js) */
+.penny-page{position:fixed;inset:0;display:flex;flex-direction:column;background:#141414;color:#e8e8e8}
+.penny-page.is-away{visibility:hidden;pointer-events:none}
+.penny-page.has-tab>header{display:none}
+.penny-page>header{display:flex;align-items:center;flex:none;height:32px;padding:0 4px 0 12px;border-bottom:1px solid #2c2c2c;background:#1b1b1b}
+.penny-page>header b{flex:1;font-size:12.5px;font-weight:600}
+html .penny-page>header button{width:40px;height:30px;border:0;border-radius:6px;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer}
+html .penny-page>header button:hover{background:#333}html .penny-page>header button:focus-visible{outline:2px solid #4fae96;outline-offset:-2px}
+.penny-page>iframe{flex:1;width:100%;min-height:0;border:0;background:#141414}
+[data-style=light] .penny-page{background:#fff;color:#1c1c1c}[data-style=light] .penny-page>header{border-color:#ddd;background:#f3f3f3}html[data-style=light] .penny-page>header button:hover{background:#ddd}
+/* phones: the interval buttons get a row of their own, rarely used buttons go, the side column lies over the chart */
+#pageTabs{display:flex;flex:0 1 auto;min-width:0;height:100%;gap:2px;overflow:auto;scrollbar-width:none}#pageTabs[hidden]{display:none}
+#pageTabs .workspace-tab-open{cursor:pointer}html body.simplify-workspaceTabs #pageTabs{display:none}
+html.page-front #workspaceTabs .workspace-tab.active{background:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+html[data-style=light] #pageTabs .workspace-tab :is(.workspace-tab-open,.workspace-tab-close){border-color:transparent!important;background-color:transparent!important}
+html[data-style=light] #pageTabs .workspace-tab.active{background-color:#fdfaf3;border-color:transparent;box-shadow:0 1px 2px rgba(60,48,25,.10)}
+@media(max-width:700px){
+#pageTabs{display:none}
+html.penny-web,html.penny-web body{overflow-x:clip;max-width:100vw}
+html.penny-web #workspaceHeader>#dockTabsToggle,html.penny-web #workspaceHeader>#headerCamera,html.penny-web #workspaceHeader>#shelf-head,html.penny-web #deskButtons>#openScript.fixed-btn,html.penny-web #deskButtons>#fixedReplay.fixed-btn,html.penny-web #deskButtons>.shelf-edit,html.penny-web #pennyWebFoot>:last-child{display:none!important}
+html.penny-web #commandRow{flex-wrap:wrap;height:auto!important;max-height:none!important}
+html.penny-web #commandRow>#deskButtons{margin-left:auto}
+html.penny-web #commandRow>#shelf-top{order:9;flex:1 0 100%!important;width:100%!important;max-width:100vw;overflow-x:auto;scrollbar-width:none}
+html.penny-web #terminalStatus{overflow:hidden}
+html.penny-web #pennyWebFoot{gap:8px;padding:0 4px;font-size:11px}
+html.penny-web .dock-side:not([hidden]),html.penny-web .dock-side-right:not([hidden]){position:absolute!important;z-index:40;right:0;top:0;bottom:0;max-width:calc(100vw - 48px);box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+html.penny-web #dockWorkspace .dock-side-rail{display:none}
+html.penny-web #dockWorkspace .dock-header .dock-side-fold{flex:0 0 auto;width:auto!important;min-width:0;margin:0 4px;padding:0 9px!important;border:1px solid #4a4a4a!important;border-radius:6px;font-size:0!important}
+html.penny-web .dock-side-fold::after{content:'차트로';font-size:12px;line-height:1}html.penny-web[lang=en] .dock-side-fold::after{content:'Chart'}html.penny-web[data-style=light] #dockWorkspace .dock-header .dock-side-fold{border-color:#c9c2b2!important}
+}
+/* side tabs show their whole name; a row that is too long is scrolled */
+#dockWorkspace .dock-group .dock-header .dock-tab,#dockWorkspace .dock-group:not(.dock-side) .dock-header .dock-tab{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 8px}
+#dockWorkspace .dock-group:not(.dock-side) .dock-header .dock-tab{padding:0 14px}
+/* nothing to show before signing in; settings of the installed app that would only show an error here */
+#topMarketTicker{display:none!important}#shelf-head .shelf-cell{visibility:hidden}
+.penny-login{display:none}html.penny-coins #compassTab>:not(.penny-login){display:none!important}
+html.penny-coins .penny-login{display:grid;justify-items:start;gap:12px;padding:20px 16px;font-size:13px;line-height:1.6}.penny-login p{margin:0;color:#bdbdbd}[data-style=light] .penny-login p{color:#555}
+html .penny-login button{height:auto;min-height:36px;padding:0 16px;border:1px solid #3a7d6c!important;border-radius:8px;background:#26705d!important;color:#fff!important;font:600 13px/1.2 inherit;cursor:pointer}
+/* the logos of the AI companies are black pictures: turned round only on the dark screen */
+[data-style=light] .ai-provider img{filter:none}
+.web-compass-note{margin:8px 0 2px;font-size:12px;line-height:1.55;color:#9aa0a6}
+/* the PC window keeps room for its own three buttons there */
+html.penny-web body #workspaceHeader{padding-right:10px}
+html.penny-web :is(#updateBtn,.vault-sec,.key-guide-again){display:none!important}
+
+/* Settings > Data: what a page cannot do is left out (opening a folder, storage levels, the old one-minute downloads) */
+#options-data .data-detail,#openRecordFolder,#openHistoryFolder,#historyFolderLink,.chart-retention,#downloadIntervals,.hd-more .row:has(#prefetchRange),#historyManager .hd-status>.download-source{display:none!important}
+.penny-nofolder :is(#chooseExportFolder,#openExportFolder,#chooseRecordFolder,#resetRecordFolder,#changeHistoryLocation){display:none!important}
+#pennyAccountDialog .pl-legal{margin:0 0 12px;padding:12px;border:1px solid #3a3a3a;border-radius:8px;font-size:12.5px}#pennyAccountDialog .pl-legal h4{margin:0 0 8px;font-size:13px}
+#pennyAccountDialog .pl-legal b{display:block;margin:8px 0 4px;color:#8cc8b8}#pennyAccountDialog .pl-legal dl,#pennyAccountDialog .pl-legal ul{margin:0;padding:0;list-style:none}
+#pennyAccountDialog .pl-legal dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid #2c2c2c}#pennyAccountDialog .pl-legal dt{flex:1}#pennyAccountDialog .pl-legal dd{flex:0 0 42%;margin:0;color:#a9a9a9;text-align:right}
+#pennyAccountDialog .pl-legal li{padding:2px 0 2px 12px;text-indent:-12px}#pennyAccountDialog .pl-legal li::before{content:"· "}#pennyAccountDialog .pl-legal p{margin:8px 0 0;color:#a9a9a9}#pennyAccountDialog .pl-legal{word-break:keep-all}
+#pennyAccountDialog .pl-checks{margin:0 0 12px}#pennyAccountDialog .pl-check{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}#pennyAccountDialog .pl-check label{margin:0;display:flex;align-items:center;gap:8px;flex:1;min-height:36px;cursor:pointer;font-size:13px}
+#pennyAccountDialog .pl-check input{width:18px;height:18px;margin:0;accent-color:#2f8a72;flex:none}#pennyAccountDialog .pl-check .pa-link{margin:0;flex:none}#pennyAccountDialog .pa-links{flex-wrap:wrap;gap:0 16px}
+[data-style=light] #pennyAccountDialog .pl-legal{border-color:#d8d8d8}[data-style=light] #pennyAccountDialog .pl-legal dl div{border-color:#e8e8e8}[data-style=light] #pennyAccountDialog .pl-legal dd,[data-style=light] #pennyAccountDialog .pl-legal p{color:#555}[data-style=light] #pennyAccountDialog .pl-legal b{color:#17614f}
+#pennyAccountDialog .pj-gate{margin:0 0 12px;padding:12px;border:1px solid #3a3a3a;border-radius:8px;word-break:keep-all}#pennyAccountDialog .pj-gate h4{margin:0 0 4px;font-size:13px}#pennyAccountDialog .pj-gate p{margin:0 0 10px;font-size:12.5px;color:#a9a9a9}
+#pennyAccountDialog .pj-gate b,#pennyAccountDialog .pj-gate .pa-field span{display:block;margin:0 0 6px;font-size:13px;font-weight:600}#pennyAccountDialog .pj-captcha{min-height:65px;margin-bottom:10px}#pennyAccountDialog .pj-gate .pj-state:empty{display:none}#pennyAccountDialog .pj-gate .pa-field{margin:0}
+[data-style=light] #pennyAccountDialog .pj-gate{border-color:#d8d8d8}[data-style=light] #pennyAccountDialog .pj-gate p{color:#555}
+/* Korean brokers are not offered on the web */
+.penny-web .conn-item:has([data-badge=dart]),.penny-web .conn-item:has(#cxBroker),.penny-web .cx-card:has(#cxBroker),.penny-web #openBrokers{display:none!important}
+/* no AI on the web */
+#aiTab,.unified-shelves #deskButtons>#fixedAiChat.fixed-btn,#aiFloat,.vd-drone,[data-tab=ai],[data-rail=ai],[data-panel-key=ai],[data-shelf-action=aiPanel],[data-shelf-action=tradingAgents],#options-tab-models,#options-tab-presets,.nav-group:has(+#options-tab-models),#options-models,#options-presets,#subtabCreation .ext-bar button:nth-child(2),[data-menu-action=settings-models],[data-menu-action=settings-presets],[data-menu-action=panel-ai]{display:none!important}
+
+/* window, tray and Discord settings belong to the installed app; the drawing alert setting below them stays */
+.penny-web #options-system>.op-sec:has(#backgroundOnClose),.penny-web #options-system .discord-settings{display:none!important}
+/* On narrower desktop layouts the full-width shelf keeps W, M and C in reach.
+   Keep a visible scrolling affordance on both toolbars, including on wide layouts with custom shelves. */
+@media (701px <= width <= 1280px){
+  html.penny-web #commandRow{flex-wrap:wrap;height:auto!important;max-height:none!important}
+  html.penny-web #commandRow>#shelf-top{order:9;flex:1 0 100%;max-width:100%}
+}
+html.penny-web #commandRow>#shelf-top,
+html.penny-web body.classic-left #terminal .oac-stage .oac-rail,
+html.penny-web .dock-floating .oac-stage .oac-rail{
+  -webkit-mask-image:none;mask-image:none;scrollbar-width:thin;scrollbar-color:#737373 transparent
+}
+html.penny-web #commandRow>#shelf-top::-webkit-scrollbar{display:block;height:6px}
+html.penny-web body.classic-left #terminal .oac-stage .oac-rail::-webkit-scrollbar,
+html.penny-web .dock-floating .oac-stage .oac-rail::-webkit-scrollbar{display:block;width:6px}
+html.penny-web #commandRow>#shelf-top::-webkit-scrollbar-thumb,
+html.penny-web body.classic-left #terminal .oac-stage .oac-rail::-webkit-scrollbar-thumb,
+html.penny-web .dock-floating .oac-stage .oac-rail::-webkit-scrollbar-thumb{border-radius:8px;background:#737373}
+
+/* The drawing rail scrolls as one group when the chart is not tall enough. */
+.penny-web .oac-widget .oac-rail__ctl{position:static;margin-top:0;flex:none}
+@media(max-height:1000px){.penny-web .oac-widget .oac-rail .oac-rail__btn,.penny-web .oac-rail .drawing-quick-tools button{height:27px;min-height:27px}}
+/* 4.1.0: AI signals and Compass are fixed tabs in front of the chart tabs, so the Compass page needs no tab of its own */
+#workspaceHeader:has(#openCompass) .page-tab[data-page=compass]{display:none}
+html.page-front #workspaceHeader #openHome[aria-pressed=true]{background:none;color:var(--tx-mut);font-weight:inherit}
+.home-tab{white-space:nowrap}
+/* account window: what is kept in step with the apps (member-sync.mjs) */
+#pennyAccountDialog .pa-sync .acct-kinds{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:8px 0 14px}
+#pennyAccountDialog .pa-sync .acct-kinds label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:13px;white-space:nowrap}
+#pennyAccountDialog .pa-sync .acct-kinds input{width:15px;height:15px;min-width:0;min-height:0;margin:0;padding:0;flex:none}
+#pennyAccountDialog .pa-sync h3{margin:0 0 6px;font-size:15px;color:inherit}
+#pennyAccountDialog .pa-sync .acct-dev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin:10px 0;font-size:12.5px}
+#pennyAccountDialog .pa-sync .acct-dev span{grid-column:1/-1}
+#pennyAccountDialog .pa-sync .acct-dev select{min-width:0;height:34px}
+#pennyAccountDialog .pa-sync button{height:34px;padding:0 14px;border:1px solid #3a3a3a;border-radius:8px;background:#262626;color:#eee;cursor:pointer}
+#pennyAccountDialog .pa-sync .sync-row{margin:10px 0 14px}
+#pennyAccountDialog .pa-sync .hint{margin:0;font-size:12.5px;line-height:1.6;color:#adadad}

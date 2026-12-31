@@ -1,0 +1,22 @@
+# Penny Chart (web)
+
+> A chart page for coins and stocks: https://penny-chart.dorytossy.workers.dev/app/
+> A program that drives the page (a browser agent) can use its commands instead of clicking and reading pictures.
+
+## How
+Open /app/ and run JavaScript in the page (wait until `window.pennyCommands` exists):
+
+    await pennyCommands.list()                                   // every command: name, description, inputSchema
+    await pennyCommands.run('get_app_state')
+    await pennyCommands.run('open_chart', { symbol: 'ETHUSDT', interval: '1h' })
+    await pennyCommands.run('get_candles', { count: 300 })       // bars of the chart; times are UTC seconds
+    await pennyCommands.run('add_indicator', { indicatorId: 'rsi', settings: { length: 14 } })
+    await pennyCommands.run('add_drawing', { tool: 'trend-line', points: [{ time, price }, { time, price }] })
+
+A command returns data, or throws an Error with the reason. The same list as a file: /app/web/commands.json
+
+## Rules
+- Coins work without signing in. Stocks need a signed-in visitor; only the person signs in, by hand.
+- There are no orders, accounts or keys behind these commands.
+- Read the bars before drawing. A trend line goes through swing highs or lows that the bars really touch, and no bar between them closes beyond it.
+- What you change is saved like a change made by hand.

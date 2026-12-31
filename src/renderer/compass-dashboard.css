@@ -1,0 +1,31 @@
+.cmp-dashboard{padding:6px;color:#ddd;font:12px sans-serif;background:#161616;overflow:auto;min-width:0}.cmp-dashboard>section{padding:8px;margin:0 0 6px;border:1px solid #242424;border-radius:6px;background:#1f1f1f}.cmp-dashboard strong{font-size:12px}.cmp-summary p{margin:4px 0;line-height:1.4;overflow-wrap:anywhere}.cmp-summary[data-tone=up]{border-left:2px solid #e5484d}.cmp-summary[data-tone=down]{border-left:2px solid #3b82f6}.cmp-map-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.cmp-dashboard small{display:block;color:#999;font-size:11px;margin-top:5px}.cmp-dashboard button,.cmp-dashboard select{font-size:11px;padding:4px 8px;background:#161616;color:#ddd;border:1px solid #242424;border-radius:4px}.cmp-dashboard button:hover{border-color:#2962ff}.cmp-tooltip{position:absolute;pointer-events:none;background:#161616;color:#fff;border:1px solid #555;padding:5px;font-size:11px;z-index:2;max-width:240px}.cmp-tooltip[hidden]{display:none}
+
+#compassTab canvas{height:200px!important}
+
+.cmp-summary p b{display:block;color:#8ab4ff;font-size:11px;font-weight:600;margin-bottom:1px}
+.cmp-summary p{color:#d4d4d4}
+.cmp-summary-foot{display:block;margin-top:4px;color:#777;font-size:11px}
+
+/* 3.2.93: summary layout - verdict, key numbers, what to watch, folded explanation */
+.cmp-verdict{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px}
+.cmp-state{font-size:16px;font-weight:700;color:#f2f2f2}
+.cmp-summary[data-tone=up] .cmp-state{color:#ff6b70}.cmp-summary[data-tone=down] .cmp-state{color:#6ea8ff}
+.cmp-reason{color:#aaa;font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:5px;margin-bottom:8px}
+.cmp-tile{display:flex;flex-direction:column;gap:1px;padding:6px 7px;border-radius:4px;background:#262626;border-left:2px solid #555;min-width:0}
+.cmp-tile.up{border-left-color:#e5484d}.cmp-tile.down{border-left-color:#3b82f6}.cmp-tile.mixed{border-left-color:#9a8a4a}
+.cmp-tl{color:#999;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-tv{color:#eee;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-tile.up .cmp-tv{color:#ff7a7e}.cmp-tile.down .cmp-tv{color:#7cb2ff}
+.cmp-th{color:#777;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-watch{margin-bottom:6px}.cmp-watch b{display:block;color:#8ab4ff;font-size:11px;font-weight:600;margin-bottom:2px}
+.cmp-watch ul{margin:0;padding-left:16px;color:#d4d4d4;line-height:1.5}
+.cmp-detail{margin-top:2px;border-top:1px solid #2a2a2a;padding-top:4px}
+.cmp-detail>summary{cursor:pointer;color:#8a8a8a;font-size:11px;list-style:revert}
+.cmp-detail p{margin:4px 0;line-height:1.4;color:#c8c8c8}
+.cmp-detail p b{display:block;color:#8ab4ff;font-size:11px;font-weight:600;margin-bottom:1px}
+/* 3.3.23 (user): heatmap grouping switch (섹터 › 종목 / 섹터 › 산업 › 종목) in place of the 시장 히트맵 title */
+.cmp-group-toggle{display:inline-flex;gap:2px;padding:2px;background:#141414;border:1px solid #333;border-radius:6px}
+.cmp-group-toggle button{border:0;background:transparent;color:#9a9a9a;font-size:12px;padding:4px 10px;border-radius:4px;cursor:pointer}
+.cmp-group-toggle button:hover{color:#ddd}
+.cmp-group-toggle button[aria-pressed=true]{background:#2f2f2f;color:#f2f2f2;font-weight:600}

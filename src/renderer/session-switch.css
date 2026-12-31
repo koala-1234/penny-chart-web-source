@@ -1,0 +1,12 @@
+.session-panel-control{display:flex;align-items:center;flex:0 0 auto;margin-left:8px;padding:0 10px 0 8px;border-left:1px solid #343840;white-space:nowrap;-webkit-app-region:no-drag}
+/* 3.2.87: one icon toggle. Sun = 정규장 (gold), moon = 비정규장 포함 (blue) */
+#commandRow #sessionPanelSwitch{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border:1px solid #3f444d;border-radius:6px;background:#1c1e22;color:#c4c8d0;font:600 12px/1 system-ui,sans-serif;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+#commandRow #sessionPanelSwitch:hover{background:#262931;border-color:#565c67}
+#commandRow #sessionPanelSwitch{color:#f2c14e}
+#commandRow #sessionPanelSwitch[aria-pressed=true]{background:#1b2440;border-color:#4a63a8;color:#a9c1ff}
+#commandRow #sessionPanelSwitch[aria-pressed=true]:hover{background:#22305a}
+#sessionPanelSwitch:focus-visible{outline:2px solid #e3c783;outline-offset:2px}
+#sessionPanelSwitch:disabled{opacity:.5;cursor:wait}
+
+#commandRow #deskButtons .session-panel-control{margin:0 4px 0 0;padding:0 4px 0 4px;border-left:0;border-right:0}
+#sessionPanelSwitch .session-switch-state{display:inline-flex}

@@ -1,0 +1,36 @@
+/* 3.0.17 black theme: loaded last. The other sheets were remapped to neutral greys (no blue tint); this layer pins the
+   surface ladder to pure black-greys, makes the accent a quiet white instead of blue, and covers chart-engine chrome */
+:root{
+  --ink-0:#0e0e0e;--ink-1:#121212;--ink-2:#171717;--ink-3:#1c1c1c;--ink-4:#222222;
+  --line:#262626;--line-soft:#1b1b1b;--line-hi:#333333;
+  --tx:#f5f5f5;--tx-mut:#a6a6a6;--tx-faint:#6b6b6b;
+  --acc:#e6e6e6;--acc-hi:#ffffff;--acc-soft:rgba(255,255,255,.10);--acc-line:rgba(255,255,255,.32);
+  --oac-bg:#0e0e0e;--oac-panel:#1c1c1c;--oac-elev:#222222;--oac-bd:#2a2a2a;--oac-bd-soft:#1f1f1f;
+  --oac-tx:#ededed;--oac-tx-strong:#ffffff;--oac-mut:#a6a6a6;--oac-faint:#6b6b6b;--oac-acc:#e6e6e6;--oac-ring:rgba(255,255,255,.32);
+  --oac-sb-thumb:#2c2c2c;--oac-sb-thumb-hover:#3a3a3a;
+}
+html,body{background:#0e0e0e}
+::selection{background:rgba(255,255,255,.22);color:#fff}
+/* the chart engine frames the active cell in blue: none for a single chart, a grey line when several are split */
+.oac-grid__cell::after{border-color:transparent!important}
+.oac-grid__cells:has(.oac-grid__cell + .oac-grid__cell) .oac-grid__cell.is-active::after{border-color:#5c5c5c!important}
+::-webkit-scrollbar-thumb{background:#2c2c2c}
+::-webkit-scrollbar-thumb:hover{background:#3a3a3a}
+/* the chart engine writes its palette inline on .oac-widget (accent from its blue default): pin the accent family to white-grey */
+.oac-widget{--oac-acc:#e6e6e6!important;--oac-acc-2:#f2f2f2!important;--oac-on-bg:rgba(255,255,255,.09)!important;--oac-on-bd:#3d3d3d!important;--oac-ring:#bdbdbd!important;--oac-ring-soft:rgba(255,255,255,.14)!important;--oac-scrim:rgba(0,0,0,.6)!important;--oac-tx:#d9d9d9!important;--oac-faint:#6b6b6b!important}
+/* options nav: the inset bar bent around the rounded corner; mark the active tab with a plain fill like the sidebar of the Claude app */
+#optionsDialog .options-nav button[aria-selected=true]{background:#262626!important;color:#f5f5f5!important;box-shadow:none!important}
+#optionsDialog .options-nav button:not([aria-selected=true]):hover{background:#1c1c1c}
+/* panel headers and the watch toolbar are controls, not text: a drag or double-click left grey selection boxes on them */
+.watch-heading,#watchTab .bookmark-groups,#watchColumns,.dock-tabs,.dock-panel__head,#optionsDialog .options-nav{user-select:none;-webkit-user-select:none}
+/* a dialog opened with show() that could not get a window of its own stays in the page: float it above the charts (their labels and
+   bubbles carry high z-indexes and painted through it), centred and fully inside the window instead of under the toolbar */
+dialog[open]:not([data-popout]):not(:modal){z-index:2147483000!important}
+#bookmarkManager[open]:not([data-popout]){position:fixed!important;max-height:calc(100vh - 80px)!important;overflow:auto!important;box-shadow:0 18px 48px rgba(0,0,0,.6)!important;inset:0!important;margin:auto!important;height:fit-content!important}
+/* bookmark row delete (x): inside the row on hover instead of hanging off its right edge */
+.watch-row .watch-delete{right:2px!important;top:50%!important;transform:translateY(-50%);padding:2px 6px!important;border-radius:4px;background:#2e2e2e!important;color:#bdbdbd!important;line-height:1}
+.watch-row .watch-delete:hover{background:#3d3d3d!important;color:#fff!important}
+/* a Shift/Ctrl multi-selection reads as one block: no rounded notches between neighbouring selected rows; x only on hover */
+.watch-row.selected:has(+ .watch-row.selected){border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+.watch-row.selected + .watch-row.selected{border-top-left-radius:0!important;border-top-right-radius:0!important}
+.watch-row:focus-within:not(:hover) .watch-delete{display:none!important}

@@ -1,0 +1,2 @@
+// 4.0.16: moved out of splash.html so the page needs no inline script (CSP script-src 'self')
+const v=new URLSearchParams(location.search).get('v');if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.querySelector('#status').textContent='Starting…';document.querySelector('.bar').setAttribute('aria-label','Preparing the app to start');}if(v)document.querySelector('#ver').textContent=v;window.setStatus=t=>{document.querySelector('#status').textContent=t;};

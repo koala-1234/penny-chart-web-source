@@ -1,0 +1,9 @@
+node_modules/
+dist/
+logos/
+legal/
+.env
+.env.*
+*.pem
+*.key
+*.log

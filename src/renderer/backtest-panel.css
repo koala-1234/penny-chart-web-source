@@ -1,0 +1,50 @@
+.backtest-panel{box-sizing:border-box;min-width:0;width:100%;height:100%;overflow:auto;padding:14px;color:#b0b0b0;background:#151515;container-type:inline-size;font:13px 'Segoe UI','Malgun Gothic',sans-serif}
+.backtest-panel *{box-sizing:border-box}
+.backtest-panel [hidden]{display:none!important}
+.backtest-panel header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid #2b2b2b}
+.backtest-panel header>div{display:none}
+.backtest-panel header span{flex:1;min-width:130px;color:#c2c2c2;line-height:1.6}
+.backtest-panel main{padding-top:12px;min-width:0}
+.backtest-panel h2{font-size:14px;margin:0 0 10px}
+.backtest-panel .card{background:#1b1b1b;border:1px solid #393939;border-radius:12px;padding:12px;margin:12px 0}
+.backtest-panel .controls,.backtest-panel .symbol-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.backtest-panel label{display:flex;flex-direction:column;gap:6px;color:#b6b6b6;font-size:12px;min-width:0;margin:0}
+.backtest-panel input,.backtest-panel select,.backtest-panel textarea,.backtest-panel button{font:inherit;color:#aeaeae;background:#161616;border:1px solid #434343;border-radius:6px;padding:8px;min-width:0;max-width:100%;width:100%;margin:0}
+.backtest-panel button{cursor:pointer;white-space:normal;line-height:1.4}
+.backtest-panel button:hover{background:#373737}
+.backtest-panel button:disabled{opacity:.5;cursor:wait}
+.backtest-panel header button{width:auto;font-size:11px}
+.backtest-panel .primary{background:#727272;border-color:#9c9c9c;font-weight:600}
+.backtest-panel .symbol-controls button,.backtest-panel #bt-run{grid-column:1/-1}
+.backtest-panel .strategy-controls>label:first-child{grid-column:1/-1}
+.backtest-panel details[open]>.controls,.backtest-panel details[open]>.symbol-controls{margin-top:12px}
+.backtest-panel #bt-run{padding:11px;font-size:14px}
+.backtest-panel .formula{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.backtest-panel textarea{min-height:160px;resize:vertical;font:12px Consolas,monospace}
+.backtest-panel summary{cursor:pointer;line-height:1.6}
+.backtest-panel .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.backtest-panel .metric{padding:12px 10px;background:#202020;border:1px solid #494949;border-radius:8px;min-width:0}
+.backtest-panel .metric span{font-size:11px;color:#b6b6b6}
+.backtest-panel .metric strong{display:block;margin-top:7px;font-size:20px;overflow-wrap:anywhere}
+.backtest-panel .metric:first-child{border-color:#909090;background:#2d2d2d}
+.backtest-panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.backtest-panel .actions strong{grid-column:1/-1;margin-bottom:2px}
+.backtest-panel #bt-apply{display:none}
+.backtest-panel .export-chart{display:none}
+.backtest-panel table{min-width:530px;width:100%;border-collapse:collapse;font-size:11px;text-align:right;white-space:nowrap}
+.backtest-panel th,.backtest-panel td{padding:8px;border-bottom:1px solid #2b2b2b}
+.backtest-panel .table-wrap{overflow:auto;max-height:280px}
+.backtest-panel #bt-status,.backtest-panel #bt-notes{font-size:12px;color:#bababa;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+@container (min-width:550px){.backtest-panel .controls{grid-template-columns:repeat(3,minmax(0,1fr))}.backtest-panel .formula{grid-template-columns:1fr 1fr}.backtest-panel .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.backtest-native{margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#151515;color:#b0b0b0;font-family:'Segoe UI','Malgun Gothic',sans-serif}
+.backtest-native #windowUtilityHeader{height:38px;flex:0 0 38px;padding-right:150px;-webkit-app-region:drag;display:flex;align-items:center;padding-left:12px;gap:8px;background:#161616}
+.backtest-native #windowUtilityHeader button{-webkit-app-region:no-drag}
+.backtest-native #headerCamera{margin-left:auto;width:32px;height:30px;padding:4px;color:#c4c4c4;border:0;background:transparent;cursor:pointer}
+.backtest-native .attach-actions{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #393939}
+.backtest-native .attach-actions strong{margin-right:auto;align-self:center;font-size:13px}
+.backtest-native .attach-actions button{color:#b0b0b0;background:#222222;border:1px solid #444444;border-radius:6px;padding:7px;font:12px inherit;cursor:pointer}
+.backtest-native .backtest-panel{flex:1;min-height:0}
+.backtest-native #cameraModeMenu{position:fixed;z-index:20000;width:170px;padding:5px;background:#222222;border:1px solid #6a6a6a;border-radius:6px;box-shadow:0 8px 24px #07070788}
+.backtest-native #cameraModeMenu button{display:block;width:100%;text-align:left;padding:8px;color:#aeaeae;background:#222222;border:0;cursor:pointer}
+.backtest-panel .marker-layer>strong{font-size:13px;color:#aeaeae}
+.backtest-panel .marker-layer>span{display:block;margin:6px 0 10px;font-size:12px;color:#b2b2b2}

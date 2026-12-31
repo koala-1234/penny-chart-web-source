@@ -1,0 +1,4 @@
+import {relocalizeDeep} from './i18n.mjs';
+export const SNAPSHOT_PREFIX='desktop.compass.marketSnapshot.v1.';
+export function readMarketSnapshot(storage,{universe,settings,asOf}={}){try{const cached=JSON.parse(storage.getItem(SNAPSHOT_PREFIX+universe)||'null'),r=cached?.result;if(cached?.version!==1||r?.schema!=='penny.market-state.v1'||!r.ready||!r.asOf||r.universe?.id!==universe||asOf&&r.asOf!==asOf)return null;if(Object.keys(settings||{}).some(k=>r.rules?.[k]!==settings[k]))return null;return {...cached,result:relocalizeDeep(r)};}catch{return null;}}
+export function saveMarketSnapshot(storage,result){if(!result?.ready||!result.asOf||!result.universe?.id)return false;try{storage.setItem(SNAPSHOT_PREFIX+result.universe.id,JSON.stringify({version:1,savedAt:Date.now(),result}));return true;}catch{return false;}}

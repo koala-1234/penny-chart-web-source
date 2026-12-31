@@ -1,0 +1,183 @@
+.maya-workspace #deskPanel,.maya-workspace #rightRail,.maya-workspace #sidebarResize{display:none!important}
+#dockToolbar{height:38px;min-height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#1d1d1d;border-bottom:1px solid #2a2a2a;font-size:11px;color:#989898;overflow-x:auto;white-space:nowrap}
+#dockToolbar strong{font-weight:500;color:#cccccc;margin-right:8px}.dock-presets{display:flex;gap:3px}#dockToolbar button{font-size:11px;padding:4px 8px;border:1px solid transparent;border-radius:4px;color:#bdbdbd;background:#242424}#dockToolbar button:hover{background:#404040;border-color:#6a6a6a}.dock-toolbar-spacer{flex:1}#dockHint{font-size:10px;color:#8f8f8f}
+.maya-workspace #terminal{width:100%;height:100%;min-height:0}.maya-workspace .oac-grid__cells.dock-engine-host{display:flex!important;gap:0!important;overflow:hidden;padding:3px!important}.maya-workspace .oac-grid__cells>.oac-grid__resize{display:none!important}
+#dockWorkspace{display:flex;flex:1;min-width:0;min-height:0;width:100%;height:100%;background:#1f1f1f}.dock-split{display:flex;flex:1;min-width:0;min-height:0;overflow:hidden}.dock-split.axis-y{flex-direction:column}.dock-group{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border:1px solid #373737;background:#151515}.dock-group.is-focused{border-color:#707070}.dock-divider{flex:0 0 6px;background:#212121;position:relative;touch-action:none}.axis-x>.dock-divider{cursor:col-resize}.axis-y>.dock-divider{cursor:row-resize}.dock-divider:hover,.dock-divider:focus{background:#828282;outline:0}.dock-header{display:flex;align-items:center;gap:2px;height:30px;min-height:30px;padding:0 4px;background:#232323;border-bottom:1px solid #3d3d3d;user-select:none}.dock-header button{background:transparent;border:0;border-radius:0;color:#9f9f9f;padding:3px 7px;min-width:22px;font-size:12px;white-space:nowrap}.dock-header button:hover{background:#3f3f3f;color:#b0b0b0}.dock-tabs{display:flex;flex:1;min-width:0;overflow-x:auto;height:30px;scrollbar-width:none}.dock-header .dock-tab{font-size:11px;padding:0 12px;border-bottom:2px solid transparent;cursor:grab}.dock-header .dock-tab[aria-selected=true]{background:#1b1b1b;border-bottom-color:#979797;color:#b1b1b1}.dock-body{position:relative;display:flex;flex:1;flex-direction:column;min-height:0;min-width:0;overflow:auto;background:#151515}.dock-body>.dock-content{flex:1;width:100%;min-width:0;min-height:0;box-sizing:border-box;padding:12px;overflow:auto}.dock-body>.oac-grid__cell{position:relative!important;inset:auto!important;display:flex!important;flex:1;width:100%!important;height:100%!important;padding:0!important;border:0!important;grid-area:auto!important}.dock-body>.oac-grid__cell>.oac-widget{flex:1;min-width:0;min-height:0;width:100%;height:100%}.dock-body #aiTab{display:flex;flex-direction:column;height:100%}.dock-body #aiMessages{flex:1;min-height:80px;overflow:auto}.dock-body .subpanel-slots{height:100%}.dock-group:has(.dock-drop-zone){position:relative}.dock-drop-zone{position:absolute;pointer-events:none;background:#79797944;border:2px solid #a4a4a4;color:#aeaeae;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:100;inset:31px 3px 3px}.dock-drop-zone[data-zone=left]{right:50%}.dock-drop-zone[data-zone=right]{left:50%}.dock-drop-zone[data-zone=top]{bottom:50%}.dock-drop-zone[data-zone=bottom]{top:50%}
+.dock-floating{position:fixed;z-index:8000;display:flex;flex-direction:column;min-width:300px;min-height:180px;resize:both;overflow:hidden;background:#181818;border:1px solid #747474;box-shadow:0 12px 45px #07070788;border-radius:4px}.dock-float-handle>button:first-child{flex:1;text-align:left;cursor:move}.dock-floating .dock-body{margin-bottom:10px}.dock-floating:focus-within{z-index:8100;border-color:#b1b1b1}#dockMenu{position:fixed;z-index:12000;width:230px;max-height:75vh;overflow:auto;display:flex;flex-direction:column;padding:7px;background:#212121;border:1px solid #5a5a5a;box-shadow:0 8px 30px #07070788;border-radius:6px}#dockMenu strong{padding:8px 10px;font-size:11px;color:#979797}#dockMenu button{border:0;background:transparent;text-align:left;padding:8px 10px;font-size:12px;color:#d8d8d8}#dockMenu button:hover{background:#494949}#dockNotice{position:fixed;bottom:45px;left:50%;transform:translateX(-50%);z-index:20000;background:#2a2a2a;color:#aeaeae;border:1px solid #7a7a7a;border-radius:6px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .15s;font-size:12px}#dockNotice.show{opacity:1}
+@media(max-width:1200px){#dockHint{display:none}#dockToolbar strong{display:none}.dock-presets button{padding:3px 6px!important}}
+
+.dock-tool-title,.dock-data-row,.dock-object-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #272727}.dock-tool-title button,.dock-object-row button{font-size:11px}.dock-data-row span{color:#9e9e9e}.dock-data-row strong{font-variant-numeric:tabular-nums;font-weight:500;color:#afafaf}.dock-tool-list{font-size:12px;color:#acacac}.dock-object-row>button:first-child{flex:1;text-align:left}
+
+.dock-side{min-width:180px}.dock-side-divider{cursor:col-resize}.dock-center{min-width:0;flex:1!important}.dock-tabs{touch-action:none}.dock-tabs-hidden .dock-group>.dock-header:not(:has(.dock-tab~.dock-tab)){display:none}.dock-tabs-hidden .dock-drop-zone{top:3px}.dock-tabs-hidden .dock-drop-zone[data-zone=bottom]{top:50%}#dockToolbar button[aria-pressed=true]{color:#aeaeae;border-color:#6c6c6c;background:#414141}#dockToolbar{gap:5px}#dockHint{display:none}
+
+.penny-chart-assistant #setupBadge,.penny-chart-assistant #aiPresets,.penny-chart-assistant #aiSlashMenu{display:none!important}
+#aiFloat.penny-orb-root{position:fixed;z-index:8200;width:86px;height:86px;right:auto;bottom:auto;opacity:1;pointer-events:auto}.penny-orb{width:86px;height:86px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none}.penny-orb img{width:100%;height:100%;object-fit:contain;pointer-events:none}.penny-bubble{position:absolute;bottom:80px;left:0;width:280px;max-width:60vw;text-align:left;line-height:1.6;padding:12px 14px;border-radius:12px;background:#282828;color:#aeaeae;border:1px solid #8c8c8c;box-shadow:0 8px 28px #07070777;font-size:12px}.penny-left .penny-bubble{left:auto;right:0}.penny-bubble[hidden]{display:none}#pennySummary{flex:none;padding:10px!important;border:1px solid #444444;border-radius:6px;background:#1e1e1e;margin:7px 0;color:#cccccc}#pennySummary header{display:flex;align-items:center;justify-content:space-between;gap:8px}#pennySubject{font-size:12px}#pennyTrendToggle{font-size:10px;white-space:nowrap}#pennySummaryText{font-size:12px;line-height:1.6;margin:8px 0}#pennyDetails{font-size:11px}#pennyFacts{max-height:230px;overflow:auto;line-height:1.6}#pennyFacts p{margin:6px 0}
+
+.dock-dragging .penny-orb-root{pointer-events:none}.dock-dragging .penny-bubble{display:none!important}
+
+/* Reserve the color strip and truncate group names at the trailing edge. */
+#watchTab #watchColorTags .color-tag:has(span:not(.flag)){justify-content:flex-start;padding-left:17px;padding-right:6px;min-width:0}
+#watchTab #watchColorTags .color-tag .flag{width:4px!important;flex:none}
+#watchTab #watchColorTags .color-tag span:not(.flag){display:block;flex:1;min-width:0;text-align:left;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#fixedRecord{color:#ff5b5b!important;display:inline-flex;align-items:center;gap:8px}
+#workspaceHeader #dockTabsToggle{flex:none;white-space:nowrap;font-size:11px;padding:5px 9px;-webkit-app-region:no-drag}
+[data-shelf-action="layoutMenu"],[data-shelf-action^="layout_"]{display:none!important}
+
+#aiFloat.penny-orb-root .penny-orb,#aiFloat.penny-orb-root .penny-orb:hover,#aiFloat.penny-orb-root .penny-orb:active{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+
+#dockToolbar[hidden],#workspaceHeader #updateBtn{display:none!important}
+
+#workspaceHeader #dockTabsToggle{font-weight:700;color:#aeaeae;background:#3c3c3c;border:1px solid #939393;border-radius:6px;padding:5px 12px;box-shadow:inset 0 1px 0 #ffffff12}
+#workspaceHeader #dockTabsToggle:hover{background:#575757;border-color:#aeaeae}
+#workspaceHeader #dockTabsToggle[aria-pressed="true"]{color:#fff0ce;background:#634c24;border-color:#cba65e}
+
+[data-shelf-action="screenRecord"]{color:#ff5b5b!important}
+[data-shelf-action="screenRecord"].recording svg{animation:recPulse 1.1s ease-in-out infinite}
+
+#aiFloat.penny-orb-root[hidden]{display:none!important}
+
+body.maya-workspace #togglePanel{display:none!important}
+html body #commandRow #deskButtons #togglePanel,html body #togglePanel{display:none!important}
+
+#scriptTab #scriptDialog{position:static;display:flex;flex-direction:column;width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;box-sizing:border-box}
+#scriptTab .sc-body{flex:1;min-height:180px}
+#scriptTab .sc-code{min-height:180px}
+@container (max-width:500px){#scriptTab .sc-body{flex-direction:column}}
+#scriptTab{container-type:inline-size}#scriptTab #scriptDialog .sc-head{flex-wrap:wrap;padding:8px}#scriptTab #scriptDialog .sc-head span{display:none}#scriptTab #scriptDialog .sc-main{padding:8px}#scriptTab #scriptDialog .sc-actions button{padding:0 8px;white-space:nowrap} @container(max-width:500px){#scriptTab #scriptDialog .sc-body{grid-template-columns:minmax(0,1fr)}#scriptTab #scriptDialog .sc-side{max-height:150px;border-right:0;border-bottom:1px solid #242424}#scriptTab #scriptDialog .sc-top{flex-wrap:wrap}#scriptTab #scriptDialog .sc-top input{min-width:0;width:100%}}
+/* AI panel keeps all controls reachable inside small dock regions. */
+.dock-body>#aiTab{overflow-y:auto!important;overflow-x:hidden!important;min-height:0;max-height:100%;scrollbar-width:thin;scrollbar-gutter:stable;overscroll-behavior:contain}.dock-body>#aiTab>.ai-head,.dock-body>#aiTab>#pennySummary,.dock-body>#aiTab>.ai-compose{flex-shrink:0}.dock-body>#aiTab>#aiLog{flex:1 0 120px;min-height:120px;overflow:auto;overflow-wrap:anywhere}.dock-body>#aiTab #pennyFacts{overflow-wrap:anywhere}
+/* 4.0.16: while the conversation is empty its log gives its room to the how-to above it (the how-to was a 22px sliver) */
+.dock-body>#aiTab>#aiLog.ai-log-empty{flex:0 0 0;min-height:0;padding-block:0;margin-block:0;overflow:hidden}.dock-body>#aiTab>.ai-guide{flex:1 1 auto;max-height:none}
+
+#workspaceHeader #headerCamera,#windowUtilityHeader #headerCamera{display:inline-flex!important;align-items:center;justify-content:center;flex:none;padding:5px 8px;color:#aeaeae;-webkit-app-region:no-drag}
+#windowUtilityHeader{display:flex;justify-content:flex-end;flex:none;min-height:34px;background:#191919;border-bottom:1px solid #3b3b3b}
+body.edit-tools-hidden .desk-tabs,body.edit-tools-hidden #openPanelScript,body.edit-tools-hidden [data-attach-side],body.edit-tools-hidden #attach,body.edit-tools-hidden #detachSubpanel{display:none!important}
+[data-shelf-action="screenshot"],[data-shelf-action="screenshotCopy"]{display:none!important}
+
+#cameraModeMenu{position:fixed;z-index:20000;width:170px;padding:5px;background:#222222;border:1px solid #6a6a6a;border-radius:6px;box-shadow:0 8px 24px #07070788}#cameraModeMenu button{display:block;width:100%;text-align:left;padding:8px;color:#aeaeae}#cameraModeMenu button:hover{background:#4a4a4a}
+html body.chart-only-window #workspaceHeader{display:flex!important}html body.chart-only-window #detachedChartStrip{display:none!important}
+
+/* Native Windows title controls own their click area. */
+html body #workspaceHeader{padding-right:10px;-webkit-app-region:no-drag}
+
+html body #workspaceHeader,html body #windowUtilityHeader{padding-right:150px;min-height:38px;-webkit-app-region:drag;box-sizing:border-box}#windowUtilityHeader button{-webkit-app-region:no-drag}
+/* Keep editor controls and help in normal flow even in narrow auxiliary panes. */
+#scriptTab #scriptDialog{height:auto;min-height:100%;overflow:visible}
+#scriptTab #scriptDialog .sc-head,#scriptTab #scriptDialog .sc-help{flex:0 0 auto}
+#scriptTab #scriptDialog .sc-body{flex:1 0 auto;min-height:420px}
+#scriptTab #scriptDialog .sc-main{min-height:420px}
+#scriptTab #scriptDialog .sc-code{flex:1 0 180px;min-height:180px;width:100%;box-sizing:border-box}
+#scriptTab #scriptDialog .sc-msg{flex:0 0 auto;min-height:0}
+#scriptTab #scriptDialog .sc-msg:empty{display:none}
+#scriptTab #scriptDialog .sc-actions{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+#scriptTab #scriptDialog .sc-actions .grow{display:none}
+#scriptTab #scriptDialog .sc-actions button{height:auto;min-height:34px;white-space:normal;line-height:1.4;padding:7px 8px;min-width:0}
+#scriptTab #scriptDialog .sc-actions .sc-convert{border-color:#808080;color:#aeaeae}
+#scriptTab #scriptDialog .sc-help{margin-top:8px;position:static;clear:both}
+@container(min-width:650px){#scriptTab #scriptDialog .sc-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#pennyTopicMenu{position:fixed;z-index:25000;min-width:210px;padding:6px;background:#202020;border:1px solid #646464;border-radius:12px;box-shadow:0 12px 35px #07070799}#pennyTopicMenu button{display:block;text-align:left;width:100%;padding:10px 12px;border:0;border-radius:6px;color:#aeaeae;background:transparent}#pennyTopicMenu button:hover,#pennyTopicMenu button:focus{background:#494949}#optionsDialog{z-index:16000}#openBacktest{color:#aeaeae;border-color:#606060}
+#dockToolbar .dock-presets button{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:39px;padding:3px 7px;color:#aeaeae;flex:none}
+#dockToolbar .dock-presets button:hover,#dockToolbar .dock-presets button:focus-visible{color:#aeaeae;background:#3f3f3f;border-color:#979797}
+.dock-side-rail{display:flex;flex-direction:column;gap:4px;flex:0 0 34px;min-width:34px;max-width:34px;overflow:auto;padding:4px 2px;background:#1d1d1d;border:1px solid #3c3c3c;box-sizing:border-box}
+.dock-side-rail>button{flex:none;padding:4px 2px;border-radius:4px;border:1px solid transparent;background:#232323;color:#b1b1b1;cursor:pointer;min-height:28px}
+.dock-side-rail .dock-rail-tab{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;padding:12px 5px;min-height:80px;max-height:210px;font-size:12px;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.dock-side-rail .dock-rail-tab[aria-selected=true]{color:#aeaeae;border-color:#8a8a8a;background:#3f3f3f}
+.dock-side-rail>button:hover{color:#ffffff;background:#494949}
+.backtest-layer-row .layer-name{flex:1;font-size:12px;min-width:0;color:#aeaeae}
+.backtest-layer-row .layer-eye,.backtest-layer-row .layer-del{flex:none}
+
+/* Layout choices live in the header popup, leaving the chart area free. */
+html body #dockToolbar{position:fixed;z-index:12000;display:grid;grid-template-columns:minmax(0,1fr) 196px;align-items:start;width:min(580px,calc(100vw - 16px));height:auto;min-height:0;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;gap:6px;padding:12px;background:#1d1d1d;border:1px solid #545454;border-radius:12px;box-shadow:0 14px 45px #07070799;white-space:normal}
+html body #dockToolbar .dock-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+html body #dockToolbar .dock-layout>strong{display:block;grid-column:1/-1;margin:0 0 4px;font-size:13px;font-weight:650;color:#aeaeae}
+html body #dockToolbar .dock-presets{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid #3e3e3e}
+html body #dockToolbar .dock-presets button{display:flex;flex-direction:column;gap:4px;min-width:0;height:auto;min-height:58px;padding:6px 4px!important;white-space:normal;border:1px solid #424242;border-radius:6px;background:#242424;color:#aeaeae}
+html body #dockToolbar .dock-presets button>:not(span){flex:none}
+html body #dockToolbar .dock-presets button span{font-size:11px;line-height:1.3;color:#aeaeae;text-align:center}
+html body #dockToolbar .dock-layout>button{min-height:28px;padding:4px 10px;text-align:left;border-radius:6px;font-size:11px;background:#272727}
+html body #dockToolbar button:focus-visible{outline:2px solid #aeaeae;outline-offset:1px}
+html body #dockToolbar #dockMonitor{grid-column:1/-1}
+html body #dockToolbar .dock-toolbar-spacer,html body #dockToolbar #dockHint{display:none}
+html body #dockToolbar[hidden]{display:none!important}
+html body #dockToolbar .dock-sync{display:flex;flex-direction:column;gap:0;margin-left:6px;padding-left:12px;border-left:1px solid #3e3e3e;min-width:0}
+html body #dockToolbar .dock-sync>strong{display:block;margin:0 0 4px;font-size:13px;font-weight:650;color:#aeaeae}
+html body #dockToolbar .dock-switch{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:27px;margin:0;padding:0 2px;font-size:12px;color:#bdbdbd;cursor:pointer}
+html body #dockToolbar .dock-switch span{overflow:hidden;text-overflow:ellipsis}
+html body #dockToolbar .dock-switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+html body #dockToolbar .dock-switch i{position:relative;flex:none;width:30px;height:16px;border-radius:999px;background:#3a3a3a;transition:background .15s}
+html body #dockToolbar .dock-switch i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8a8a8a;transition:transform .15s,background .15s}
+html body #dockToolbar .dock-switch input:checked+i{background:#2f6fd0}
+html body #dockToolbar .dock-switch input:checked+i::after{transform:translateX(14px);background:#fff}
+html body #dockToolbar .dock-switch input:focus-visible+i{outline:2px solid #aeaeae;outline-offset:2px}
+html body #dockToolbar .dock-link{margin-top:8px;border-top:1px solid #3e3e3e;padding-top:8px}
+html body #dockToolbar .dock-link>summary{cursor:pointer;padding:5px 2px;font-size:12px;color:#bdbdbd;list-style:none}
+html body #dockToolbar .dock-link>summary::-webkit-details-marker{display:none}
+html body #dockToolbar .dock-link>summary::before{content:"›";display:inline-block;width:14px;transition:transform .15s}
+html body #dockToolbar .dock-link[open]>summary::before{transform:rotate(90deg)}
+html body #dockToolbar .dock-link-body{padding:4px 2px 2px;white-space:normal}
+html body #dockToolbar .dock-link-body h3{display:none}
+html body #dockToolbar .dock-link-body .link-enabled{display:flex;justify-content:flex-start;gap:7px;margin:2px 0 8px;min-height:0;align-items:flex-start;line-height:1.4;color:#bdbdbd;text-align:left}
+html body #dockToolbar .dock-link-body .link-enabled input{flex:none;width:auto;height:auto;margin:2px 0 0}
+html body #dockToolbar .dock-link-body .link-periods{display:flex;flex-wrap:wrap;gap:8px}
+html body #dockToolbar .dock-link-body .link-periods label{display:flex;flex-direction:column;gap:4px;flex:1 1 calc(50% - 4px);min-width:0;margin:0;font-size:11px}
+html body #dockToolbar .dock-link-body select{padding:4px 5px;font-size:12px}
+html body #dockToolbar .dock-link-body p{font-size:11px;margin:8px 0}
+html body #dockToolbar .dock-link-body .link-actions button{min-height:26px;padding:4px 8px;font-size:11px}
+@media(max-width:560px){html body #dockToolbar{grid-template-columns:minmax(0,1fr)}html body #dockToolbar .dock-sync{margin:10px 0 0;padding:12px 0 0;border-left:0;border-top:1px solid #3e3e3e}}
+#workspaceHeader #openLayouts{flex:none;-webkit-app-region:no-drag}
+#workspaceHeader #openLayouts[aria-expanded=true]{color:#aeaeae;background:#3f3f3f;border-color:#979797}
+
+#dockMenu button:focus-visible{outline:1px solid #aeaeae;background:#494949}#dockMenu button:disabled{color:#8f8f8f;background:#202020;cursor:default}
+
+.dock-floating>.dock-float-handle{display:flex;gap:3px;align-items:center;flex-shrink:0}.dock-floating>.dock-float-handle>button{font-size:10px;padding:4px 6px;white-space:nowrap}.dock-floating>.dock-float-handle>button:first-child{margin-right:auto;min-width:40px;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:11px}.dock-floating.is-maximized{resize:none!important;z-index:8100}.dock-floating.is-minimized{resize:none!important;overflow:hidden!important;min-height:38px!important;z-index:8200}.dock-floating.is-minimized>.dock-float-handle{height:36px}.dock-floating.is-minimized [data-float-action=left],.dock-floating.is-minimized [data-float-action=right],.dock-floating.is-minimized [data-float-action=attach],.dock-floating.is-minimized [data-float-action=native]{display:none}
+/* a panel dragged to the screen edge: where the side panel will open, with a glowing band on its outer edge */
+.dock-edge-glow{position:fixed;z-index:9999;pointer-events:none;background:#ffffff12;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff40,inset 0 0 24px #ffffff1f}
+.dock-edge-glow.open{background:#ffffff14;box-shadow:inset 0 0 0 2px #f0f0f0b3,inset 0 0 30px #ffffff33,0 0 18px #ffffff40}
+.dock-edge-glow::before{content:'';position:absolute;top:6px;bottom:6px;width:5px;border-radius:3px;background:#f5f5f5;box-shadow:0 0 10px 3px #ffffffa6,0 0 28px 8px #ffffff40;animation:dock-edge-pulse 1.1s ease-in-out infinite}
+.dock-edge-glow[data-side=left]::before{left:4px}.dock-edge-glow[data-side=right]::before{right:4px}
+.dock-edge-glow span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:6px 12px;border-radius:6px;background:#222222;border:1px solid #444444;color:#f0f0f0;font:600 12px sans-serif;box-shadow:0 4px 14px #00000080}
+@keyframes dock-edge-pulse{0%,100%{opacity:.75}50%{opacity:1}}
+
+/* Subtabs: at least 46px; a longer name (시장폭, Watchlist, a renamed tab) widens its tab instead of being cut (4.1.0). A narrow panel scrolls the strip; the chosen tab stays in view (dock-workspace.mjs fitTabs). Chart tabs ("차트 1") keep a little more room. */
+.dock-tabs{display:flex;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;min-width:0}.dock-tabs::-webkit-scrollbar{display:none}.dock-header>button{flex-shrink:0}
+html #shelf-top{scrollbar-width:none}html #shelf-top::-webkit-scrollbar{display:none}
+#shelf-top.more-right,.dock-tabs.more-right{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}#shelf-top.more-left,.dock-tabs.more-left{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent)}#shelf-top.more-left.more-right,.dock-tabs.more-left.more-right{-webkit-mask-image:linear-gradient(to right,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+#dockWorkspace .dock-header .dock-tab{box-sizing:border-box;flex:0 0 auto!important;width:auto!important;min-width:46px!important;max-width:120px!important;height:30px;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;font-weight:500;letter-spacing:0;color:#8f8f8f;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;transition:color .12s,background-color .12s,border-color .12s}
+#dockWorkspace .dock-group:not(.dock-side) .dock-header .dock-tab{min-width:64px!important}
+#dockWorkspace .dock-header .dock-tab:hover{color:#d6d6d6;background:rgba(255,255,255,.035)}
+#dockWorkspace .dock-header .dock-tab[aria-selected=true]{color:#f5f5f5;font-weight:600;background:rgba(255,255,255,.055);border-bottom-color:var(--acc,#e6e6e6)}
+/* camera menu: 녹화하기 below a divider; while recording the camera icon is the red stop button with the running time */
+#cameraModeMenu .camera-menu-sep{height:1px;margin:4px 2px;background:#4a4a4a}
+#cameraModeMenu .camera-menu-record::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#ff5b5b;vertical-align:1px}
+#cameraModeMenu .camera-menu-record.recording::before{border-radius:1px}
+#workspaceHeader #headerCamera.recording,#windowUtilityHeader #headerCamera.recording,#headerCamera.recording{position:relative;color:#ff5b5b!important}
+#headerCamera.recording svg{animation:recPulse 1.1s ease-in-out infinite}
+#headerCamera.recording::after{content:attr(data-time);position:absolute;right:-2px;bottom:-1px;font-size:9px;line-height:1;padding:1px 3px;border-radius:6px;background:#ff5b5b;color:#ffffff;font-variant-numeric:tabular-nums;pointer-events:none}
+@keyframes recPulse{50%{opacity:.35}}
+#recordToast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:12px;background:#1d1d1d;border:1px solid #414141;color:#eaeaea;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99999;max-width:min(760px,calc(100vw - 32px))}
+#recordToast span{overflow-wrap:anywhere}
+#recordToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#recordToast button{flex:none;height:26px;padding:0 12px;border-radius:8px;border:1px solid #7c7c7c;background:#7c7c7c;color:#ffffff;cursor:pointer;font:inherit}
+#cameraModeMenu{width:auto;min-width:170px}
+#cameraModeMenu .camera-menu-label{padding:4px 8px 2px;font-size:11px;color:#8a8a8a}
+body.capturing.capturing-window #aiFloat{visibility:visible!important}
+#dockMenu{width:260px;max-height:calc(100vh - 16px)}
+#dockMenu>strong{padding:6px 10px 7px;margin-bottom:3px;border-bottom:1px solid #3a3a3a;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#8a8a8a}
+#dockMenu button.dm-item{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px 10px}
+#dockMenu .dm-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+#dockMenu .dm-ico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:#bdbdbd;background:#2a2a2a}#dockMenu button.dm-item:hover .dm-ico{color:#ececec}#dockMenu .dm-ico svg{width:15px;height:15px}
+#dockMenu .dm-name{font-size:12.5px;color:#e2e2e2}
+#dockMenu .dm-desc{font-size:11px;line-height:1.25;color:#8c8c8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dockMenu button.dm-item:hover .dm-desc{color:#b4b4b4}
+#dockMenu .dm-sep{height:1px;margin:5px 4px;background:#444;flex:none}
+#dockMenu button.dm-manage{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:11.5px;color:#9e9e9e}
+#dockMenu button.dm-manage svg{width:14px;height:14px;flex:none;opacity:.8}
+#dockMenu button.dm-manage:hover{color:#dcdcdc}
+/* 3.2.43: a narrow 코드 panel puts its buttons two per row (four in a row squeezed "AI에게 부탁하기" into 58px and the text ran out) */
+@container (max-width:520px){#scriptTab #scriptDialog .sc-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}#scriptTab #scriptDialog .sc-more .sc-actions2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #scriptTab #scriptDialog .sc-actions button,#scriptTab #scriptDialog .sc-more .sc-actions2 button{height:auto;white-space:normal}#scriptTab #scriptDialog .sc-more>.sc-ex{flex-wrap:wrap}}
+/* 4.0.0 right-panel tab looks (presentation tabStyles, right-click > 모양): colour and highlight come from the shared [data-color]/[data-emph] rules */
+:is(.desk-tabs [data-tab],.dock-tab)[data-weight=bold]{font-weight:700!important}
+:is(.desk-tabs [data-tab],.dock-tab)[data-size=s]{font-size:10.5px!important}
+:is(.desk-tabs [data-tab],.dock-tab)[data-size=l]{font-size:13.5px!important}
