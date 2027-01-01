@@ -10,8 +10,9 @@ import {scriptIndicatorId} from './script-engine.mjs';
 import {loadPresets,savePresets} from './draw-presets.mjs';
 import {savedTemplate,applyTemplate} from './indicator-template.mjs';
 import {hasSecretKeys} from './bundle-merge.mjs';
+import {settingsKinds,waiting} from './account-sync-settings.mjs';
 
-const bridge=window.tossDesk,LIMIT=512*1024,PULL_MS=5*60000,KINDS=['watch','memos','tags','marks','drawings','alerts','indicators','presets','layout-pc','scripts'],OFF_KEY='penny.account.off.v1';
+const bridge=window.tossDesk,LIMIT=512*1024,PULL_MS=5*60000,KINDS=['watch','memos','tags','marks','drawings','alerts','indicators','presets','layout-pc','toolbar','keys','options','scripts'],SETTINGS=['toolbar','keys','options'],OFF_KEY='penny.account.off.v1';
 const api=async(name,p)=>{const r=await bridge[name](p);if(!r.ok)throw Error(r.error?.message||'server');return r.data;};
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d;}catch{return d;}};
 // the page's own modules listen to 'storage' (it normally fires only in other windows)
@@ -138,10 +139,11 @@ const kinds={
    const cur=window.desktopUI?.getState?.()||l.current;if(cur)e['_dev|'+store.device]=ownCopy('layout-pc',()=>M.without(M.onlyIndicators(cur,okIndicator),NOISE));return e;},
   write:async e=>{const l=await api('layoutGet'),have=new Map((l.named||[]).map(n=>[n.name,n]));
    for(const [k,v] of Object.entries(e))if(k.startsWith('l|')){const name=k.slice(2),old=have.get(name);if(old&&M.canon(M.onlyIndicators(old.state,okIndicator))===M.canon(v))continue;await api('layoutPut',{name,state:M.keepRefused(v,old?.state,okIndicator)});}
-   for(const [name,n] of have)if(!Object.hasOwn(e,'l|'+name))await api('layoutRemove',{id:n.id});}}
+   for(const [name,n] of have)if(!Object.hasOwn(e,'l|'+name))await api('layoutRemove',{id:n.id});}},
+ ...settingsKinds({api,base:kind=>store.base[kind]||{}})
 };
 function chartWrite(kind,e){const old=store.want[kind];store.gone[kind]=[...(store.gone[kind]||[]).filter(k=>!Object.hasOwn(e,k)),...Object.keys(old).filter(k=>!Object.hasOwn(e,k))].slice(-2000);store.want[kind]={...e};}
-const collect=async kind=>M.trueMap(kind,await kinds[kind].read(),store.echo[kind]);
+const collect=async kind=>(SETTINGS.includes(kind)?M.fullMap:M.trueMap)(kind,await kinds[kind].read(),store.echo[kind]);
 async function writeBack(kind,e){
  await kinds[kind].write(e);
  // other PCs' own copies are kept in `base`, not in the app
@@ -228,7 +230,7 @@ async function take(name,device){
  if(name==='indicators'){const w=window.grid?.active?.()?.widget;return !!w&&applyTemplate(w,M.keepRefused(d.body,savedTemplate(),okIndicator));}
  await api('layoutPut',{name:l10n('acct.screenOf',{p0:d.device}),state:d.body});return true;
 }
-window.pennyAccountSync={status:()=>({acct,state,conflicts,big:store?.big||[],at:store?.at||0}),login,logout,sync,settle,take,devices,off:offList,setOff:list=>{localStorage.setItem(OFF_KEY,JSON.stringify(list));soon();},when:t=>new Date(t).toLocaleString(uiLocale(),{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),KINDS,store:()=>store};
+window.pennyAccountSync={status:()=>({acct,state,conflicts,big:store?.big||[],waiting:acct.signedIn?waiting():0,at:store?.at||0}),login,logout,sync,settle,take,devices,off:offList,setOff:list=>{localStorage.setItem(OFF_KEY,JSON.stringify(list));soon();},when:t=>new Date(t).toLocaleString(uiLocale(),{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),KINDS,store:()=>store};
 
 // ---------- start: only the main window ----------
 await window.ready;

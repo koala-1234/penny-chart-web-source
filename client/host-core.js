@@ -34,7 +34,7 @@ if (localStorage.getItem('penny.web.dock') !== '2') {
     const d = JSON.parse(v), side = d.sides?.right, g = side?.group; if (!g || !PC_PANELS.includes(g.active)) continue;
     g.active = g.tabs.find(t => !PC_PANELS.includes(t)); side.collapsed = innerWidth < 1800; localStorage.setItem(k, JSON.stringify(d));
   } catch (e) { console.warn('dock', e); }
-  localStorage.setItem('penny.web.dock', '1');
+  localStorage.setItem('penny.web.dock', '2');
 }
 /*BAR_STORE*/
 /*RECORDS*/

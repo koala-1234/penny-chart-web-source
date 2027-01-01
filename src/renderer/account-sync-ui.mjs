@@ -1,7 +1,8 @@
 // Options > Sync, first block: the member account that keeps the PCs in step (account-sync.mjs does the work).
 import {t as l10n} from './i18n.mjs';
+import {optionGroup} from './account-sync-settings.mjs';
+import {defaults,shortcutLabel} from './shortcut-model.mjs';
 const S=window.pennyAccountSync,el=(tag,props,...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.flat().filter(k=>k!=null&&k!==false));return n;};
-const JOIN='https://penny-chart.dorytossy.workers.dev/app/';
 const style=document.createElement('style');style.textContent=`
 #optionsDialog .acct-form{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}
 #optionsDialog .acct-form label{display:grid;gap:4px;font-size:12px;color:#adadad}
@@ -15,7 +16,7 @@ const style=document.createElement('style');style.textContent=`
 .acct-ask__row{border:1px solid #303030;border-radius:9px;padding:10px;background:#101010}.acct-ask__row b{font-size:12.5px}
 .acct-ask__two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .acct-ask__two label{display:flex;gap:8px;align-items:start;border:1px solid #353535;border-radius:8px;padding:8px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
-.acct-ask__two label:has(input:checked){border-color:#4f8cff}
+.acct-ask__two input{flex:none;width:auto;margin:2px 0 0}.acct-ask__two span{flex:1;min-width:0}.acct-ask__two label:has(input:checked){border-color:#4f8cff}
 .acct-ask__foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 #workspaceHeader #accountTop{flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 13px;border:1px solid transparent!important;border-radius:6px;background:#1c66e0;color:#fff;font-size:12px;font-weight:700;-webkit-app-region:no-drag}
 #workspaceHeader #accountTop:hover{background:#2f76ea}
@@ -42,9 +43,12 @@ function line(){
  return ['ok',l10n('acct.ok',{p0:when})];
 }
 // what a colliding item is called, and one side of it in words
-function itemName(c){const k=c.key.replace(/^[a-z]\|/,'');if(c.kind==='watch')return c.key.startsWith('i|')?(c.mine||c.theirs)?.symbol||k:l10n('acct.group',{p0:k});if(c.kind==='drawings')return k.split('|')[0].split(':').pop();if(c.kind==='scripts')return (c.mine||c.theirs)?.name||k;return k.split('|')[0];}
+function itemName(c){const k=c.key.replace(/^[a-z]\|/,'');if(c.kind==='toolbar')return l10n('acct.bar.'+k);if(c.kind==='options')return l10n('acct.opt.'+optionGroup(c.key));if(c.kind==='watch')return c.key.startsWith('i|')?(c.mine||c.theirs)?.symbol||k:l10n('acct.group',{p0:k});if(c.kind==='drawings')return k.split('|')[0].split(':').pop();if(c.kind==='scripts')return (c.mine||c.theirs)?.name||k;return k.split('|')[0];}
 function sideText(c,v){
- if(v===undefined)return l10n('acct.none');if(typeof v==='string')return v;
+ if(c.kind==='keys')return shortcutLabel(c.key)+': '+((v||defaults()[c.key]||[]).join(' / ')||'—');
+ if(v===undefined)return l10n('acct.none');
+ if(c.kind==='toolbar')return c.key==='tools'?l10n('acct.nIcons',{p0:Object.values(v.shelves||{}).flat().length}):c.key==='tabs'?l10n('acct.layoutTabs',{p0:v.panels?.length||0}):l10n('acct.nQuotes',{p0:v.tickers?.length||0});
+ if(typeof v==='string')return v;
  if(c.kind==='memos')return v.text;if(c.kind==='watch')return [v.name,v.label].filter(Boolean).join(' · ');
  if(c.kind==='drawings')return [v.tool,v.text?.value,...(v.points||[]).slice(0,2).map(p=>p.price)].filter(x=>x!=null&&x!=='').join(' · ');
  if(c.kind==='layout-pc')return l10n('acct.layoutTabs',{p0:v.tabs?.length||1});if(c.kind==='scripts')return l10n('acct.codeLines',{p0:String(v.code||'').split('\n').length});
@@ -57,9 +61,11 @@ setInterval(popup,2000);
 function ask(){
  const list=S.status().conflicts;if(!list.length||document.querySelector('.acct-ask'))return;for(const c of list)asked.add(mark(c));
  const box=el('dialog',{className:'acct-ask'}),rows=el('div',{className:'acct-ask__list'}),picks=[];
- list.forEach((c,i)=>{const pick={kind:c.kind,key:c.key,pick:null};picks.push(pick);
-  const side=(name,v,title)=>{const r=el('input',{type:'radio',name:'acct-pick-'+i,value:name});r.onchange=()=>{pick.pick=name;save.disabled=picks.some(p=>!p.pick);};return el('label',{},r,el('span',{},el('b',{textContent:title}),'\n',sideText(c,v)));};
-  rows.append(el('div',{className:'acct-ask__row'},el('b',{textContent:kindName(c.kind)+' · '+itemName(c)}),el('div',{className:'acct-ask__two'},side('mine',c.mine,l10n('acct.mine')),side('theirs',c.theirs,l10n('acct.theirs')))));});
+ // options of one group are one question: nobody can choose between 30 single values
+ const asks=[];for(const c of list){const g=c.kind==='options'?asks.find(a=>a[0].kind==='options'&&optionGroup(a[0].key)===optionGroup(c.key)):c.kind==='keys'?asks.find(a=>a[0].kind==='keys'):null;g?g.push(c):asks.push([c]);}
+ asks.forEach((group,i)=>{const c=group[0],mine=group.map(x=>({kind:x.kind,key:x.key,pick:null}));picks.push(...mine);
+  const side=(name,title)=>{const r=el('input',{type:'radio',name:'acct-pick-'+i,value:name});r.onchange=()=>{for(const p of mine)p.pick=name;save.disabled=picks.some(p=>!p.pick);};return el('label',{},r,el('span',{},el('b',{textContent:title}),'\n',c.kind==='options'?l10n('acct.nOptions',{p0:group.length}):group.length>4?l10n('acct.nKeys',{p0:group.length}):group.map(x=>sideText(x,x[name])).join('\n')));};
+  rows.append(el('div',{className:'acct-ask__row'},el('b',{textContent:kindName(c.kind)+(c.kind==='keys'?'':' · '+itemName(c))}),el('div',{className:'acct-ask__two'},side('mine',l10n('acct.mine')),side('theirs',l10n('acct.theirs')))));});
  const all=name=>()=>{for(const r of rows.querySelectorAll(`input[value=${name}]`)){r.checked=true;r.onchange();}};
  const save=el('button',{type:'button',textContent:l10n('acct.save'),disabled:true,onclick:async()=>{box.close();await S.settle(picks);}});
  box.append(el('h3',{textContent:l10n('acct.askTitle')}),el('p',{textContent:l10n('acct.askHint')}),
@@ -72,10 +78,9 @@ function build(panel){
  const root=el('section',{className:'op-sec',id:'acctSync'});root.style.display='block';panel.prepend(root);
  const text=el('span',{id:'acctText'}),box=el('div',{className:'syncbox off'},el('i',{className:'sdot'}),text),body=el('div'),msg=el('div',{className:'hint',id:'acctMsg'});msg.setAttribute('role','status');
  root.append(el('h3',{textContent:l10n('acct.title')}),box,body,msg);let shown='';
- const openJoin=()=>window.tossDesk.openLink(JOIN);
  function signedOut(){
   const id=el('input',{type:'text',id:'acctId',autocomplete:'username',spellcheck:false,maxLength:20,value:S.status().acct.id||''}),pw=el('input',{type:'password',id:'acctPw',autocomplete:'current-password',maxLength:128}),go=el('button',{type:'submit',id:'acctGo',textContent:l10n('acct.login')});
-  const form=el('form',{className:'acct-form'},el('label',{},l10n('acct.id'),id),el('label',{},l10n('acct.pw'),pw),go,el('button',{type:'button',id:'acctJoin',textContent:l10n('acct.join'),onclick:openJoin}));
+  const form=el('form',{className:'acct-form'},el('label',{},l10n('acct.id'),id),el('label',{},l10n('acct.pw'),pw),go);
   form.onsubmit=async e=>{e.preventDefault();e.stopPropagation();go.disabled=true;msg.textContent=l10n('acct.logging');try{const s=await S.login(id.value.trim(),pw.value);msg.textContent=s.termsNeeded?l10n('acct.terms'):'';}catch(x){msg.textContent=errorText(x.message);}finally{pw.value='';go.disabled=false;}};
   body.replaceChildren(el('p',{className:'hint',textContent:l10n('acct.hint')}),form,el('p',{className:'hint',textContent:l10n('acct.privacy')}));
  }
@@ -83,12 +88,13 @@ function build(panel){
   const off=S.off(),kinds=el('div',{className:'acct-kinds'},S.KINDS.map(k=>{const c=el('input',{type:'checkbox',checked:!off.has(k),value:k});c.onchange=()=>S.setOff([...kinds.querySelectorAll('input:not(:checked)')].map(x=>x.value));return el('label',{},c,kindName(k));}));
   const give=(name,label)=>{const d=S.devices(name);if(!d.length)return null;const pick=el('select',{},d.map(x=>el('option',{value:x.device,textContent:x.device+' · '+S.when(x.at)})));pick.setAttribute('aria-label',label);return el('div',{className:'acct-dev'},el('span',{textContent:label}),pick,el('button',{type:'button',textContent:l10n('acct.take'),onclick:async()=>{try{const ok=await S.take(name,pick.value);msg.textContent=ok?l10n(name==='indicators'?'acct.tookIndicators':'acct.tookLayout',{p0:l10n('acct.screenOf',{p0:pick.value})}):l10n('acct.err.server');}catch(e){msg.textContent=e.message;}}}));};
   const row=el('div',{className:'sync-row'},el('button',{type:'button',id:'acctNow',textContent:l10n('acct.now'),onclick:()=>void S.sync()}),S.status().conflicts.length?el('button',{type:'button',id:'acctAsk',textContent:l10n('acct.askOpen'),onclick:ask}):null,el('button',{type:'button',id:'acctOut',textContent:l10n('acct.logout'),onclick:async()=>{await S.logout();msg.textContent=l10n('acct.loggedOut');}}));
-  body.replaceChildren(row,el('p',{className:'hint',textContent:l10n('acct.kinds')}),kinds,...[give('indicators',l10n('acct.fromIndicators')),give('layout-pc',l10n('acct.fromLayout'))].filter(Boolean),el('p',{className:'hint',textContent:l10n('acct.privacy')}));
+  const wait=S.status().waiting?el('div',{className:'acct-dev',id:'acctWaiting'},el('span',{textContent:l10n('acct.waiting')}),el('button',{type:'button',textContent:l10n('acct.applyNow'),onclick:()=>location.reload()})):null;
+  body.replaceChildren(row,...[wait].filter(Boolean),el('p',{className:'hint',textContent:l10n('acct.kinds')}),kinds,...[give('indicators',l10n('acct.fromIndicators')),give('layout-pc',l10n('acct.fromLayout'))].filter(Boolean),el('p',{className:'hint',textContent:l10n('acct.privacy')}));
  }
  function paint(){
   const s=S.status(),[cls,t]=line();box.className='syncbox '+cls;text.textContent=(s.acct.signedIn?s.acct.id+' · ':'')+t;
   // the parts below are rebuilt only when they change, so typing and open lists are left alone
-  const sig=JSON.stringify([s.acct.signedIn,s.acct.id,s.conflicts.length,s.acct.signedIn&&['indicators','layout-pc'].map(n=>S.devices(n).map(d=>[d.device,d.at]))]);if(sig===shown)return;shown=sig;s.acct.signedIn?signedIn():signedOut();
+  const sig=JSON.stringify([s.acct.signedIn,s.acct.id,s.conflicts.length,!!s.waiting,s.acct.signedIn&&['indicators','layout-pc'].map(n=>S.devices(n).map(d=>[d.device,d.at]))]);if(sig===shown)return;shown=sig;s.acct.signedIn?signedIn():signedOut();
  }
  document.addEventListener('account-sync',paint);paint();
 }
@@ -96,7 +102,7 @@ function build(panel){
 function loginBox(){
  if(document.querySelector('.acct-login'))return;
  const id=el('input',{type:'text',id:'acctBoxId',autocomplete:'username',spellcheck:false,maxLength:20,required:true,value:S.status().acct.id||''}),pw=el('input',{type:'password',id:'acctBoxPw',autocomplete:'current-password',maxLength:128,required:true}),go=el('button',{type:'submit',textContent:l10n('acct.login')}),msg=el('p');msg.setAttribute('role','status');
- const form=el('form',{},el('label',{},l10n('acct.id'),id),el('label',{},l10n('acct.pw'),pw),go,msg),box=el('dialog',{className:'acct-login'},el('h3',{textContent:l10n('acct.login')}),el('p',{textContent:l10n('acct.boxHint')}),form,el('div',{className:'acct-ask__foot'},el('button',{type:'button',textContent:l10n('acct.join'),onclick:()=>window.tossDesk.openLink(JOIN)}),el('button',{type:'button',textContent:l10n('acct.close'),onclick:()=>box.close()})));
+ const form=el('form',{},el('label',{},l10n('acct.id'),id),el('label',{},l10n('acct.pw'),pw),go,msg),box=el('dialog',{className:'acct-login'},el('h3',{textContent:l10n('acct.login')}),el('p',{textContent:l10n('acct.boxHint')}),form,el('div',{className:'acct-ask__foot'},el('button',{type:'button',textContent:l10n('acct.close'),onclick:()=>box.close()})));
  box.dataset.modal='';box.setAttribute('aria-label',l10n('acct.login')); // data-modal: a pop-up over the page, not a window of its own (float-windows.mjs)
  form.onsubmit=async e=>{e.preventDefault();e.stopPropagation();go.disabled=true;msg.textContent=l10n('acct.logging');try{const s=await S.login(id.value.trim(),pw.value);if(s.termsNeeded)msg.textContent=l10n('acct.terms');else box.close();}catch(x){msg.textContent=errorText(x.message);}finally{pw.value='';go.disabled=false;}};
  box.addEventListener('keydown',e=>e.stopPropagation());box.addEventListener('close',()=>box.remove());document.body.append(box);box.showModal();(id.value?pw:id).focus();

@@ -1,6 +1,7 @@
 // Sign-up, sign-in and saving for the web version. Looking at charts needs no account; signing in keeps charts, drawings,
 // indicators, the watch list and settings on the server and brings them back on another computer.
 // What is saved: the page's localStorage (the app keeps all of that there), gzip-compressed, as one document with a version number.
+import {OPTIONS} from '../account-sync-settings.mjs';
 import * as api from './account-api.mjs';
 import { legalLinks, legalSummary, legalChecks, legalMissing, LEGAL } from './legal-ui.mjs';
 import { joinGate } from './join-gate.mjs';
@@ -102,10 +103,13 @@ async function save(force=false) {
   })();
   try{return await busy;}finally{busy=null;}
 }
-const IN_STEP=new Set([SYNC,'penny.account.off.v1','penny.web.file./user/watchlist.json','desk.companyMemos.v1','desktop.symbolTags.v1','desktop.symbolTagCatalog.v1','desktop.symbolTagOrder.v1','desk.social.bookmarks.v1','desk.drawPresets.v1','desktop.breadth.alerts.v1','penny.signals.alert.v1','penny.indicators.org.v1']);
+const IN_STEP=new Set([SYNC,'penny.account.off.v1','penny.web.file./user/watchlist.json','desk.companyMemos.v1','desktop.symbolTags.v1','desktop.symbolTagCatalog.v1','desktop.symbolTagOrder.v1','desk.social.bookmarks.v1','desk.drawPresets.v1','desktop.breadth.alerts.v1','penny.signals.alert.v1','penny.indicators.org.v1','penny.account.pending.v1','penny.web.file./user/presentation-settings.json','penny.web.file./user/app-preferences.json','penny.ui.style.v1',...Object.values(OPTIONS).flat()]);
+// a synced theme is written into every chart as well, and a redrawn chart notes its zoom again: neither is a change worth a question
+const Q='\\\\*"',NUM='-?[\\d.]+(?:e[-+]?\\d+)?',ECHO=new RegExp(',?(?:'+[`${Q}widget\\.theme${Q}:\\s*${Q}\\w+${Q}`,`${Q}autoScale${Q}:\\s*(?:true|false)`,`${Q}fixedRange${Q}:\\s*(?:null|\\{[^{}]*\\})`,`${Q}barSpacing${Q}:\\s*${NUM}`,`${Q}range${Q}:\\s*\\{${Q}min${Q}:\\s*${NUM},\\s*${Q}max${Q}:\\s*${NUM}\\}`,`${Q}from${Q}:\\s*${NUM},\\s*${Q}to${Q}:\\s*${NUM}`].join('|')+')','g');
+const still=v=>typeof v==='string'?v.replace(ECHO,''):v;
 function onlySynced(mine,theirs){
   const a=new Map(JSON.parse(mine)),b=new Map(JSON.parse(theirs));if(!a.has(SYNC)||!b.has(SYNC))return false;
-  return [...new Set([...a.keys(),...b.keys()])].every(k=>IN_STEP.has(k)||a.get(k)===b.get(k));
+  return [...new Set([...a.keys(),...b.keys()])].every(k=>IN_STEP.has(k)||still(a.get(k))===still(b.get(k)));
 }
 async function reconcile(){
   if(!bound())return;

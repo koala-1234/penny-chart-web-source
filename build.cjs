@@ -355,6 +355,11 @@ const lang=()=>String(`);
   // the member's bookmarks, drawings ... in step with the apps: the app's own rules on the page's session (client/member-sync.mjs)
   patch('account-sync.mjs', 'const bridge=window.tossDesk,', 'const bridge=window.pennySyncBridge,');
   patch('account-sync.mjs', ',storageArea:localStorage', ''); // the scoped store is not a real Storage object
+  // the tabs a new web view starts with, and the ones that need the installed app (client/host-core.js)
+  patch('account-sync-settings.mjs', 'const ABSENT=[];', "const ABSENT=['order','account','flow','social','verdict','macro'];");
+  patch('account-sync-settings.mjs', "TABS=['watch','order','ai','news','account','layers','flow']", "TABS=['watch','coinflow','news','compass']");
+  // the page's own default toolbar (src/shelf-schema.cjs), so an untouched one is told from one the member made
+  write(path.join(APP, 'shelf-defaults.mjs'), 'export const defaultShelves=()=>structuredClone(' + JSON.stringify(require('./src/shelf-schema.cjs').migrateChrome().shelves) + ');\n');
   patch('account-sync.mjs', "'PC-'+store.device", "'Web-'+store.device");
   patch('account-sync-ui.mjs', '};mountTop();', '};'); // the page has its own account button
   patch('account-sync-ui.mjs', '};mount();', '};S.build=build;');

@@ -80,6 +80,26 @@ export const look=(kind,have,want)=>Object.fromEntries(Object.entries(have).map(
 // back are remembered, so that difference is never taken for an edit: true() turns the app's form back into the written one.
 export function echoOf(kind,written,back){const e={};for(const [k,v] of Object.entries(written))if(!same(kind,v,own(back,k)))e[k]=[sig(kind,own(back,k)),v];return e;}
 export function trueMap(kind,read,echo){const out={...read};for(const [k,[s,v]] of Object.entries(echo||{}))if(sig(kind,own(read,k))===s)out[k]=v;return out;}
+// A device may leave out what it does not have (a toolbar button of the PC app, on the web). `written` is what it was given, `back` what
+// it kept, `now` what the user has made of that: the parts it left out are put back in their place, so they are not lost elsewhere.
+const idOf=x=>x&&typeof x==='object'?x.uid??x.id??canon(x):x;
+export function keepLost(written,back,now){
+ if(canon(back)===canon(now))return written;
+ if(Array.isArray(written)&&Array.isArray(back)&&Array.isArray(now)){
+  const kept=new Map(back.map(x=>[idOf(x),x])),full=new Map(written.map(x=>[idOf(x),x])),here=new Set(now.map(idOf)),out=now.map(x=>{const k=idOf(x);return kept.has(k)&&full.has(k)?keepLost(full.get(k),kept.get(k),x):x;});
+  written.forEach((x,i)=>{const k=idOf(x);if(kept.has(k)||here.has(k))return;let at=0;for(let j=i-1;j>=0;j--){const p=out.findIndex(y=>idOf(y)===idOf(written[j]));if(p>=0){at=p+1;break;}}out.splice(at,0,x);});
+  return out;
+ }
+ const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(plain(written)&&plain(back)&&plain(now)){
+  const out={};for(const [k,x] of Object.entries(now))out[k]=Object.hasOwn(written,k)&&Object.hasOwn(back,k)?keepLost(written[k],back[k],x):x;
+  for(const [k,x] of Object.entries(written))if(!Object.hasOwn(back,k)&&!Object.hasOwn(out,k))out[k]=x;
+  return out;
+ }
+ return now;
+}
+// trueMap for settings: an edit made on top of the device's own form keeps what that form had left out (the form is JSON, see canon)
+export function fullMap(kind,read,echo){const out=trueMap(kind,read,echo);for(const [k,[s,v]] of Object.entries(echo||{}))if(s&&Object.hasOwn(read,k)&&sig(kind,read[k])!==s)out[k]=keepLost(v,JSON.parse(s),read[k]);return out;}
 // puts back the indicators that `ok` refused (they were taken out before sending): matched by place in the layout
 export function keepRefused(next,old,ok){
  if(Array.isArray(next))return next.map((x,i)=>keepRefused(x,Array.isArray(old)?old[i]:undefined,ok));
