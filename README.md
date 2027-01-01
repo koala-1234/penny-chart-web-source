@@ -36,6 +36,7 @@ node build.cjs
 ## 라이선스
 
 - 앱 코드: [AGPL-3.0](LICENSE). 고친 것을 나눠 주거나 웹 서비스로 운영하면 고친 소스도 AGPL-3.0으로 공개해야 합니다.
+- 저작자 표시: 나눠 주거나 고쳐서 운영할 때 저작권 표시와 정보 화면의 "Based on Penny Chart" 한 줄을 남겨야 합니다. 자세한 내용은 [LICENSING.md](LICENSING.md)에 있습니다.
 - `src/renderer/pine/libraries.mjs`의 Pine 라이브러리 원본: MPL 2.0
 - 차트 엔진(`src/renderer/vendor`, OpenAlgo Charts)과 TradingAgents에서 온 부분: Apache 2.0
 
