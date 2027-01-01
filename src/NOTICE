@@ -21,6 +21,18 @@ Licensed under the GNU Affero General Public License v3.0 only (LICENSE); parts 
 This application incorporates OpenAlgo Charts (above), used under the Apache License, Version 2.0.
 Changes to the OpenAlgo Charts files are marked in the changed files.
 
+Additional term under section 7(b) of the GNU AGPL v3.0
+If you convey a copy or a modified version of Penny Chart, or let users interact with a modified version over a
+network, you must preserve these author attributions and legal notices:
+  1. The copyright and license notices in the source files, in LICENSE, LICENSING.md and this NOTICE file.
+  2. This line, readable, in the Appropriate Legal Notices the work displays (for example its About or license screen):
+         Based on Penny Chart, Copyright 2026 dorytossy, https://github.com/koala-1234/penny-chart-source (AGPL-3.0)
+     You may translate the words "Based on". If the work has no interactive user interface, keep the line in its NOTICE
+     or README file instead.
+No badge on the main screen is required, and the line must not suggest that the author endorses the modified version.
+This term covers the material whose copyright belongs to dorytossy. It does not change the licenses of the third-party
+parts listed below and in LICENSING.md.
+
 TradingAgents
 =============
 The multi-agent analysis window is a derivative work of TradingAgents by TauricResearch
